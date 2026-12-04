@@ -578,3 +578,65 @@ section[id] { scroll-margin-top: 82px; }
   .tech-orb { animation: none; }
   .tech-core { transition: none; }
 }
+
+
+/* ---------- Readability refinement ---------- */
+body { font-size: 16px; }
+[class~="text-[11px]"] { font-size: 12px; }
+[class~="text-[12px]"] { font-size: 13px; }
+[class~="text-[13px]"] { font-size: 14px; }
+[class~="text-[14px]"] { font-size: 15px; }
+p { text-wrap: pretty; }
+
+/* ---------- Contact form and animated message companion ---------- */
+.contact-form { color: var(--fg); }
+.contact-input {
+  display: block; width: 100%; min-height: 46px; border: 1px solid var(--line-strong);
+  border-radius: 4px; background: var(--bg); color: var(--fg);
+  padding: 11px 13px; font: inherit; font-size: 14px; line-height: 1.55;
+  outline: none; transition: border-color .2s ease, box-shadow .2s ease, background-color .2s ease;
+}
+.contact-input::placeholder { color: var(--fg-subtle); opacity: 1; }
+.contact-input:hover { border-color: color-mix(in srgb, var(--fg) 32%, var(--line)); }
+.contact-input:focus {
+  border-color: var(--teal);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--teal) 13%, transparent);
+}
+.contact-input:focus-visible { outline: none; }
+.contact-companion { position: relative; isolation: isolate; overflow: hidden; }
+.contact-companion::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: radial-gradient(ellipse at 50% 45%, var(--surface-glow), transparent 68%);
+}
+.contact-art-halo {
+  position: absolute; width: 164px; height: 164px; border: 1px solid var(--line);
+  border-radius: 50%; box-shadow: 0 0 0 18px color-mix(in srgb, var(--line) 36%, transparent), 0 0 0 38px color-mix(in srgb, var(--line) 20%, transparent);
+}
+.contact-envelope { transform-origin: 123px 123px; transition: transform .45s cubic-bezier(.2,.7,.2,1); }
+.contact-flap { transform-origin: 123px 84px; transition: transform .45s cubic-bezier(.2,.7,.2,1); }
+.contact-plane { transform-origin: 225px 44px; animation: contact-plane-drift 5.5s ease-in-out infinite; transition: transform .4s ease; }
+.contact-flight-path { stroke-dasharray: 3 6; animation: contact-path-flow 18s linear infinite; }
+.contact-spark { transform-box: fill-box; transform-origin: center; animation: contact-sparkle 3.8s ease-in-out infinite; }
+.spark-two { animation-delay: 1.1s; }
+.spark-three { animation-delay: .55s; }
+.contact-companion.is-focused .contact-envelope { transform: translateY(-3px); }
+.contact-companion.is-focused .contact-flap { transform: rotateX(18deg); }
+.contact-companion.has-message .contact-plane { transform: translate(5px,-8px) rotate(5deg); }
+.contact-companion.has-message .contact-envelope { transform: translateY(-2px); }
+@keyframes contact-plane-drift {
+  0%,100% { translate: 0 0; rotate: 0deg; }
+  50% { translate: 0 -7px; rotate: -2deg; }
+}
+@keyframes contact-path-flow { to { stroke-dashoffset: -72; } }
+@keyframes contact-sparkle {
+  0%,100% { opacity: .42; scale: .82; }
+  50% { opacity: .95; scale: 1.12; }
+}
+@media (max-width: 640px) {
+  .contact-companion { min-height: 230px; }
+  .contact-art { height: 165px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .contact-plane, .contact-flight-path, .contact-spark { animation: none; }
+  .contact-envelope, .contact-flap, .contact-plane, .contact-input { transition: none; }
+}
