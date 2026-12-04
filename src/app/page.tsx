@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   ArrowUpRight, Bot, Braces, Check, Code2, Database, Download, Github,
   Globe2, GraduationCap, Mail, MapPin, Network, ShieldCheck, Terminal,
@@ -124,12 +124,12 @@ function ImpactMetric({ row }: { row: (typeof impact)[number] }) {
   const [display, setDisplay] = useState(row.result);
   const frame = useRef<number | null>(null);
   const started = useRef(false);
-  const parsed = row.result.match(/^([+]?)([\d,]+)(.*)$/);
-  const target = parsed ? Number(parsed[2].replace(/,/g, "")) : 0;
-  const prefix = parsed?.[1] ?? "";
-  const suffix = parsed?.[3] ?? "";
-  const runCount = () => {
+  const runCount = useCallback(() => {
+    const parsed = row.result.match(/^([+]?)([\\d,]+)(.*)$/);
     if (!parsed || window.matchMedia("(prefers-reduced-motion: reduce)").matches) { setDisplay(row.result); return; }
+    const prefix = parsed[1] ?? "";
+    const target = Number(parsed[2].replace(/,/g, ""));
+    const suffix = parsed[3] ?? "";
     if (frame.current !== null) cancelAnimationFrame(frame.current);
     setDisplay(prefix + "0" + suffix);
     const start = performance.now();
@@ -143,7 +143,7 @@ function ImpactMetric({ row }: { row: (typeof impact)[number] }) {
       else frame.current = null;
     };
     frame.current = requestAnimationFrame(tick);
-  };
+  }, [row.result]);
   useEffect(() => {
     const element = document.getElementById("impact");
     if (!element || started.current) return;
@@ -156,7 +156,7 @@ function ImpactMetric({ row }: { row: (typeof impact)[number] }) {
     }, { threshold: 0.18 });
     observer.observe(element);
     return () => observer.disconnect();
-  }, []);
+  }, [runCount]);
   useEffect(() => () => { if (frame.current !== null) cancelAnimationFrame(frame.current); }, []);
   return <button type="button" onClick={runCount} className="impact-card group text-left" aria-label={`Replay count-up for ${row.label}: ${row.result}`}>
     <div className="flex items-start justify-between gap-3"><span className="font-mono text-[9px] uppercase tracking-[.13em] text-muted">{row.org} · {row.period}</span><span className="text-[10px] text-teal opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">Replay ↻</span></div>
