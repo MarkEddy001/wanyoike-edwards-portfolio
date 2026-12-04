@@ -368,6 +368,7 @@ export default function Home() {
                   <div className="min-w-0">
                     <h4 className="text-[12px] font-semibold leading-5">{badge.title}</h4>
                     <p className="mt-1 text-[10px] text-muted">{badge.issuer} · Issued {badge.issued}</p>
+                    <p className="mt-1 font-mono text-[8px] uppercase tracking-wider text-teal">{badge.credentialType}</p>
                     <p className="mt-2 text-[10px] leading-5 text-muted">{badge.skills.join(" · ")}</p>
                     <span className="mt-2 inline-flex items-center gap-1 font-mono text-[8px] uppercase tracking-wider text-teal">View on Credly <ArrowUpRight size={10}/></span>
                   </div>
