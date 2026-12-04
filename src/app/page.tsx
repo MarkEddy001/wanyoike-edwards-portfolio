@@ -320,7 +320,7 @@ export default function Home() {
   const handleContactSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const subject = `Portfolio enquiry from ${contactName.trim()}`;
-    const body = `Name: ${contactName.trim()}\\nEmail: ${contactEmail.trim()}\\n\\n${contactMessage.trim()}`;
+    const body = `Name: ${contactName.trim()}\nEmail: ${contactEmail.trim()}\n\n${contactMessage.trim()}`;
     window.location.href = `mailto:${profile.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   };
   const filteredTimeline = useMemo(() => timeline.filter((item) => timelineFilter === "all" || item.kind === timelineFilter), [timelineFilter]);
