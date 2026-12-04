@@ -20,32 +20,43 @@ function NetworkVisual() {
     x: 24 + (i % 7) * 15 + Math.sin(i * 4) * 2.2,
     y: 14 + Math.floor(i / 7) * 16 + Math.cos(i * 2) * 2,
   }));
+  const route = "M3 81 L20 72 L35 75 L50 49 L66 54 L82 28 L98 35 L121 12";
   return (
-    <div className="network-visual relative h-[245px] overflow-hidden rounded-[4px] border border-line bg-inset sm:h-[300px]" aria-label="Animated network of connected technology nodes">
+    <div className="network-visual relative h-[245px] overflow-hidden rounded-[4px] border border-line bg-[#020b0b] sm:h-[340px]" aria-label="Animated technical network visualization">
+      <img
+        src="https://fstech.digital/images/blog/dados-substantivos-negocio-cover.jpg"
+        alt="Abstract connected-node network visualization"
+        className="network-hero-image absolute inset-0 h-full w-full object-cover"
+        loading="eager"
+      />
+      <div className="network-image-tint absolute inset-0" />
       <div className="absolute left-4 top-4 z-10 flex items-center gap-2">
         <span className="h-1.5 w-1.5 rounded-full bg-teal pulse-dot" />
         <span className={mono}>Systems map / live</span>
       </div>
-      <svg viewBox="0 0 124 112" className="absolute inset-0 h-full w-full" preserveAspectRatio="none" role="img" aria-label="Connected network nodes">
+      <svg viewBox="0 0 124 112" className="network-signal absolute inset-0 h-full w-full" preserveAspectRatio="none" role="img" aria-label="Animated signal travelling through connected network nodes">
         {nodes.map((n, i) => {
           const right = nodes[i + 1];
           const down = nodes[i + 7];
           return <g key={i}>
-            {i % 7 !== 6 && right && <line x1={n.x} y1={n.y} x2={right.x} y2={right.y} className="network-line" />}
-            {down && <line x1={n.x} y1={n.y} x2={down.x} y2={down.y} className="network-line" />}
+            {i % 7 !== 6 && right && <line x1={n.x} y1={n.y} x2={right.x} y2={right.y} className="network-line network-line-soft" />}
+            {down && <line x1={n.x} y1={n.y} x2={down.x} y2={down.y} className="network-line network-line-soft" />}
             <circle cx={n.x} cy={n.y} r={i % 5 === 0 ? 1.15 : .65} className={i % 5 === 0 ? "network-node active" : "network-node"} />
           </g>;
         })}
-        <path d="M3 81 L20 72 L35 75 L50 49 L66 54 L82 28 L98 35 L121 12" className="network-route" />
-        <circle r="2" className="network-packet"><animateMotion dur="7s" repeatCount="indefinite" path="M3 81 L20 72 L35 75 L50 49 L66 54 L82 28 L98 35 L121 12" /></circle>
+        <path d={route} className="network-route" />
+        <path d={route} className="network-signal-trail" />
+        <circle r="2" className="network-packet"><animateMotion dur="7s" repeatCount="indefinite" path={route} /></circle>
+        <circle r="1.2" className="network-packet packet-secondary"><animateMotion dur="9s" begin="-4s" repeatCount="indefinite" path={route} /></circle>
       </svg>
-      <div className="absolute bottom-4 left-4 right-4 flex flex-wrap gap-2">
-        {["DNS", "API", "SAP", "LLM", "SQL", "CI/CD"].map((t) => <span key={t} className="rounded-[3px] border border-line bg-elev/90 px-2 py-1 font-mono text-[10px] text-muted">{t}</span>)}
+      <div className="absolute bottom-4 left-4 right-4 z-10 flex flex-wrap gap-2">
+        {["DNS", "API", "SAP", "LLM", "SQL", "CI/CD"].map((t) => <span key={t} className="rounded-[3px] border border-white/15 bg-[#03100f]/75 px-2 py-1 font-mono text-[10px] text-white/80 backdrop-blur-sm">{t}</span>)}
       </div>
-      <div className="absolute right-4 top-4 text-right">
+      <div className="absolute right-4 top-4 z-10 text-right">
         <div className="font-display text-[28px] leading-none text-teal">01—06</div>
-        <div className={mono}>Connected layers</div>
+        <div className="font-mono text-[9px] uppercase tracking-[.12em] text-white/65">Connected layers</div>
       </div>
+      <div className="pointer-events-none absolute inset-0 network-scanline" />
     </div>
   );
 }
