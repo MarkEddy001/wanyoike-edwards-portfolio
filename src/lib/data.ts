@@ -339,23 +339,56 @@ export const education = [
   },
 ];
 
-export const certifications = [
+export const ciscoBadges = [
   {
-    title: "Cybersecurity",
-    org: "Cisco",
-    detail: "Cybersecurity fundamentals",
+    title: "Network Defense",
+    issuer: "Cisco",
+    issued: "Jul 4, 2023",
+    image: "https://images.credly.com/images/51526f76-711b-4caf-b04d-27f89512b112/NetworkDefense_v1_091721.png",
+    skills: ["Network monitoring", "Access controls", "Firewalls", "Security alerts"],
   },
+  {
+    title: "Introduction to Cybersecurity",
+    issuer: "Cisco",
+    issued: "May 6, 2023",
+    image: "https://images.credly.com/images/af8c6b4e-fc31-47c4-8dcb-eb7a2065dc5b/I2CS__1_.png",
+    skills: ["Cybersecurity fundamentals", "Threat detection", "Privacy", "Vulnerabilities"],
+  },
+  {
+    title: "Cybersecurity Essentials",
+    issuer: "Cisco",
+    issued: "May 8, 2023",
+    image: "https://images.credly.com/images/054913b2-e271-49a2-a1a4-9bf1c1f9a404/CyberEssentials.png",
+    skills: ["Network security", "Encryption", "Confidentiality", "Integrity"],
+  },
+  {
+    title: "Endpoint Security",
+    issuer: "Cisco",
+    issued: "Jul 12, 2023",
+    image: "https://images.credly.com/images/0ca5f542-fb5e-4a22-9b7a-c1a1ce4c3db7/EndpointSecurity.png",
+    skills: ["Endpoint protection", "Operating-system security", "Linux basics", "Windows security"],
+  },
+  {
+    title: "Cyber Threat Management",
+    issuer: "Cisco",
+    issued: "Jun 5, 2023",
+    image: "https://images.credly.com/images/5d5ac32b-d239-42b8-9665-8a921dc3ab47/image.png",
+    skills: ["Threat identification", "Security monitoring", "Incident response"],
+  },
+];
+
+export const certifications = [
   {
     title: "Cybersecurity Virtual Experience Program",
     org: "Mastercard (Forage)",
     detail:
-      "Conducted threat assessments and updated network configurations, reducing unauthorized-access risk.",
+      "Completed a job simulation involving threat assessment and network-security tasks.",
   },
   {
     title: "Developer & Technology Job Simulation",
     org: "Accenture (Forage)",
     detail:
-      "Applied SDLC/DevOps and Agile vs. Waterfall practices to improve team adaptability.",
+      "Completed a job simulation covering software development lifecycle and delivery practices.",
   },
 ];
 
