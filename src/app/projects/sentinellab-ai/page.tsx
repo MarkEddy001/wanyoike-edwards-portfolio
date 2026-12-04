@@ -1,5 +1,7 @@
 "use client";
 
+
+import Link from "next/link";
 import { useState } from "react";
 import {
   ArrowLeft, ArrowUpRight, CheckCircle2, Database, FileSearch,
@@ -43,7 +45,7 @@ export default function SentinelLabPage() {
 
   return (
     <main className="min-h-screen bg-bg text-fg">
-      <header className="border-b border-line"><div className="container-narrow flex items-center justify-between py-4"><a href="/" className="inline-flex items-center gap-2 text-[12px] text-muted hover:text-fg"><ArrowLeft size={14}/> Portfolio</a><a href="/experience" className="text-[12px] text-teal hover:text-fg">Experience <ArrowUpRight size={13}/></a></div></header>
+      <header className="border-b border-line"><div className="container-narrow flex items-center justify-between py-4"><Link href="/" className="inline-flex items-center gap-2 text-[12px] text-muted hover:text-fg"><ArrowLeft size={14}/> Portfolio</Link><Link href="/experience" className="text-[12px] text-teal hover:text-fg">Experience <ArrowUpRight size={13}/></Link></div></header>
       <section className="container-narrow py-16 sm:py-24">
         <p className="font-mono text-[10px] uppercase tracking-[.16em] text-teal">INDEPENDENT PROJECT / DEFENSIVE SECURITY</p>
         <div className="mt-5 flex flex-wrap items-center gap-3"><h1 className="font-display text-[clamp(2.8rem,7vw,5.6rem)] leading-none tracking-[-.06em]">SentinelLab AI</h1><span className="rounded-full border border-teal/40 bg-teal/10 px-3 py-1 font-mono text-[9px] uppercase tracking-wider text-teal">In development</span></div>
@@ -70,7 +72,7 @@ export default function SentinelLabPage() {
         </div>
         <div className="mt-6 rounded border border-line bg-bg p-5"><div className="flex items-center gap-2 text-[11px] font-semibold"><Network size={15} className="text-teal"/> Integration status</div><p className="mt-2 text-[11px] leading-6 text-muted">Wazuh is currently represented through offline alert fixtures and replay tests. This case study does not claim a live production Wazuh connection or a deployed security operations centre.</p></div>
       </div></section>
-      <section className="container-narrow py-14 sm:py-20"><div className="rounded border border-line bg-elev p-6 sm:p-8"><p className="font-mono text-[10px] uppercase tracking-wider text-teal">04 / WHAT COMES NEXT</p><h2 className="mt-3 text-2xl font-semibold">From a tested prototype to a usable analyst workspace.</h2><ul className="mt-5 grid gap-3 sm:grid-cols-2">{["A clearer analyst dashboard for assets, events and findings","More documented connector adapters and fixture coverage","Role-aware review flows and audit history","Deployment hardening, observability and operator documentation"].map(x=><li key={x} className="flex gap-2 text-[12px] leading-6 text-muted"><span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-teal"/>{x}</li>)}</ul></div><div className="mt-8 flex flex-wrap gap-4 text-[11px]"><a href="/" className="inline-flex items-center gap-1 text-muted hover:text-fg">← Home</a><a href="/experience" className="inline-flex items-center gap-1 text-teal hover:text-fg">Related professional experience <ArrowUpRight size={12}/></a></div></section>
+      <section className="container-narrow py-14 sm:py-20"><div className="rounded border border-line bg-elev p-6 sm:p-8"><p className="font-mono text-[10px] uppercase tracking-wider text-teal">04 / WHAT COMES NEXT</p><h2 className="mt-3 text-2xl font-semibold">From a tested prototype to a usable analyst workspace.</h2><ul className="mt-5 grid gap-3 sm:grid-cols-2">{["A clearer analyst dashboard for assets, events and findings","More documented connector adapters and fixture coverage","Role-aware review flows and audit history","Deployment hardening, observability and operator documentation"].map(x=><li key={x} className="flex gap-2 text-[12px] leading-6 text-muted"><span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-teal"/>{x}</li>)}</ul></div><div className="mt-8 flex flex-wrap gap-4 text-[11px]"><Link href="/" className="inline-flex items-center gap-1 text-muted hover:text-fg">← Home</Link><Link href="/experience" className="inline-flex items-center gap-1 text-teal hover:text-fg">Related professional experience <ArrowUpRight size={12}/></Link></div></section>
       <footer className="border-t border-line py-6"><div className="container-narrow text-[10px] text-muted">SENTINELLAB AI · INDEPENDENT PROJECT · IN DEVELOPMENT</div></footer>
     </main>
   );
