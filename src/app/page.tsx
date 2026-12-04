@@ -301,7 +301,7 @@ export default function Home() {
       </section>
 
       <section id="work" className={sectionClass + " py-16 sm:py-20"}>
-        <Reveal><SectionHeading eyebrow="01 / SELECTED WORK" title="Projects built to solve real problems." description="A selection of software projects spanning health information, secure application design and decentralized systems." /></Reveal>
+        <Reveal><SectionHeading eyebrow="01 / SELECTED WORK" title="Projects built to solve real problems." description="A portfolio of independent builds and explorations across cultural AI, health information, application security, Web3, defensive security and energy-efficiency systems." /></Reveal>
         <div className="grid gap-3">
           {projects.map((project, index) => <Reveal key={project.id} delay={index * 70}>
             <article className="group grid gap-5 rounded-[4px] border border-line bg-elev/55 p-4 transition-colors hover:bg-elev sm:grid-cols-[.78fr_1.22fr] sm:items-center sm:p-5">
@@ -316,6 +316,7 @@ export default function Home() {
                 <div className="mt-4 flex flex-wrap gap-1.5">{project.stack.map((tech) => <span key={tech} className="rounded-[3px] border border-line px-2 py-1 font-mono text-[9px] text-muted">{tech}</span>)}</div>
                 <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2">
                   {project.href && <a className="link-accent text-[12px]" href={project.href} target={project.href.startsWith("/") ? undefined : "_blank"} rel={project.href.startsWith("/") ? undefined : "noreferrer"}>{project.hrefLabel || "Open project"} <ArrowUpRight size={13}/></a>}
+                  {project.demo && <a className="link-accent text-[12px]" href={project.demo} target="_blank" rel="noreferrer">Live demo <ArrowUpRight size={13}/></a>}
                   {project.repo && <a className="link-accent text-[12px]" href={project.repo} target="_blank" rel="noreferrer"><Github size={13}/> Source code <ArrowUpRight size={13}/></a>}
                   {project.presentation && <a className="link-accent text-[12px]" href={project.presentation} target="_blank" rel="noreferrer">Presentation <ArrowUpRight size={13}/></a>}
                   {project.video && <a className="link-accent text-[12px]" href={project.video} target="_blank" rel="noreferrer">Demo video <ArrowUpRight size={13}/></a>}
