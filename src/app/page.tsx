@@ -8,6 +8,7 @@ import {
 } from "lucide-react";
 import { profile, projects, capabilities, impact, timeline, experience, education, certifications, ciscoBadges, interests } from "@/lib/data";
 import { AnnouncementBar } from "@/components/site/AnnouncementBar";
+import { FloatingControls } from "@/components/site/FloatingControls";
 import { Navbar } from "@/components/site/Navbar";
 import { Reveal } from "@/components/site/Reveal";
 import { ThemeSwitcher } from "@/components/theme";
@@ -314,7 +315,12 @@ export default function Home() {
               <div className="py-1">
                 <div className={mono}>{project.label}</div><h3 className="mt-2 text-[17px] font-semibold tracking-tight">{project.title}</h3><p className="mt-2 text-[13px] leading-6 text-muted">{project.summary}</p>
                 <div className="mt-4 flex flex-wrap gap-1.5">{project.stack.map((tech) => <span key={tech} className="rounded-[3px] border border-line px-2 py-1 font-mono text-[9px] text-muted">{tech}</span>)}</div>
-                {project.href && <a className="link-accent mt-4 text-[12px]" href={project.href} target="_blank" rel="noreferrer">View project <ArrowUpRight size={13}/></a>}
+                <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2">
+                  {project.href && <a className="link-accent text-[12px]" href={project.href} target={project.href.startsWith("/") ? undefined : "_blank"} rel={project.href.startsWith("/") ? undefined : "noreferrer"}>{project.hrefLabel || "Open project"} <ArrowUpRight size={13}/></a>}
+                  {project.repo && <a className="link-accent text-[12px]" href={project.repo} target="_blank" rel="noreferrer"><Github size={13}/> Source code <ArrowUpRight size={13}/></a>}
+                  {project.presentation && <a className="link-accent text-[12px]" href={project.presentation} target="_blank" rel="noreferrer">Presentation <ArrowUpRight size={13}/></a>}
+                  {project.video && <a className="link-accent text-[12px]" href={project.video} target="_blank" rel="noreferrer">Demo video <ArrowUpRight size={13}/></a>}
+                </div>
               </div>
             </article>
           </Reveal>)}
@@ -489,11 +495,12 @@ export default function Home() {
 
       <footer className="border-t border-line py-7">
         <div className={sectionClass + " flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between"}>
-          <div><div className="font-display text-[15px] uppercase tracking-wide">WANYOIKE MARK</div><p className="mt-1 font-mono text-[9px] text-muted">SOFTWARE · SYSTEMS · AUTOMATION</p></div>
+          <div><div className="font-display text-[15px] uppercase tracking-wide">WANYOIKE EDWARDS</div><p className="mt-1 font-mono text-[9px] text-muted">SOFTWARE · SYSTEMS · AUTOMATION</p></div>
           <div className="flex flex-wrap items-center gap-4"><a href={profile.cvAi} download className="text-[11px] text-muted hover:text-fg">AI & Software CV</a><a href={profile.cvIct} download className="text-[11px] text-muted hover:text-fg">ICT Support CV</a><ThemeSwitcher/></div>
           <p className="font-mono text-[9px] text-muted">© {new Date().getFullYear()} WANYOIKE MARK EDWARDS</p>
         </div>
       </footer>
+      <FloatingControls />
     </main>
   );
 }
