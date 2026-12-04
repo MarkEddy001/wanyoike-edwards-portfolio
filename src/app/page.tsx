@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import Link from "next/link";
 import {
   ArrowUpRight, Bot, Braces, Check, Code2, Database, Download, Github,
   Globe2, GraduationCap, Mail, MapPin, Network, ShieldCheck, Terminal, Workflow,
@@ -16,14 +17,14 @@ const sectionClass = "container-narrow";
 const mono = "font-mono text-[11px] uppercase tracking-[.12em] text-muted";
 
 const skillGroups = [
-  { id: "languages", title: "Languages & data", detail: "Programming and query languages used across application and data work.", items: ["Python", "JavaScript", "TypeScript", "SQL"] },
-  { id: "ai", title: "AI & intelligent systems", detail: "Building blocks for LLM-powered products and assistant workflows.", items: ["LLM API integration", "Prompt engineering", "RAG concepts", "AI agents"] },
-  { id: "frontend", title: "Frontend engineering", detail: "Interfaces and responsive web applications.", items: ["React", "Next.js", "Tailwind CSS", "Radix UI"] },
-  { id: "backend", title: "Backend & APIs", detail: "Application services, integrations and data-backed endpoints.", items: ["FastAPI", "Flask", "Node.js", "REST APIs"] },
-  { id: "automation", title: "Automation & delivery", detail: "Connecting tools and improving repeatable workflows.", items: ["Make", "Zapier", "Git", "CI/CD"] },
-  { id: "infrastructure", title: "Infrastructure & systems", detail: "Core IT operations, network services and virtualized environments.", items: ["DNS / DHCP", "Active Directory", "Hyper-V", "Docker / Kubernetes"] },
-  { id: "security", title: "Security & cryptography", detail: "Security fundamentals, secure application practices and foundational cryptography concepts.", items: ["Cybersecurity fundamentals", "API security", "Hashing concepts", "RSA concepts"] },
-  { id: "web3", title: "Web3 & digital assets", detail: "A project-based introduction to decentralized application patterns.", items: ["ERC-20", "DEX prototype", "Smart-contract integration concepts"] },
+  { id: "languages", title: "Languages & data", detail: "Programming and query languages used across application and data work.", items: ["Python", "JavaScript", "TypeScript", "SQL"], evidence: "Explore software projects", evidenceHref: "#work" },
+  { id: "ai", title: "AI & intelligent systems", detail: "Building blocks for LLM-powered products and assistant workflows.", items: ["LLM API integration", "Prompt engineering", "RAG concepts", "AI agents"], evidence: "Explore AI-related projects", evidenceHref: "#work" },
+  { id: "frontend", title: "Frontend engineering", detail: "Interfaces and responsive web applications.", items: ["React", "Next.js", "Tailwind CSS", "Radix UI"], evidence: "Explore the Afya project", evidenceHref: "#work" },
+  { id: "backend", title: "Backend & APIs", detail: "Application services, integrations and data-backed endpoints.", items: ["FastAPI", "Flask", "Node.js", "REST APIs"], evidence: "Explore SentinelLab AI", evidenceHref: "/projects/sentinellab-ai" },
+  { id: "automation", title: "Automation & delivery", detail: "Connecting tools and improving repeatable workflows.", items: ["Make", "Zapier", "Git", "CI/CD"], evidence: "Explore independent project work", evidenceHref: "/projects/sentinellab-ai" },
+  { id: "infrastructure", title: "Infrastructure & systems", detail: "Core IT operations, network services and virtualized environments.", items: ["DNS / DHCP", "Active Directory", "Hyper-V", "Docker / Kubernetes"], evidence: "Explore professional experience", evidenceHref: "/experience" },
+  { id: "security", title: "Security & cryptography", detail: "Security fundamentals, secure application practices and foundational cryptography concepts.", items: ["Cybersecurity fundamentals", "API security", "Hashing concepts", "RSA concepts"], evidence: "Explore SentinelLab AI and security credentials", evidenceHref: "/projects/sentinellab-ai" },
+  { id: "web3", title: "Web3 & digital assets", detail: "A project-based introduction to decentralized application patterns.", items: ["ERC-20", "DEX prototype", "Smart-contract integration concepts"], evidence: "Explore selected projects", evidenceHref: "#work" },
 ];
 const networkNodes = [
   { x: 50, y: 50 },
@@ -122,6 +123,9 @@ function NetworkVisual() {
         </div>
         <p className="mt-2 text-[11px] leading-5 text-white/70">{selected.detail}</p>
         <div className="mt-3 flex flex-wrap gap-1.5">{selected.items.map((item) => <span key={item} className="rounded-[3px] border border-white/15 bg-white/[.06] px-2 py-1 font-mono text-[9px] text-white/85">{item}</span>)}</div>
+        <Link href={selected.evidenceHref} className="mt-4 inline-flex min-h-[32px] items-center gap-2 border-t border-white/15 pt-3 font-mono text-[9px] uppercase tracking-wider text-[#9be8d9] transition-colors hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#70cdbb]">
+          {selected.evidence} <ArrowUpRight size={11}/>
+        </Link>
       </div>}
       <div className="pointer-events-none absolute inset-0 network-scanline" />
     </div>
@@ -224,7 +228,7 @@ function AgentPreview() {
         <span className="font-mono text-[9px] text-[#70cdbb]">INTERACTIVE DEMO · SAMPLE DATA</span>
       </div>
       <div className="flex flex-wrap gap-2 border-b border-white/10 px-4 py-3">
-        {tabs.map(([id, label]) => <button key={id} type="button" onClick={() => setMode(id)} className={"rounded-[3px] border px-3 py-2 font-mono text-[9px] uppercase tracking-wider transition-colors " + (mode === id ? "border-[#70cdbb]/70 bg-[#70cdbb]/10 text-[#9be8d9]" : "border-white/10 text-white/55 hover:border-white/30 hover:text-white/85")}>{label}</button>)}
+        {tabs.map(([id, label]) => <button key={id} type="button" aria-pressed={mode === id} onClick={() => setMode(id)} className={"min-h-[36px] rounded-[3px] border px-3 py-2 font-mono text-[9px] uppercase tracking-wider transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#70cdbb] " + (mode === id ? "border-[#70cdbb]/70 bg-[#70cdbb]/10 text-[#9be8d9]" : "border-white/10 text-white/55 hover:border-white/30 hover:text-white/85")}>{label}</button>)}
       </div>
       {mode === "software" && <div className="grid md:grid-cols-[1fr_1.08fr]">
         <div className="border-b border-white/10 p-4 md:border-b-0 md:border-r">
