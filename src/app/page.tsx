@@ -208,6 +208,58 @@ function ImpactMetric({ row }: { row: (typeof impact)[number] }) {
     <div className="mt-4 border-t border-line pt-3 font-mono text-[9px] uppercase tracking-wider text-muted">{row.stack}</div>
   </button>;
 }
+
+const technologyItems = [
+  { name: "Python", group: "Backend & AI" }, { name: "TypeScript", group: "Application development" },
+  { name: "JavaScript", group: "Application development" }, { name: "React", group: "Frontend" },
+  { name: "Next.js", group: "Frontend" }, { name: "FastAPI", group: "Backend & APIs" },
+  { name: "Node.js", group: "Backend & APIs" }, { name: "SQL", group: "Data" },
+  { name: "Solidity", group: "Web3 exploration" }, { name: "Tailwind CSS", group: "Frontend" },
+  { name: "Git", group: "Development workflow" }, { name: "Docker", group: "Infrastructure" },
+];
+
+function TechConstellation() {
+  const [active, setActive] = useState(0);
+  const [tilt, setTilt] = useState({ x: 0, y: 0 });
+  const activeTech = technologyItems[active];
+  return (
+    <div className="grid items-center gap-5 lg:grid-cols-[1.1fr_.9fr]">
+      <div className="tech-scene relative mx-auto flex h-[300px] w-full max-w-[520px] items-center justify-center overflow-hidden rounded-[5px] border border-line bg-elev/45 sm:h-[360px]"
+        onPointerMove={(event) => {
+          if (event.pointerType === "touch") return;
+          const rect = event.currentTarget.getBoundingClientRect();
+          const x = (event.clientX - rect.left) / rect.width - .5;
+          const y = (event.clientY - rect.top) / rect.height - .5;
+          setTilt({ x: Math.max(-8, Math.min(8, y * -14)), y: Math.max(-10, Math.min(10, x * 18)) });
+        }}
+        onPointerLeave={() => setTilt({ x: 0, y: 0 })}
+        aria-label="Interactive technology constellation. Select a technology to view its area of use.">
+        <div className="tech-scene-grid" aria-hidden="true" />
+        <div className="tech-orbit orbit-one" aria-hidden="true" />
+        <div className="tech-orbit orbit-two" aria-hidden="true" />
+        <div className="tech-core" style={{ transform: `rotateX(${tilt.x}deg) rotateY(${tilt.y}deg)` }}>
+          <div className="tech-core-inner"><span className="font-mono text-[8px] uppercase tracking-[.18em] text-muted">Technology stack</span><span className="mt-2 font-display text-[25px] tracking-[-.05em] text-fg">Build / connect</span><span className="mt-1 font-mono text-[8px] uppercase tracking-wider text-muted">Select a node</span></div>
+        </div>
+        {technologyItems.map((tech, index) => {
+          const angle = (index / technologyItems.length) * Math.PI * 2 - Math.PI / 2;
+          const x = 50 + Math.cos(angle) * 39;
+          const y = 50 + Math.sin(angle) * 38;
+          return <button key={tech.name} type="button" onClick={() => setActive(index)} aria-pressed={active === index}
+            className={"tech-orb absolute z-10 flex min-h-[34px] items-center justify-center rounded-full border px-3 font-mono text-[9px] shadow-sm transition-all duration-300 " + (active === index ? "tech-orb-active border-fg bg-bg text-fg" : "border-line-strong bg-bg/95 text-muted hover:-translate-y-1 hover:border-fg/50 hover:text-fg")}
+            style={{ left: x + "%", top: y + "%", animationDelay: (index * -.31) + "s" }}>{tech.name}</button>;
+        })}
+      </div>
+      <div className="rounded-[5px] border border-line bg-elev/45 p-5 sm:p-6">
+        <div className={mono}>SELECTED TECHNOLOGY / {String(active + 1).padStart(2, "0")}</div>
+        <div className="mt-4 font-display text-[clamp(1.8rem,4vw,2.6rem)] tracking-[-.045em] text-fg">{activeTech.name}</div>
+        <p className="mt-2 text-[12px] leading-6 text-muted">{activeTech.group}. Explore how this technology fits into the software, automation and infrastructure work represented across the portfolio.</p>
+        <div className="mt-5 border-t border-line pt-4"><div className="font-mono text-[9px] uppercase tracking-wider text-muted">Related areas</div><div className="mt-2 flex flex-wrap gap-2">{["Projects", "Capabilities", "Technical workflows"].map((label) => <span key={label} className="rounded-[3px] border border-line px-2.5 py-1.5 font-mono text-[9px] text-muted">{label}</span>)}</div></div>
+        <p className="mt-5 text-[10px] leading-5 text-muted">Technology labels reflect tools and concepts represented in the listed projects and experience. Select a node using a mouse, touch or keyboard.</p>
+      </div>
+    </div>
+  );
+}
+
 function AgentPreview() {
   const [mode, setMode] = useState<"software" | "support" | "network">("software");
   const [networkFocus, setNetworkFocus] = useState<"dns" | "dhcp" | "directory">("dns");
@@ -370,7 +422,8 @@ export default function Home() {
 
       <section id="stack" className={sectionClass + " py-16 sm:py-20"}>
         <Reveal><SectionHeading eyebrow="05 / ACROSS THE STACK" title="Technology is useful when it connects." description="I enjoy working between the layers: building interfaces, integrating services, supporting infrastructure and making systems usable." /></Reveal>
-        <div className="grid gap-3 sm:grid-cols-2">
+        <TechConstellation />
+        <div className="mt-6 grid gap-3 sm:grid-cols-2">
           {[
             {icon: Bot,title:"AI & workflow automation",desc:"LLM integrations, prompt design, workflow mapping and practical automations.",tags:["LLM APIs","RAG concepts","Make","Zapier"]},
             {icon: Network,title:"Infrastructure & operations",desc:"Networks, identity, virtualisation, disaster recovery and technical support.",tags:["DNS / DHCP","Active Directory","Hyper-V","Docker"]},
@@ -484,7 +537,7 @@ export default function Home() {
           </div>
           <div className="mt-9 grid gap-3 border-t border-line pt-6 sm:grid-cols-2">
             <a href={"mailto:"+profile.email} className="contact-link"><Mail size={15}/> {profile.email}<ArrowUpRight size={13}/></a>
-            <a href={profile.linkedin} target="_blank" rel="noreferrer" className="contact-link"><Globe2 size={15}/> LinkedIn<ArrowUpRight size={13}/></a>
+            <a href={profile.linkedin} target="_blank" rel="noreferrer" className="contact-link"><Linkedin size={15}/> LinkedIn<ArrowUpRight size={13}/></a>
             <a href={profile.github} target="_blank" rel="noreferrer" className="contact-link"><Github size={15}/> GitHub<ArrowUpRight size={13}/></a>
             <a href={profile.cvAi} download className="contact-link"><Download size={15}/> AI & Software CV<ArrowUpRight size={13}/></a>
             <a href={profile.cvIct} download className="contact-link"><Download size={15}/> ICT Support CV<ArrowUpRight size={13}/></a>
@@ -495,9 +548,14 @@ export default function Home() {
 
       <footer className="border-t border-line py-7">
         <div className={sectionClass + " flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between"}>
-          <div><div className="font-display text-[15px] uppercase tracking-wide">WANYOIKE EDWARDS</div><p className="mt-1 font-mono text-[9px] text-muted">SOFTWARE · SYSTEMS · AUTOMATION</p></div>
-          <div className="flex flex-wrap items-center gap-4"><a href={profile.cvAi} download className="text-[11px] text-muted hover:text-fg">AI & Software CV</a><a href={profile.cvIct} download className="text-[11px] text-muted hover:text-fg">ICT Support CV</a><ThemeSwitcher/></div>
-          <p className="font-mono text-[9px] text-muted">© {new Date().getFullYear()} WANYOIKE MARK EDWARDS</p>
+          <div className="order-1"><div className="font-display text-[15px] uppercase tracking-wide">WANYOIKE EDWARDS</div><p className="mt-1 font-mono text-[9px] text-muted">SOFTWARE · SYSTEMS · AUTOMATION</p></div>
+          <div className="order-2 flex flex-wrap items-center gap-4">
+            <a href={profile.github} target="_blank" rel="noreferrer" aria-label="GitHub profile" className="inline-flex items-center gap-1.5 text-[11px] text-muted transition-colors hover:text-fg"><Github size={14}/> GitHub</a>
+            <a href={profile.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn profile" className="inline-flex items-center gap-1.5 text-[11px] text-muted transition-colors hover:text-fg"><Linkedin size={14}/> LinkedIn</a>
+            <a href={profile.cvAi} download className="text-[11px] text-muted hover:text-fg">AI & Software CV</a>
+            <a href={profile.cvIct} download className="text-[11px] text-muted hover:text-fg">ICT Support CV</a><ThemeSwitcher/>
+          </div>
+          <p className="order-3 font-mono text-[9px] text-muted">© {new Date().getFullYear()} WANYOIKE MARK EDWARDS</p>
         </div>
       </footer>
     </main>
