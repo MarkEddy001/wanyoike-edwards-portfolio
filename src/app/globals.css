@@ -358,3 +358,49 @@ section[id] { scroll-margin-top: 82px; }
   transition: cx .08s linear, cy .08s linear;
 }
 .network-node, .network-line { transition: opacity .18s ease, stroke .18s ease; }
+
+
+/* Wider, interactive capability network and impact metrics */
+.network-visual { min-height: 320px; }
+.skill-node { cursor: pointer; outline: none; }
+.skill-node-ring {
+  fill: rgba(4, 24, 22, .88);
+  stroke: rgba(112, 255, 224, .88);
+  stroke-width: .65;
+  filter: drop-shadow(0 0 2px rgba(80,255,220,.8));
+  transition: r .18s ease, fill .18s ease, stroke .18s ease;
+}
+.skill-node:hover .skill-node-ring,
+.skill-node:focus-visible .skill-node-ring,
+.skill-node-ring.selected {
+  fill: rgba(79, 255, 218, .35);
+  stroke: #c4fff4;
+  stroke-width: 1;
+  filter: drop-shadow(0 0 5px rgba(80,255,220,1));
+}
+.skill-node-core { fill: #d5fff6; pointer-events: none; }
+.skill-detail { animation: skill-detail-in .2s ease-out both; }
+@keyframes skill-detail-in {
+  from { opacity: 0; transform: translateY(5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.impact-card {
+  min-height: 190px;
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--elev) 55%, transparent);
+  padding: 18px;
+  transition: transform .22s ease, border-color .22s ease, background-color .22s ease, box-shadow .22s ease;
+}
+.impact-card:hover, .impact-card:focus-visible {
+  transform: translateY(-3px);
+  border-color: color-mix(in srgb, var(--teal) 55%, var(--line));
+  background: var(--elev);
+  box-shadow: 0 16px 38px -30px var(--teal);
+}
+@media (prefers-reduced-motion: reduce) {
+  .skill-detail { animation: none; }
+  .impact-card { transition: border-color .15s ease, background-color .15s ease; }
+  .impact-card:hover, .impact-card:focus-visible { transform: none; }
+}
