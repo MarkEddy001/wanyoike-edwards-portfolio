@@ -64,7 +64,7 @@ function NetworkVisual() {
   ] as const;
   return (
     <div
-      className="network-visual relative mx-auto aspect-square w-full max-w-[520px] overflow-hidden rounded-[8px] border border-line bg-[#020b0b] cursor-crosshair"
+      className="network-visual relative mx-auto aspect-square w-full max-w-[420px] overflow-hidden rounded-[8px] border border-line bg-[#020b0b] cursor-crosshair"
       aria-label="Interactive circular skills network. Select a highlighted node or capability tag to explore skills."
       onPointerMove={(event) => {
         if (event.pointerType === "touch") return;
@@ -128,20 +128,31 @@ function NetworkVisual() {
   );
 }
 
-const rotatingNames = ["WANYOIKE", "MARK", "EDWARDS"];
+const rotatingNamePairs = [
+  ["WANYOIKE", "MARK"],
+  ["MARK", "EDWARDS"],
+  ["EDWARDS", "WANYOIKE"],
+] as const;
 
 function RotatingName() {
   const [index, setIndex] = useState(0);
   useEffect(() => {
-    const timer = window.setInterval(() => setIndex((current) => (current + 1) % 3), 2600);
+    const timer = window.setInterval(() => setIndex((current) => (current + 1) % rotatingNamePairs.length), 2800);
     return () => window.clearInterval(timer);
   }, []);
-  const first = rotatingNames[index];
-  const second = rotatingNames[(index + 1) % rotatingNames.length];
+  const renderWord = (word: string, line: number) => (
+    <span className={"name-slot " + (line === 1 ? "text-muted" : "")} aria-hidden="true">
+      <span className="name-letter-row" key={word}>
+        {Array.from(word).map((letter, position) => (
+          <span key={word + "-" + position} className="name-letter" style={{ animationDelay: (position * 38) + "ms" }}>{letter}</span>
+        ))}
+      </span>
+    </span>
+  );
   return (
-    <h1 aria-label="Wanyoike Mark Edwards" className="mt-4 font-display text-[clamp(3rem,9vw,6.3rem)] uppercase leading-[.88] tracking-[-.055em] text-fg">
-      <span className="name-slot"><span key={first} className="name-slot-text">{first}</span></span>
-      <span className="name-slot text-muted"><span key={second} className="name-slot-text">{second}</span></span>
+    <h1 aria-label="Wanyoike Mark Edwards" className="mt-4 font-display text-[clamp(3rem,8.2vw,6.1rem)] uppercase leading-[.9] tracking-[-.055em] text-fg">
+      {renderWord(rotatingNamePairs[index][0], 0)}
+      {renderWord(rotatingNamePairs[index][1], 1)}
     </h1>
   );
 }
@@ -194,34 +205,45 @@ function ImpactMetric({ row }: { row: (typeof impact)[number] }) {
   </button>;
 }
 function AgentPreview() {
-  const steps = [
-    ["01", "Inspect existing systems", "complete"],
-    ["02", "Map the workflow", "complete"],
-    ["03", "Build a reliable solution", "active"],
-    ["04", "Verify and document", "pending"],
-  ];
+  const [mode, setMode] = useState<"software" | "support" | "network">("software");
+  const [networkFocus, setNetworkFocus] = useState<"dns" | "dhcp" | "directory">("dns");
+  const focusCopy = {
+    dns: "DNS translates a service name into the network address a client needs to reach it.",
+    dhcp: "DHCP provides clients with network configuration such as an IP address, gateway and DNS server.",
+    directory: "Directory services centralise identity, authentication and access to managed resources.",
+  };
+  const tabs = [
+    ["software", "Software workflow"],
+    ["support", "IT support"],
+    ["network", "Network services"],
+  ] as const;
   return (
     <div className="overflow-hidden rounded-[4px] border border-line bg-[#11110e] text-[#e8e7df] shadow-[0_18px_60px_-30px_rgba(0,0,0,.65)]">
-      <div className="flex items-center justify-between border-b border-white/10 px-4 py-3">
-        <div className="flex items-center gap-2"><span className="h-2 w-2 rounded-full bg-[#f36b42]" /><span className="h-2 w-2 rounded-full bg-[#d9b45b]" /><span className="h-2 w-2 rounded-full bg-[#65b98c]" /><span className="ml-2 font-mono text-[10px] text-white/45">mark / systems-agent</span></div>
-        <span className="font-mono text-[10px] text-[#70cdbb]">SESSION 001</span>
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 px-4 py-3">
+        <div className="flex items-center gap-2"><span className="h-2 w-2 rounded-full bg-[#f36b42]" /><span className="h-2 w-2 rounded-full bg-[#d9b45b]" /><span className="h-2 w-2 rounded-full bg-[#65b98c]" /><span className="ml-2 font-mono text-[10px] text-white/55">mark / technical-lab</span></div>
+        <span className="font-mono text-[9px] text-[#70cdbb]">INTERACTIVE DEMO · SAMPLE DATA</span>
       </div>
-      <div className="grid md:grid-cols-[1fr_1.08fr]">
+      <div className="flex flex-wrap gap-2 border-b border-white/10 px-4 py-3">
+        {tabs.map(([id, label]) => <button key={id} type="button" onClick={() => setMode(id)} className={"rounded-[3px] border px-3 py-2 font-mono text-[9px] uppercase tracking-wider transition-colors " + (mode === id ? "border-[#70cdbb]/70 bg-[#70cdbb]/10 text-[#9be8d9]" : "border-white/10 text-white/55 hover:border-white/30 hover:text-white/85")}>{label}</button>)}
+      </div>
+      {mode === "software" && <div className="grid md:grid-cols-[1fr_1.08fr]">
         <div className="border-b border-white/10 p-4 md:border-b-0 md:border-r">
-          <div className="mb-4 flex items-center gap-2 text-[11px] text-white/45"><Terminal size={13} /> WORKSPACE</div>
+          <div className="mb-4 flex items-center gap-2 text-[11px] text-white/50"><Terminal size={13}/> WORKSPACE</div>
           {["src", "  automation", "  integrations", "  workflows", "docs", "  system-map.md", "tests", "  validation.spec.ts"].map((f, i) => <div key={f} className={"flex items-center gap-2 py-1.5 font-mono text-[11px] " + (i === 3 || i === 6 ? "text-[#70cdbb]" : "text-white/60")}><span className="text-white/25">{f.trim().startsWith(" ") ? "↳" : "▸"}</span>{f.trim()}</div>)}
-          <div className="mt-5 rounded-[3px] border border-white/10 bg-white/[.035] p-3">
-            <div className="mb-2 flex items-center gap-2 font-mono text-[10px] text-white/40"><Braces size={12}/> workflow.ts</div>
-            <div className="space-y-1 font-mono text-[10px] leading-relaxed sm:text-[11px]"><p><span className="text-[#c792ea]">async function</span> <span className="text-[#82aaff]">runWorkflow</span>() {"{"}</p><p className="pl-3 text-[#89ddff]">const context = await inspect();</p><p className="pl-3 text-[#89ddff]">const plan = map(context);</p><p className="pl-3 text-[#c3e88d]">return verify(plan);</p><p>{"}"}</p></div>
-          </div>
+          <div className="mt-5 rounded-[3px] border border-white/10 bg-white/[.035] p-3"><div className="mb-2 flex items-center gap-2 font-mono text-[10px] text-white/45"><Braces size={12}/> workflow.ts</div><div className="space-y-1 font-mono text-[10px] leading-relaxed sm:text-[11px]"><p><span className="text-[#c792ea]">async function</span> <span className="text-[#82aaff]">runWorkflow</span>() {"{"}</p><p className="pl-3 text-[#89ddff]">const context = await inspect();</p><p className="pl-3 text-[#89ddff]">const plan = map(context);</p><p className="pl-3 text-[#c3e88d]">return verify(plan);</p><p>{"}"}</p></div></div>
         </div>
-        <div className="p-4">
-          <div className="mb-4 flex items-center gap-2 text-[11px] text-white/45"><Bot size={14}/> BUILD PLAN <span className="ml-auto rounded-full bg-[#70cdbb]/10 px-2 py-1 text-[9px] text-[#70cdbb]">IN PROGRESS</span></div>
-          <p className="mb-4 text-[13px] leading-relaxed text-white/80">Design a workflow that reduces repetitive work without compromising data quality.</p>
-          <div className="space-y-3">{steps.map(([n, label, status]) => <div key={n} className="flex items-start gap-3"><span className="pt-0.5 font-mono text-[10px] text-white/30">{n}</span><span className={"mt-0.5 grid h-4 w-4 shrink-0 place-items-center rounded-full border " + (status === "complete" ? "border-[#70cdbb] bg-[#70cdbb] text-[#11110e]" : status === "active" ? "border-[#70cdbb] text-[#70cdbb]" : "border-white/20 text-white/20")}>{status === "complete" ? <Check size={10}/> : status === "active" ? <span className="h-1.5 w-1.5 rounded-full bg-current"/> : null}</span><span className={"text-[11px] " + (status === "pending" ? "text-white/30" : "text-white/75")}>{label}</span></div>)}</div>
-          <div className="mt-6 border-t border-white/10 pt-3 font-mono text-[10px] text-white/35">4 stages · human-reviewed · documented</div>
-        </div>
-      </div>
+        <div className="p-4"><div className="mb-4 flex items-center gap-2 text-[11px] text-white/50"><Bot size={14}/> BUILD PLAN <span className="ml-auto rounded-full bg-[#70cdbb]/10 px-2 py-1 text-[9px] text-[#70cdbb]">IN PROGRESS</span></div><p className="mb-4 text-[13px] leading-relaxed text-white/80">Turn a loosely defined task into a repeatable, testable workflow.</p><div className="space-y-3">{[["01","Inspect the current system"],["02","Map the required workflow"],["03","Implement the smallest useful change"],["04","Test, verify and document"]].map(([n,label],i)=><div key={n} className="flex items-center gap-3 text-[11px]"><span className="font-mono text-white/30">{n}</span><span className={"grid h-4 w-4 place-items-center rounded-full border " + (i<2 ? "border-[#70cdbb] bg-[#70cdbb] text-[#11110e]" : "border-white/25 text-white/35")}>{i<2 ? <Check size={10}/> : <span className="h-1 w-1 rounded-full bg-current"/>}</span><span className="text-white/75">{label}</span></div>)}</div><div className="mt-6 border-t border-white/10 pt-3 font-mono text-[10px] text-white/40">4 stages · human-reviewed · documented</div></div>
+      </div>}
+      {mode === "support" && <div className="grid gap-5 p-4 md:grid-cols-[1fr_1fr]">
+        <div><div className="mb-3 flex items-center gap-2 text-[11px] text-white/50"><Terminal size={13}/> SERVICE DESK / SAMPLE TICKET</div><div className="rounded border border-white/10 bg-white/[.035] p-3"><div className="flex justify-between gap-3"><span className="font-mono text-[10px] text-[#70cdbb]">TICKET #IT-014</span><span className="font-mono text-[9px] text-white/40">SIMULATED</span></div><h3 className="mt-2 text-[13px] font-semibold">User cannot access an internal service</h3><p className="mt-2 text-[11px] leading-5 text-white/55">Example workflow for structured troubleshooting. No live company systems are connected.</p></div></div>
+        <div><div className="mb-3 text-[11px] text-white/50">RESOLUTION PATH</div><div className="space-y-2">{["Capture the issue and affected user","Check device, network and name resolution","Test access and isolate the failing layer","Apply approved fix or escalate","Confirm service restored and document"].map((step,i)=><div key={step} className="flex items-center gap-3 rounded border border-white/10 px-3 py-2"><span className="font-mono text-[9px] text-[#70cdbb]">0{i+1}</span><span className="text-[10px] text-white/75">{step}</span></div>)}</div></div>
+      </div>}
+      {mode === "network" && <div className="p-4">
+        <div className="mb-4 text-[11px] text-white/50">SELECT A NETWORK SERVICE TO EXPLORE</div>
+        <div className="grid gap-2 sm:grid-cols-3">{[["dns","DNS","Name resolution"],["dhcp","DHCP","Address assignment"],["directory","Active Directory","Identity & access"]].map(([id,label,sub])=><button key={id} type="button" onClick={() => setNetworkFocus(id as typeof networkFocus)} className={"rounded border p-3 text-left transition-colors " + (networkFocus===id ? "border-[#70cdbb]/70 bg-[#70cdbb]/10" : "border-white/10 bg-white/[.025] hover:border-white/30")}><span className="block font-mono text-[11px] text-[#9be8d9]">{label}</span><span className="mt-1 block text-[10px] text-white/45">{sub}</span></button>)}</div>
+        <div className="mt-4 rounded border border-white/10 bg-white/[.035] p-4"><div className="font-mono text-[9px] uppercase tracking-wider text-[#70cdbb]">Service explanation</div><p className="mt-2 text-[12px] leading-6 text-white/75">{focusCopy[networkFocus]}</p><div className="mt-3 flex flex-wrap items-center gap-2 text-[9px] font-mono text-white/40"><span>CLIENT</span><span>→</span><span>{networkFocus==="dns" ? "DNS SERVER" : networkFocus==="dhcp" ? "DHCP SERVER" : "DIRECTORY SERVICE"}</span><span>→</span><span>NETWORK RESOURCE</span></div></div>
+      </div>}
+      <div className="border-t border-white/10 px-4 py-3 font-mono text-[9px] text-white/35">Illustrative learning demos · sample scenarios · no production environment access</div>
     </div>
   );
 }
@@ -246,17 +268,20 @@ export default function Home() {
           <a href="#contact" className="hero-meta-chip inline-flex items-center gap-2 rounded-full border border-line px-3 py-1.5 font-mono text-[10px] text-muted"><span className="h-1.5 w-1.5 rounded-full bg-teal pulse-dot"/> NAIROBI, KENYA <ArrowUpRight size={11}/></a>
           <a href="#contact" className="hero-meta-chip font-mono text-[10px] text-subtle">AVAILABLE FOR SELECT PROJECTS · 2026 <ArrowUpRight size={10}/></a>
         </div>
-        <div className="grid gap-8 md:grid-cols-1 md:items-end">
-          <div>
+        <div className="grid gap-9 md:grid-cols-[minmax(0,1fr)_minmax(300px,.82fr)] md:items-center xl:gap-12">
+          <div className="min-w-0">
             <p className={mono}>SOFTWARE · SYSTEMS · AUTOMATION</p>
             <RotatingName />
-            <p className="mt-6 max-w-[480px] text-[16px] leading-7 text-muted">{profile.tagline}</p>
+            <p className="mt-6 max-w-[520px] text-[16px] leading-7 text-muted">{profile.tagline}</p>
             <div className="mt-7 flex flex-wrap gap-3">
               <a href="#contact" className="pill-primary">Start a conversation <ArrowUpRight size={15}/></a>
               <a href={profile.cvAi} download className="pill-outline py-2.5">Download CV <Download size={14}/></a>
+              <a href="/experience" className="pill-outline py-2.5">Explore experience <ArrowUpRight size={14}/></a>
             </div>
           </div>
-          <NetworkVisual />
+          <div className="min-w-0 w-full max-w-[420px] justify-self-center md:justify-self-end">
+            <NetworkVisual />
+          </div>
         </div>
         <div className="mt-12 grid grid-cols-2 gap-4 border-t border-line pt-5 sm:grid-cols-4">
           {[["01","AI & automation"],["02","Full-stack builds"],["03","ICT infrastructure"],["04","Enterprise systems"]].map(([n,t]) => <div key={n} className="flex items-center gap-3"><span className="font-mono text-[10px] text-teal">{n}</span><span className="text-[12px] text-muted">{t}</span></div>)}
@@ -347,8 +372,11 @@ export default function Home() {
 
       <section id="experience" className="border-y border-line bg-elev/35 py-16 sm:py-20">
         <div className={sectionClass}>
-          <Reveal><SectionHeading eyebrow="06 / EXPERIENCE" title="Work in real operating environments." /></Reveal>
-          <div className="space-y-3">{experience.map((role,i)=><Reveal key={role.id} delay={i*40}><article className="rounded-[4px] border border-line bg-bg p-5"><div className="flex flex-col justify-between gap-2 sm:flex-row"><div><h3 className="text-[15px] font-semibold">{role.title}</h3><p className="mt-1 text-[12px] text-muted">{role.org} · {role.place}</p></div><span className="font-mono text-[10px] text-teal">{role.period}</span></div><ul className="mt-4 space-y-2">{role.bullets.map(b=><li key={b} className="flex gap-2 text-[12px] leading-6 text-muted"><span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-teal"/>{b}</li>)}</ul></article></Reveal>)}</div>
+          <Reveal><SectionHeading eyebrow="06 / EXPERIENCE" title="Experience across people, platforms and infrastructure." description="From enterprise IT support and registration operations to SAP workflows and independent software development. Explore the responsibilities, systems and technical context behind each role." /></Reveal>
+          <div className="grid gap-3 sm:grid-cols-2">
+            {experience.map((role,i)=><Reveal key={role.id} delay={i*45}><article className="h-full rounded-[4px] border border-line bg-bg p-5 transition-all duration-300 hover:-translate-y-1 hover:border-teal/40"><div className="font-mono text-[9px] uppercase tracking-wider text-teal">{role.period}</div><h3 className="mt-2 text-[15px] font-semibold">{role.title}</h3><p className="mt-1 text-[11px] text-muted">{role.org} · {role.place}</p><p className="mt-4 text-[11px] leading-5 text-muted">{role.bullets[0]}</p><span className="mt-4 inline-flex items-center gap-1 text-[10px] text-teal">Explore role details <ArrowUpRight size={12}/></span></article></Reveal>)}
+          </div>
+          <div className="mt-6"><a href="/experience" className="pill-outline inline-flex">View detailed professional experience <ArrowUpRight size={14}/></a></div>
         </div>
       </section>
 
