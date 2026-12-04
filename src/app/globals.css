@@ -404,3 +404,66 @@ section[id] { scroll-margin-top: 82px; }
   .impact-card { transition: border-color .15s ease, background-color .15s ease; }
   .impact-card:hover, .impact-card:focus-visible { transform: none; }
 }
+
+
+/* Square, radial capability network: preserve the actual geometry. */
+.network-visual {
+  width: 100%;
+  max-width: 520px;
+  min-height: 0 !important;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  background-color: #020b0b;
+  background-image:
+    radial-gradient(circle at center, rgba(53, 220, 190, .13), transparent 47%),
+    linear-gradient(rgba(94,255,225,.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(94,255,225,.045) 1px, transparent 1px);
+  background-size: auto, 22px 22px, 22px 22px;
+  box-shadow: inset 0 0 60px rgba(0,0,0,.24);
+}
+.network-visual::after {
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(circle at center, transparent 42%, rgba(1,8,8,.38) 100%);
+}
+.network-visual .network-signal {
+  overflow: hidden;
+  z-index: 2;
+}
+.network-orbit-glow {
+  background:
+    radial-gradient(circle, transparent 38%, rgba(78,255,220,.06) 39%, transparent 40%),
+    radial-gradient(circle, transparent 49%, rgba(78,255,220,.10) 49.3%, transparent 49.8%);
+  pointer-events: none;
+}
+.name-slot {
+  display: block;
+  height: .92em;
+  overflow: hidden;
+  line-height: .92;
+}
+.name-slot-text {
+  display: block;
+  animation: name-slot-enter .58s cubic-bezier(.2,.7,.2,1) both;
+}
+@keyframes name-slot-enter {
+  from { opacity: 0; transform: translateY(72%); filter: blur(5px); }
+  to { opacity: 1; transform: translateY(0); filter: blur(0); }
+}
+.hero-meta-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  transition: transform .22s ease, border-color .22s ease, color .22s ease, box-shadow .22s ease;
+}
+.hero-meta-chip:hover {
+  transform: translateY(-2px) scale(1.025);
+  border-color: color-mix(in srgb, var(--teal) 60%, var(--line));
+  color: var(--fg);
+  box-shadow: 0 8px 26px -18px var(--teal);
+}
+@media (prefers-reduced-motion: reduce) {
+  .name-slot-text { animation: none; }
+  .hero-meta-chip { transition: none; }
+  .hero-meta-chip:hover { transform: none; }
+}
