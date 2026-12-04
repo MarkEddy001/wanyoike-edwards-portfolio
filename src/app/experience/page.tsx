@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import {
-  ArrowLeft, ArrowUpRight, Check, Code2, Database, GraduationCap,
+  ArrowLeft, ArrowUpRight, Check, Code2, Database,
   Headphones, Network, Server, ShieldCheck, Workflow,
 } from "lucide-react";
 
