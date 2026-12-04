@@ -54,8 +54,9 @@ export const projects: Project[] = [
     summary:
       "An end-to-end platform for healthcare providers to register clients, manage program enrollment and track records, with an API layer that exposes client profiles to external systems.",
     stack: ["React", "TypeScript", "Vite", "Tailwind CSS", "TanStack Query", "Radix UI"],
-    href: "https://afya-health-connect.lovable.app",
-    hrefLabel: "Open prototype",
+    href: "/projects/afya",
+    hrefLabel: "View case study",
+    demo: "https://afya-health-connect.lovable.app",
     repo: "https://github.com/MarkEddy001/afya-health-connect",
     presentation: "https://docs.google.com/presentation/d/1hGNdHiflqHMFSaCehNP5ghKXZjbZM8zJ8P_dnpXNxEk/edit?usp=sharing",
   },
@@ -68,7 +69,9 @@ export const projects: Project[] = [
     summary:
       "Production-style registration, login and password reset on industry-standard security practices, plus an LLM-powered assistant that explains the API endpoints to developers.",
     stack: ["React", "Node.js", "Express", "MongoDB", "JWT", "bcrypt", "Mailtrap"],
-    hrefLabel: "Repository",
+    href: "/projects/secure-authentication",
+    hrefLabel: "View case study",
+    demo: "https://mern-secure-authentication.onrender.com",
     repo: "https://github.com/MarkEddy001/MERN-SECURE-AUTHENTICATION",
   },
   {
@@ -80,7 +83,8 @@ export const projects: Project[] = [
     summary:
       "A full-stack ERC-20 token swap application, delivered independently from system design and API integration through to a deployed working prototype.",
     stack: ["React", "JavaScript", "wagmi", "ethers.js", "Moralis", "Express"],
-    hrefLabel: "Repository",
+    href: "/projects/jamboswap",
+    hrefLabel: "View case study",
     repo: "https://github.com/MarkEddy001/dexStarter",
   },
   {
@@ -91,8 +95,22 @@ export const projects: Project[] = [
     tileVariant: "slate",
     summary: "A scenario-based exploration of risks that emerge when language-model agents can use tools, with examples covering prompt injection, excessive permissions and defensive controls.",
     stack: ["Python", "LLM APIs", "OpenRouter", "Prompt-injection defence", "Tool permissions"],
-    hrefLabel: "View source and scenarios",
+    href: "/projects/ai-agent-security",
+    hrefLabel: "View case study",
     repo: "https://github.com/MarkEddy001/Securing-AI-Agents-When-Your-LLM-Has-Tool-Access",
+  },
+  {
+    id: "kenyadata",
+    title: "KenyaData Pro — Cultural AI & Data Platform",
+    label: "Independent build · Rocket.new · Prototype",
+    tile: "KenyaData Pro",
+    tileVariant: "teal",
+    summary: "A Kenyan cultural-data platform concept exploring dataset discovery, community contribution, AI experimentation and responsible data governance through an interactive multi-section application.",
+    stack: ["React 18", "Vite", "JavaScript", "Redux Toolkit", "Tailwind CSS", "React Router", "D3.js", "Recharts", "Framer Motion"],
+    href: "/projects/kenyadata-pro",
+    hrefLabel: "View case study",
+    repo: "https://github.com/MarkEddy001/kenyadata_pro",
+    demo: "https://kenyadata-pro-9wo279.app.builtwithrocket.new",
   },
   {
     id: "loopdrive",
@@ -102,7 +120,8 @@ export const projects: Project[] = [
     tileVariant: "teal",
     summary: "An early concept exploring how electric mobility systems might improve energy efficiency through smarter use, recovery and management of available energy. The engineering model and feasibility remain to be researched and validated.",
     stack: ["Electric mobility", "Energy efficiency", "Systems thinking", "Concept research"],
-    hrefLabel: "Concept overview",
+    href: "/projects/loopdrive",
+    hrefLabel: "View concept",
   },
 ];
 
