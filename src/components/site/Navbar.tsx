@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Github } from "lucide-react";
+import { Github, Mail } from "lucide-react";
 import { profile } from "@/lib/data";
 import { cn } from "@/lib/utils";
 import { Logo } from "./Logo";
@@ -46,12 +46,31 @@ const NAV: NavItem[] = [
 export function Navbar() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [activeHref, setActiveHref] = useState("");
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 48);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    const path = window.location.pathname;
+    if (path === "/experience") setActiveHref("/experience");
+    if (path !== "/") return;
+    const ids = NAV.map((item) => item.href).filter((href) => href.startsWith("#")).map((href) => href.slice(1));
+    const sections = ids.map((id) => document.getElementById(id)).filter(Boolean) as HTMLElement[];
+    if (!sections.length) return;
+    const observer = new IntersectionObserver((entries) => {
+      const visible = entries.filter((entry) => entry.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+      if (visible) setActiveHref("#" + visible.target.id);
+    }, { rootMargin: "-22% 0px -62% 0px", threshold: [0, .15, .35, .6] });
+    sections.forEach((section) => observer.observe(section));
+    const onHash = () => setActiveHref(window.location.hash);
+    window.addEventListener("hashchange", onHash);
+    if (window.location.hash) setActiveHref(window.location.hash);
+    return () => { observer.disconnect(); window.removeEventListener("hashchange", onHash); };
   }, []);
 
   useEffect(() => {
@@ -86,7 +105,8 @@ export function Navbar() {
             <li key={item.label} className="group relative">
               <a
                 href={item.href}
-                className="block rounded-full px-4 py-1.5 text-[14.5px] text-fg/90 transition-colors hover:text-fg"
+                aria-current={activeHref === item.href ? (item.href.startsWith("#") ? "location" : "page") : undefined}
+                className={"site-nav-link block rounded-full px-4 py-1.5 text-[14.5px] text-fg/90 " + (activeHref === item.href ? "font-semibold" : "")}
               >
                 {item.label}
               </a>
@@ -123,8 +143,8 @@ export function Navbar() {
             <Github size={17} strokeWidth={2.1} className="transition-transform duration-300 group-hover:rotate-[-8deg] group-hover:scale-110"/>
             <span className="hidden sm:inline">GitHub</span>
           </a>
-          <a href="#contact" className="pill-outline hidden sm:inline-flex">
-            Contact
+          <a href="#contact" className="pill-outline hidden items-center gap-2 sm:inline-flex">
+            <Mail size={14}/> Contact
           </a>
           <a
             href={profile.cvAi}
