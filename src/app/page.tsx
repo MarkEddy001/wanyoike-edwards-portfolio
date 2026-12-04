@@ -25,43 +25,55 @@ const skillGroups = [
   { id: "security", title: "Security & cryptography", detail: "Security fundamentals, secure application practices and foundational cryptography concepts.", items: ["Cybersecurity fundamentals", "API security", "Hashing concepts", "RSA concepts"] },
   { id: "web3", title: "Web3 & digital assets", detail: "A project-based introduction to decentralized application patterns.", items: ["ERC-20", "DEX prototype", "Smart-contract integration concepts"] },
 ];
-const skillNodeIndexes = [3, 8, 13, 18, 23, 28, 33, 38];
+const networkNodes = [
+  { x: 50, y: 50 },
+  ...[6, 10, 12, 13].flatMap((count, ringIndex) =>
+    Array.from({ length: count }, (_, i) => {
+      const angle = (i / count) * Math.PI * 2 + ringIndex * 0.16;
+      const radius = [13, 24, 35, 45][ringIndex];
+      return { x: 50 + Math.cos(angle) * radius, y: 50 + Math.sin(angle) * radius };
+    }),
+  ),
+];
+const networkEdges = networkNodes.flatMap((node, index) =>
+  networkNodes.slice(index + 1).flatMap((other, offset) =>
+    Math.hypot(node.x - other.x, node.y - other.y) <= 22.5
+      ? [[index, index + offset + 1] as const]
+      : [],
+  ),
+);
+const skillNodeIndexes = [1, 7, 13, 19, 25, 31, 36, 41];
 
 function NetworkVisual() {
   const [pointer, setPointer] = useState<{ x: number; y: number } | null>(null);
   const [selectedSkill, setSelectedSkill] = useState<string | null>(null);
-  const nodes = Array.from({ length: 42 }, (_, i) => ({
-    x: 8 + (i % 7) * 18 + Math.sin(i * 4) * 2.2,
-    y: 12 + Math.floor(i / 7) * 15 + Math.cos(i * 2) * 2,
-  }));
-  const activeNodes = nodes.map((node) => {
+  const activeNodes = networkNodes.map((node) => {
     if (!pointer) return node;
     const dx = node.x - pointer.x;
     const dy = node.y - pointer.y;
     const distance = Math.hypot(dx, dy) || 1;
-    const influence = Math.max(0, 1 - distance / 25);
-    const movement = influence * 3.8;
+    const influence = Math.max(0, 1 - distance / 22);
+    const movement = influence * 2.5;
     return { x: node.x + (dx / distance) * movement, y: node.y + (dy / distance) * movement };
   });
   const selected = skillGroups.find((group) => group.id === selectedSkill);
-  const route = "M2 82 L18 69 L34 74 L49 48 L65 54 L82 27 L99 34 L122 10";
+  const route = "M50 5 A45 45 0 1 1 49.99 5";
   const chips = [
     ["DNS", "infrastructure"], ["API", "backend"], ["SAP", "automation"],
     ["LLM", "ai"], ["SQL", "languages"], ["CI/CD", "automation"],
   ] as const;
   return (
     <div
-      className="network-visual relative h-[320px] w-full overflow-hidden rounded-[4px] border border-line bg-[#020b0b] cursor-crosshair sm:h-[410px] lg:h-[455px]"
-      aria-label="Interactive skills network. Select a highlighted node or a capability tag to explore skills."
+      className="network-visual relative mx-auto aspect-square w-full max-w-[520px] overflow-hidden rounded-[8px] border border-line bg-[#020b0b] cursor-crosshair"
+      aria-label="Interactive circular skills network. Select a highlighted node or capability tag to explore skills."
       onPointerMove={(event) => {
         if (event.pointerType === "touch") return;
         const bounds = event.currentTarget.getBoundingClientRect();
-        setPointer({ x: ((event.clientX - bounds.left) / bounds.width) * 124, y: ((event.clientY - bounds.top) / bounds.height) * 112 });
+        setPointer({ x: ((event.clientX - bounds.left) / bounds.width) * 100, y: ((event.clientY - bounds.top) / bounds.height) * 100 });
       }}
       onPointerLeave={() => setPointer(null)}
     >
-      <img src="https://fstech.digital/images/blog/dados-substantivos-negocio-cover.jpg" alt="" aria-hidden="true" className="network-hero-image absolute inset-0 h-full w-full object-cover" loading="eager" />
-      <div className="network-image-tint absolute inset-0" />
+      <div className="absolute inset-0 network-orbit-glow" />
       <div className="absolute left-4 top-4 z-10 flex items-center gap-2">
         <span className="h-1.5 w-1.5 rounded-full bg-teal pulse-dot" />
         <span className="font-mono text-[10px] uppercase tracking-[.12em] text-white/75">Capability network / interactive</span>
@@ -70,44 +82,40 @@ function NetworkVisual() {
         <div className="font-display text-[28px] leading-none text-teal">08</div>
         <div className="font-mono text-[9px] uppercase tracking-[.12em] text-white/65">Skill clusters</div>
       </div>
-      <svg viewBox="0 0 124 112" className="network-signal absolute inset-0 h-full w-full" preserveAspectRatio="none" role="group" aria-label="Select a highlighted node to inspect its skills">
-        {activeNodes.map((n, i) => {
-          const right = activeNodes[i + 1];
-          const down = activeNodes[i + 7];
-          const groupIndex = skillNodeIndexes.indexOf(i);
+      <svg viewBox="0 0 100 100" className="network-signal absolute inset-0 h-full w-full" preserveAspectRatio="xMidYMid meet" role="group" aria-label="Select a highlighted node to inspect its skills">
+        {networkEdges.map(([from, to]) => <line key={`${from}-${to}`} x1={activeNodes[from].x} y1={activeNodes[from].y} x2={activeNodes[to].x} y2={activeNodes[to].y} className="network-line network-line-soft" />)}
+        {activeNodes.map((node, index) => {
+          const groupIndex = skillNodeIndexes.indexOf(index);
           const group = groupIndex >= 0 ? skillGroups[groupIndex] : null;
           const isSelected = group?.id === selectedSkill;
-          return <g key={i}>
-            {i % 7 !== 6 && right && <line x1={n.x} y1={n.y} x2={right.x} y2={right.y} className="network-line network-line-soft" />}
-            {down && <line x1={n.x} y1={n.y} x2={down.x} y2={down.y} className="network-line network-line-soft" />}
-            {group ? (
-              <g
-                className="skill-node"
-                role="button"
-                tabIndex={0}
-                aria-label={group.title}
-                aria-pressed={isSelected}
-                onClick={() => setSelectedSkill(group.id)}
-                onKeyDown={(event) => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); setSelectedSkill(group.id); } }}
-              >
-                <circle cx={n.x} cy={n.y} r="6.5" fill="transparent" />
-                <circle cx={n.x} cy={n.y} r={isSelected ? 4.2 : 3.2} className={isSelected ? "skill-node-ring selected" : "skill-node-ring"} />
-                <circle cx={n.x} cy={n.y} r="1.25" className="skill-node-core" />
-              </g>
-            ) : <circle cx={n.x} cy={n.y} r={i % 5 === 0 ? 1.05 : .55} className={i % 5 === 0 ? "network-node active" : "network-node"} />}
-          </g>;
+          return group ? (
+            <g
+              key={index}
+              className="skill-node"
+              role="button"
+              tabIndex={0}
+              aria-label={group.title}
+              aria-pressed={isSelected}
+              onClick={() => setSelectedSkill(group.id)}
+              onKeyDown={(event) => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); setSelectedSkill(group.id); } }}
+            >
+              <circle cx={node.x} cy={node.y} r="5.2" fill="transparent" />
+              <circle cx={node.x} cy={node.y} r={isSelected ? 3.1 : 2.5} className={isSelected ? "skill-node-ring selected" : "skill-node-ring"} />
+              <circle cx={node.x} cy={node.y} r="0.9" className="skill-node-core" />
+            </g>
+          ) : <circle key={index} cx={node.x} cy={node.y} r={index % 5 === 0 ? 0.9 : 0.55} className={index % 5 === 0 ? "network-node active" : "network-node"} />;
         })}
-        {pointer && <circle cx={pointer.x} cy={pointer.y} r="6" className="network-cursor" />}
+        {pointer && <circle cx={pointer.x} cy={pointer.y} r="4.2" className="network-cursor" />}
         <path d={route} className="network-route" />
         <path d={route} className="network-signal-trail" />
-        <circle r="1.8" className="network-packet"><animateMotion dur="7s" repeatCount="indefinite" path={route} /></circle>
-        <circle r="1.1" className="network-packet packet-secondary"><animateMotion dur="9s" begin="-4s" repeatCount="indefinite" path={route} /></circle>
+        <circle r="1.3" className="network-packet"><animateMotion dur="8s" repeatCount="indefinite" path={route} /></circle>
+        <circle r="0.9" className="network-packet packet-secondary"><animateMotion dur="11s" begin="-5s" repeatCount="indefinite" path={route} /></circle>
       </svg>
-      <div className="absolute bottom-4 left-4 right-4 z-20 flex flex-wrap gap-2">
-        {chips.map(([label, group]) => <button key={label} type="button" onClick={() => setSelectedSkill(group)} className={"rounded-[3px] border min-h-[40px] px-3 py-2.5 font-mono text-[10px] backdrop-blur-sm transition-colors " + (selectedSkill === group ? "border-teal bg-teal/20 text-white" : "border-white/20 bg-[#03100f]/80 text-white/80 hover:border-teal hover:text-white")}>{label}</button>)}
+      <div className="absolute bottom-4 left-4 right-4 z-20 flex flex-wrap justify-center gap-2">
+        {chips.map(([label, group]) => <button key={label} type="button" onClick={() => setSelectedSkill(group)} className={"rounded-[3px] border min-h-[36px] px-2.5 py-2 font-mono text-[9px] backdrop-blur-sm transition-colors " + (selectedSkill === group ? "border-teal bg-teal/20 text-white" : "border-white/20 bg-[#03100f]/85 text-white/80 hover:border-teal hover:text-white")}>{label}</button>)}
       </div>
-      <div className="absolute bottom-[62px] left-4 z-10 font-mono text-[9px] uppercase tracking-[.12em] text-white/60">Select a glowing node or tag</div>
-      {selected && <div className="skill-detail absolute left-4 right-4 top-14 z-20 max-w-[360px] rounded-[4px] border border-teal/40 bg-[#03100f]/95 p-4 text-white shadow-2xl backdrop-blur-md sm:left-auto sm:right-5 sm:top-14">
+      <div className="absolute bottom-[58px] left-4 z-10 font-mono text-[8px] uppercase tracking-[.12em] text-white/60">Select a glowing node or tag</div>
+      {selected && <div className="skill-detail absolute left-4 right-4 top-14 z-20 max-w-[340px] rounded-[4px] border border-teal/40 bg-[#03100f]/95 p-4 text-white shadow-2xl backdrop-blur-md sm:left-auto sm:right-5 sm:top-14">
         <div className="flex items-start justify-between gap-3">
           <div><div className="font-mono text-[9px] uppercase tracking-[.14em] text-teal">Capability / selected</div><h3 className="mt-1 text-[15px] font-semibold">{selected.title}</h3></div>
           <button type="button" onClick={() => setSelectedSkill(null)} aria-label="Close skill details" className="rounded border border-white/20 px-2 py-1 text-xs text-white/70 hover:border-teal hover:text-white">Close</button>
@@ -117,6 +125,23 @@ function NetworkVisual() {
       </div>}
       <div className="pointer-events-none absolute inset-0 network-scanline" />
     </div>
+  );
+}
+
+function RotatingName() {
+  const names = ["WANYOIKE", "MARK", "EDWARDS"];
+  const [index, setIndex] = useState(0);
+  useEffect(() => {
+    const timer = window.setInterval(() => setIndex((current) => (current + 1) % names.length), 2600);
+    return () => window.clearInterval(timer);
+  }, []);
+  const first = names[index];
+  const second = names[(index + 1) % names.length];
+  return (
+    <h1 aria-label="Wanyoike Mark Edwards" className="mt-4 font-display text-[clamp(3rem,9vw,6.3rem)] uppercase leading-[.88] tracking-[-.055em] text-fg">
+      <span className="name-slot"><span key={first} className="name-slot-text">{first}</span></span>
+      <span className="name-slot text-muted"><span key={second} className="name-slot-text">{second}</span></span>
+    </h1>
   );
 }
 
@@ -217,13 +242,13 @@ export default function Home() {
 
       <section className={sectionClass + " pb-16 pt-14 sm:pb-24 sm:pt-24"}>
         <div className="mb-7 flex flex-wrap items-center gap-2">
-          <span className="inline-flex items-center gap-2 rounded-full border border-line px-3 py-1.5 font-mono text-[10px] text-muted"><span className="h-1.5 w-1.5 rounded-full bg-teal pulse-dot"/> NAIROBI, KENYA</span>
-          <span className="font-mono text-[10px] text-subtle">AVAILABLE FOR SELECT PROJECTS · 2026</span>
+          <a href="#contact" className="hero-meta-chip inline-flex items-center gap-2 rounded-full border border-line px-3 py-1.5 font-mono text-[10px] text-muted"><span className="h-1.5 w-1.5 rounded-full bg-teal pulse-dot"/> NAIROBI, KENYA <ArrowUpRight size={11}/></a>
+          <a href="#contact" className="hero-meta-chip font-mono text-[10px] text-subtle">AVAILABLE FOR SELECT PROJECTS · 2026 <ArrowUpRight size={10}/></a>
         </div>
         <div className="grid gap-8 md:grid-cols-1 md:items-end">
           <div>
             <p className={mono}>SOFTWARE · SYSTEMS · AUTOMATION</p>
-            <h1 className="mt-4 font-display text-[clamp(3rem,9vw,6.3rem)] uppercase leading-[.88] tracking-[-.055em] text-fg">WANYOIKE<br/><span className="text-muted">MARK</span></h1>
+            <RotatingName />
             <p className="mt-6 max-w-[480px] text-[16px] leading-7 text-muted">{profile.tagline}</p>
             <div className="mt-7 flex flex-wrap gap-3">
               <a href="#contact" className="pill-primary">Start a conversation <ArrowUpRight size={15}/></a>
@@ -351,22 +376,28 @@ export default function Home() {
 
       <section id="research" className="border-y border-line bg-elev/35 py-20 sm:py-24">
         <div className={sectionClass}>
-          <Reveal><SectionHeading eyebrow="08 / RESEARCH & INTELLIGENCE" title="Questions at the edge of what comes next." description="A developing research notebook on intelligent systems, digital trust and the infrastructure behind emerging technology." /></Reveal>
-          <div className="grid gap-3 md:grid-cols-3">
-            {[
-              {n:"01",tag:"INTELLIGENCE",title:"From narrow AI to AGI",desc:"What distinguishes task-specific systems from more general intelligence? A grounded look at capability, evaluation, agency and the open questions around AGI.",topics:["Model capability","Evaluation","AI agents"]},
-              {n:"02",tag:"CRYPTOGRAPHY",title:"The mathematics of digital trust",desc:"How hashing, public-key cryptography and RSA help protect integrity, authenticate identities and secure information moving across networks.",topics:["Hash functions","RSA","Digital signatures"]},
-              {n:"03",tag:"WHAT COMES NEXT",title:"Preparing for post-quantum security",desc:"Why quantum computing challenges some public-key cryptography, how post-quantum approaches are being developed, and what a careful migration could involve.",topics:["Quantum threat model","PQC","Crypto agility"]},
-            ].map((item,i)=><Reveal key={item.n} delay={i*60}><article className="research-card group flex h-full flex-col rounded-[5px] border border-line bg-bg p-5 sm:p-6">
-              <div className="flex items-center justify-between"><span className="font-mono text-[10px] text-teal">{item.n} / NOTE</span><span className="font-mono text-[9px] tracking-[.14em] text-muted">{item.tag}</span></div>
-              <div className="my-7 grid h-24 place-items-center overflow-hidden rounded-[3px] border border-line bg-elev">
-                {i===0 ? <div className="flex items-center gap-3 font-mono text-[10px] text-muted"><span className="rounded border border-line-strong px-3 py-2">INPUT</span><ArrowUpRight className="text-teal"/><span className="rounded border border-teal/40 bg-teal/10 px-3 py-2 text-teal">MODEL</span><ArrowUpRight className="text-teal"/><span className="rounded border border-line-strong px-3 py-2">OUTPUT</span></div> : i===1 ? <div className="flex items-center gap-2 font-mono text-[10px]"><span className="rounded border border-line-strong px-3 py-2 text-muted">DATA</span><ArrowUpRight className="text-teal"/><span className="rounded border border-teal/40 bg-teal/10 px-3 py-2 text-teal">HASH</span><ArrowUpRight className="text-teal"/><span className="rounded border border-line-strong px-3 py-2 text-muted">VERIFY</span></div> : <div className="flex items-center gap-2 font-mono text-[10px] text-muted"><ShieldCheck size={22} className="text-teal"/><span className="text-teal">CRYPTO</span><span className="text-muted">→</span><span>AGILITY</span><span className="text-muted">→</span><span>RESILIENCE</span></div>}
-              </div>
-              <h3 className="text-[17px] font-semibold tracking-tight">{item.title}</h3><p className="mt-3 flex-1 text-[12px] leading-6 text-muted">{item.desc}</p>
-              <div className="mt-5 flex flex-wrap gap-1.5">{item.topics.map(t=><span key={t} className="rounded-[3px] border border-line px-2 py-1 font-mono text-[9px] text-muted">{t}</span>)}</div>
-              <div className="mt-5 border-t border-line pt-3 font-mono text-[9px] uppercase tracking-wider text-teal">Research direction · Notes in development</div>
-            </article></Reveal>)}
+          <Reveal><SectionHeading eyebrow="08 / RESEARCH & INTELLIGENCE" title="Research, grounded in primary sources." description="A curated research desk covering intelligent systems, AI evaluation and cryptographic resilience. Each update links to its original publisher and carries its publication date." /></Reveal>
+          <div className="mb-5 flex flex-wrap items-center justify-between gap-3 border-y border-line py-3">
+            <span className="font-mono text-[9px] uppercase tracking-[.14em] text-muted">Editorial feed / verified sources</span>
+            <span className="inline-flex items-center gap-2 font-mono text-[9px] text-teal"><span className="h-1.5 w-1.5 rounded-full bg-teal"/> SOURCE-LINKED UPDATES</span>
           </div>
+          <div className="grid gap-3 md:grid-cols-2">
+            {[
+              {date:"03 DEC 2026",source:"NIST · POST-QUANTUM SECURITY",tag:"CRYPTOGRAPHY",title:"NIST responds to new research on cryptographic security",desc:"NIST says its current post-quantum standards remain sound while urging organizations to accelerate careful migration away from quantum-vulnerable cryptography.",url:"https://www.nist.gov/pqc/nist-statement-implications-recent-research-cryptographic-security"},
+              {date:"03 DEC 2026",source:"OPENAI · SAFETY & ALIGNMENT",tag:"AI EVALUATION",title:"How AI alignment is measured",desc:"A practical overview of static evaluations, monitoring during training and deployment, and adversarial auditing—along with the limits of each method.",url:"https://openai.com/index/how-we-measure-alignment/"},
+              {date:"02 DEC 2026",source:"OPENAI · ECONOMIC RESEARCH",tag:"AI IN THE WORKPLACE",title:"The demand for frontier intelligence",desc:"OpenAI reports increased business use of large reasoning models and examines how usage varies across technical roles and task categories.",url:"https://openai.com/index/the-demand-for-frontier-intelligence/"},
+              {date:"27 OCT 2026",source:"NIST · NISTIR 8547",tag:"POST-QUANTUM MIGRATION",title:"Transitioning to post-quantum cryptography standards",desc:"NIST's finalized migration report describes the move from quantum-vulnerable public-key standards toward post-quantum signature and key-establishment schemes.",url:"https://www.nist.gov/publications/transition-post-quantum-cryptography-standards"},
+            ].map((item,i)=><Reveal key={item.url} delay={i*45}>
+              <article className="research-card group flex h-full flex-col rounded-[5px] border border-line bg-bg p-5 sm:p-6">
+                <div className="flex items-center justify-between gap-3"><span className="font-mono text-[9px] text-teal">{item.date}</span><span className="font-mono text-[9px] tracking-[.12em] text-muted">{item.tag}</span></div>
+                <div className="mt-5 font-mono text-[9px] uppercase tracking-[.12em] text-muted">{item.source}</div>
+                <h3 className="mt-2 text-[17px] font-semibold tracking-tight">{item.title}</h3>
+                <p className="mt-3 flex-1 text-[12px] leading-6 text-muted">{item.desc}</p>
+                <a href={item.url} target="_blank" rel="noreferrer" className="mt-5 inline-flex w-fit items-center gap-2 border-t border-line pt-3 font-mono text-[9px] uppercase tracking-wider text-teal transition-colors hover:text-fg">Read original source <ArrowUpRight size={12}/></a>
+              </article>
+            </Reveal>)}
+          </div>
+          <p className="mt-5 text-[10px] leading-5 text-muted">Editorial note: summaries are written for this portfolio; original findings, publication dates and claims belong to the linked publishers. This page is a curated feed, not an autonomous live research agent.</p>
         </div>
       </section>
 
