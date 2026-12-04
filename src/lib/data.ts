@@ -57,6 +57,7 @@ export const projects: Project[] = [
     href: "https://afya-health-connect.lovable.app",
     hrefLabel: "Open prototype",
     repo: "https://github.com/MarkEddy001/afya-health-connect",
+    presentation: "https://docs.google.com/presentation/d/1hGNdHiflqHMFSaCehNP5ghKXZjbZM8zJ8P_dnpXNxEk/edit?usp=sharing",
   },
   {
     id: "auth",
