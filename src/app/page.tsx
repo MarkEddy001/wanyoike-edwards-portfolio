@@ -128,15 +128,16 @@ function NetworkVisual() {
   );
 }
 
+const rotatingNames = ["WANYOIKE", "MARK", "EDWARDS"];
+
 function RotatingName() {
-  const names = ["WANYOIKE", "MARK", "EDWARDS"];
   const [index, setIndex] = useState(0);
   useEffect(() => {
-    const timer = window.setInterval(() => setIndex((current) => (current + 1) % names.length), 2600);
+    const timer = window.setInterval(() => setIndex((current) => (current + 1) % 3), 2600);
     return () => window.clearInterval(timer);
   }, []);
-  const first = names[index];
-  const second = names[(index + 1) % names.length];
+  const first = rotatingNames[index];
+  const second = rotatingNames[(index + 1) % rotatingNames.length];
   return (
     <h1 aria-label="Wanyoike Mark Edwards" className="mt-4 font-display text-[clamp(3rem,9vw,6.3rem)] uppercase leading-[.88] tracking-[-.055em] text-fg">
       <span className="name-slot"><span key={first} className="name-slot-text">{first}</span></span>
