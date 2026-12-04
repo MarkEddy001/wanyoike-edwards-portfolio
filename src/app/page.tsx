@@ -8,7 +8,6 @@ import {
 } from "lucide-react";
 import { profile, projects, capabilities, impact, timeline, experience, education, certifications, ciscoBadges, interests } from "@/lib/data";
 import { AnnouncementBar } from "@/components/site/AnnouncementBar";
-import { FloatingControls } from "@/components/site/FloatingControls";
 import { Navbar } from "@/components/site/Navbar";
 import { Reveal } from "@/components/site/Reveal";
 import { ThemeSwitcher } from "@/components/theme";
@@ -500,7 +499,6 @@ export default function Home() {
           <p className="font-mono text-[9px] text-muted">© {new Date().getFullYear()} WANYOIKE MARK EDWARDS</p>
         </div>
       </footer>
-      <FloatingControls />
     </main>
   );
 }
