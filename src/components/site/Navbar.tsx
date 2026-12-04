@@ -211,9 +211,9 @@ export function Navbar() {
             href={profile.github}
             target="_blank"
             rel="noreferrer"
-            className="py-2 text-center text-[16px] text-muted"
+            className="inline-flex items-center justify-center gap-2 py-2 text-center text-[16px] text-muted"
           >
-            GitHub &#8599;
+            <Github size={17}/> GitHub &#8599;
           </a>
         </div>
       </div>
