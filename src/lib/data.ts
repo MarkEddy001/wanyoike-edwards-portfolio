@@ -31,6 +31,17 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    id: "sentinellab",
+    title: "SentinelLab AI — Defensive Security Operations",
+    label: "Independent build · In development",
+    tile: "SentinelLab AI",
+    tileVariant: "slate",
+    summary: "An offline-first defensive security operations prototype for asset inventory, policy-controlled agent access, event ingestion, findings and replayable Wazuh alert data.",
+    stack: ["Python", "FastAPI", "SQLite", "Policy controls", "Wazuh replay"],
+    href: "/projects/sentinellab-ai",
+    hrefLabel: "Explore case study",
+  },
+  {
     id: "afya",
     title: "Afya — Health Information System",
     label: "Apr 2025 – May 2025",
@@ -253,8 +264,8 @@ export const timeline: TimelineItem[] = [
   {
     id: "freelance",
     kind: "work",
-    role: "Freelance Technology Services",
-    short: "Freelance",
+    role: "Freelance & Independent Technology Projects",
+    short: "Independent projects",
     org: "Self-employed (online)",
     start: ym(2026, 8),
     end: ym(2026, 12),
@@ -277,24 +288,28 @@ export type Role = {
 export const experience: Role[] = [
   {
     id: "freelance",
-    title: "Freelance Technology Services",
-    org: "Self-employed",
-    place: "Online",
+    title: "Freelance & Independent Technology Projects",
+    org: "Independent development",
+    place: "Remote",
     period: "2026 – Present",
-    bullets: ["Working independently online on technology freelance assignments."],
+    bullets: [
+      "Developing SentinelLab AI, an offline-first defensive security operations prototype focused on asset visibility, controlled access, event ingestion and security findings.",
+      "Building and testing Python / FastAPI services, authentication controls, policy checks, SQLite-backed records and replayable Wazuh alert fixtures.",
+      "Documenting architecture, scope boundaries, test evidence and the distinction between simulated lab activity and production integrations.",
+    ],
   },
   {
     id: "nssf",
-    title: "IT Support Technician & Compliance Officer (Intern)",
+    title: "IT Support Technician & Compliance Officer",
     org: "National Social Security Fund (NSSF)",
     place: "Ukunda, Diani, Kwale",
     period: "Jul 2025 – Jul 2026",
     bullets: [
-      "Conducted compliance reviews supporting adherence to corporate governance, data-protection and regulatory frameworks.",
-      "Took part in the Mombasa regional backup data centre project: DHCP/DNS, Active Directory and domain controllers, Hyper-V and Kubernetes for disaster recovery.",
-      "Applied network optimization practices to keep the backup site and NSSF Head Office reliably connected.",
-      "Managed and reconciled over 3,000 client registration records.",
-      "Analyzed departmental workflows to find automation opportunities and streamlined processes across departments.",
+      "Supported compliance reviews and operational record checks against internal procedures, governance requirements and applicable data-protection practices.",
+      "Participated in work associated with the Mombasa regional backup data centre, gaining exposure to DNS and DHCP services, Active Directory and domain controllers, virtualisation with Hyper-V, and disaster-recovery planning.",
+      "Supported network reliability activities connecting the regional environment with head-office services, including basic connectivity checks and troubleshooting.",
+      "Processed, maintained and reconciled more than 3,000 client registration records, with attention to completeness, accuracy and traceability.",
+      "Reviewed departmental workflows, identified repetitive administrative steps and contributed to process improvements and more consistent handling of registration information.",
     ],
   },
   {
@@ -304,9 +319,9 @@ export const experience: Role[] = [
     place: "Kenya",
     period: "Sep 2022 – Dec 2022",
     bullets: [
-      "Supported SAP implementation by integrating modules across the organization, improving team productivity by 20%.",
-      "Delivered SAP training and documentation, improving system utilization and user proficiency.",
-      "Reduced downtime through technical troubleshooting and proactive monitoring.",
+      "Assisted with SAP implementation and module-related workflows, helping teams coordinate business information across enterprise processes; the supplied role record attributes a 20% productivity improvement to this work.",
+      "Supported users with SAP guidance, basic troubleshooting and documentation to improve familiarity with system workflows.",
+      "Helped investigate application and user issues, escalating technical faults and supporting continuity of day-to-day operations.",
     ],
   },
   {
@@ -316,9 +331,9 @@ export const experience: Role[] = [
     place: "Nairobi",
     period: "Nov 2021 – May 2022",
     bullets: [
-      "Installed operating systems and company software, keeping systems operational for over 100 users.",
-      "Configured switches and routers and resolved user login conflicts to keep the network reliable.",
-      "Managed installation of ERP and CRM systems and trained users on hardware and software.",
+      "Installed and configured operating systems and business software, supporting a user environment of more than 100 people.",
+      "Assisted with network-device configuration and resolved user login and connectivity issues, escalating faults where specialist access was required.",
+      "Supported ERP and CRM application setup and user adoption, alongside hardware and software guidance for day-to-day users.",
     ],
   },
 ];
