@@ -90,6 +90,7 @@ function NetworkVisual() {
                 onClick={() => setSelectedSkill(group.id)}
                 onKeyDown={(event) => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); setSelectedSkill(group.id); } }}
               >
+                <circle cx={n.x} cy={n.y} r="6.5" fill="transparent" />
                 <circle cx={n.x} cy={n.y} r={isSelected ? 4.2 : 3.2} className={isSelected ? "skill-node-ring selected" : "skill-node-ring"} />
                 <circle cx={n.x} cy={n.y} r="1.25" className="skill-node-core" />
               </g>
@@ -103,7 +104,7 @@ function NetworkVisual() {
         <circle r="1.1" className="network-packet packet-secondary"><animateMotion dur="9s" begin="-4s" repeatCount="indefinite" path={route} /></circle>
       </svg>
       <div className="absolute bottom-4 left-4 right-4 z-20 flex flex-wrap gap-2">
-        {chips.map(([label, group]) => <button key={label} type="button" onClick={() => setSelectedSkill(group)} className={"rounded-[3px] border px-3 py-2 font-mono text-[10px] backdrop-blur-sm transition-colors " + (selectedSkill === group ? "border-teal bg-teal/20 text-white" : "border-white/20 bg-[#03100f]/80 text-white/80 hover:border-teal hover:text-white")}>{label}</button>)}
+        {chips.map(([label, group]) => <button key={label} type="button" onClick={() => setSelectedSkill(group)} className={"rounded-[3px] border min-h-[40px] px-3 py-2.5 font-mono text-[10px] backdrop-blur-sm transition-colors " + (selectedSkill === group ? "border-teal bg-teal/20 text-white" : "border-white/20 bg-[#03100f]/80 text-white/80 hover:border-teal hover:text-white")}>{label}</button>)}
       </div>
       <div className="absolute bottom-[62px] left-4 z-10 font-mono text-[9px] uppercase tracking-[.12em] text-white/60">Select a glowing node or tag</div>
       {selected && <div className="skill-detail absolute left-4 right-4 top-14 z-20 max-w-[360px] rounded-[4px] border border-teal/40 bg-[#03100f]/95 p-4 text-white shadow-2xl backdrop-blur-md sm:left-auto sm:right-5 sm:top-14">
