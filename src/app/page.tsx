@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import {
   ArrowUpRight, Bot, Braces, Check, Code2, Database, Download, Github,
   Globe2, GraduationCap, Mail, MapPin, Network, ShieldCheck, Terminal,
@@ -15,76 +15,155 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 const sectionClass = "container-narrow";
 const mono = "font-mono text-[11px] uppercase tracking-[.12em] text-muted";
 
+const skillGroups = [
+  { id: "languages", title: "Languages & data", detail: "Programming and query languages used across application and data work.", items: ["Python", "JavaScript", "TypeScript", "SQL"] },
+  { id: "ai", title: "AI & intelligent systems", detail: "Building blocks for LLM-powered products and assistant workflows.", items: ["LLM API integration", "Prompt engineering", "RAG concepts", "AI agents"] },
+  { id: "frontend", title: "Frontend engineering", detail: "Interfaces and responsive web applications.", items: ["React", "Next.js", "Tailwind CSS", "Radix UI"] },
+  { id: "backend", title: "Backend & APIs", detail: "Application services, integrations and data-backed endpoints.", items: ["FastAPI", "Flask", "Node.js", "REST APIs"] },
+  { id: "automation", title: "Automation & delivery", detail: "Connecting tools and improving repeatable workflows.", items: ["Make", "Zapier", "Git", "CI/CD"] },
+  { id: "infrastructure", title: "Infrastructure & systems", detail: "Core IT operations, network services and virtualized environments.", items: ["DNS / DHCP", "Active Directory", "Hyper-V", "Docker / Kubernetes"] },
+  { id: "security", title: "Security & cryptography", detail: "Security fundamentals, secure application practices and foundational cryptography concepts.", items: ["Cybersecurity fundamentals", "API security", "Hashing concepts", "RSA concepts"] },
+  { id: "web3", title: "Web3 & digital assets", detail: "A project-based introduction to decentralized application patterns.", items: ["ERC-20", "DEX prototype", "Smart-contract integration concepts"] },
+];
+const skillNodeIndexes = [3, 8, 13, 18, 23, 28, 33, 38];
+
 function NetworkVisual() {
   const [pointer, setPointer] = useState<{ x: number; y: number } | null>(null);
+  const [selectedSkill, setSelectedSkill] = useState<string | null>(null);
   const nodes = Array.from({ length: 42 }, (_, i) => ({
-    x: 24 + (i % 7) * 15 + Math.sin(i * 4) * 2.2,
-    y: 14 + Math.floor(i / 7) * 16 + Math.cos(i * 2) * 2,
+    x: 8 + (i % 7) * 18 + Math.sin(i * 4) * 2.2,
+    y: 12 + Math.floor(i / 7) * 15 + Math.cos(i * 2) * 2,
   }));
   const activeNodes = nodes.map((node) => {
     if (!pointer) return node;
     const dx = node.x - pointer.x;
     const dy = node.y - pointer.y;
     const distance = Math.hypot(dx, dy) || 1;
-    const influence = Math.max(0, 1 - distance / 28);
-    const movement = influence * 4.5;
-    return {
-      x: node.x + (dx / distance) * movement,
-      y: node.y + (dy / distance) * movement,
-    };
+    const influence = Math.max(0, 1 - distance / 25);
+    const movement = influence * 3.8;
+    return { x: node.x + (dx / distance) * movement, y: node.y + (dy / distance) * movement };
   });
-  const route = "M3 81 L20 72 L35 75 L50 49 L66 54 L82 28 L98 35 L121 12";
+  const selected = skillGroups.find((group) => group.id === selectedSkill);
+  const route = "M2 82 L18 69 L34 74 L49 48 L65 54 L82 27 L99 34 L122 10";
+  const chips = [
+    ["DNS", "infrastructure"], ["API", "backend"], ["SAP", "automation"],
+    ["LLM", "ai"], ["SQL", "languages"], ["CI/CD", "automation"],
+  ] as const;
   return (
     <div
-      className="network-visual relative h-[245px] overflow-hidden rounded-[4px] border border-line bg-[#020b0b] cursor-crosshair sm:h-[340px]"
-      aria-label="Interactive animated technical network visualization. Move your pointer over the graph to make nearby nodes respond."
+      className="network-visual relative h-[320px] w-full overflow-hidden rounded-[4px] border border-line bg-[#020b0b] cursor-crosshair sm:h-[410px] lg:h-[455px]"
+      aria-label="Interactive skills network. Select a highlighted node or a capability tag to explore skills."
       onPointerMove={(event) => {
+        if (event.pointerType === "touch") return;
         const bounds = event.currentTarget.getBoundingClientRect();
-        setPointer({
-          x: ((event.clientX - bounds.left) / bounds.width) * 124,
-          y: ((event.clientY - bounds.top) / bounds.height) * 112,
-        });
+        setPointer({ x: ((event.clientX - bounds.left) / bounds.width) * 124, y: ((event.clientY - bounds.top) / bounds.height) * 112 });
       }}
       onPointerLeave={() => setPointer(null)}
     >
-      <img
-        src="https://fstech.digital/images/blog/dados-substantivos-negocio-cover.jpg"
-        alt="Abstract connected-node network visualization"
-        className="network-hero-image absolute inset-0 h-full w-full object-cover"
-        loading="eager"
-      />
+      <img src="https://fstech.digital/images/blog/dados-substantivos-negocio-cover.jpg" alt="" aria-hidden="true" className="network-hero-image absolute inset-0 h-full w-full object-cover" loading="eager" />
       <div className="network-image-tint absolute inset-0" />
       <div className="absolute left-4 top-4 z-10 flex items-center gap-2">
         <span className="h-1.5 w-1.5 rounded-full bg-teal pulse-dot" />
-        <span className={mono}>Systems map / live</span>
+        <span className="font-mono text-[10px] uppercase tracking-[.12em] text-white/75">Capability network / interactive</span>
       </div>
-      <svg viewBox="0 0 124 112" className="network-signal absolute inset-0 h-full w-full" preserveAspectRatio="none" role="img" aria-label="Animated connected nodes respond to pointer movement">
+      <div className="absolute right-4 top-4 z-10 text-right">
+        <div className="font-display text-[28px] leading-none text-teal">08</div>
+        <div className="font-mono text-[9px] uppercase tracking-[.12em] text-white/65">Skill clusters</div>
+      </div>
+      <svg viewBox="0 0 124 112" className="network-signal absolute inset-0 h-full w-full" preserveAspectRatio="none" role="group" aria-label="Select a highlighted node to inspect its skills">
         {activeNodes.map((n, i) => {
           const right = activeNodes[i + 1];
           const down = activeNodes[i + 7];
+          const groupIndex = skillNodeIndexes.indexOf(i);
+          const group = groupIndex >= 0 ? skillGroups[groupIndex] : null;
+          const isSelected = group?.id === selectedSkill;
           return <g key={i}>
             {i % 7 !== 6 && right && <line x1={n.x} y1={n.y} x2={right.x} y2={right.y} className="network-line network-line-soft" />}
             {down && <line x1={n.x} y1={n.y} x2={down.x} y2={down.y} className="network-line network-line-soft" />}
-            <circle cx={n.x} cy={n.y} r={i % 5 === 0 ? 1.15 : .65} className={i % 5 === 0 ? "network-node active" : "network-node"} />
+            {group ? (
+              <g
+                className="skill-node"
+                role="button"
+                tabIndex={0}
+                aria-label={group.title}
+                aria-pressed={isSelected}
+                onClick={() => setSelectedSkill(group.id)}
+                onKeyDown={(event) => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); setSelectedSkill(group.id); } }}
+              >
+                <circle cx={n.x} cy={n.y} r={isSelected ? 4.2 : 3.2} className={isSelected ? "skill-node-ring selected" : "skill-node-ring"} />
+                <circle cx={n.x} cy={n.y} r="1.25" className="skill-node-core" />
+              </g>
+            ) : <circle cx={n.x} cy={n.y} r={i % 5 === 0 ? 1.05 : .55} className={i % 5 === 0 ? "network-node active" : "network-node"} />}
           </g>;
         })}
-        {pointer && <circle cx={pointer.x} cy={pointer.y} r="7" className="network-cursor" />}
+        {pointer && <circle cx={pointer.x} cy={pointer.y} r="6" className="network-cursor" />}
         <path d={route} className="network-route" />
         <path d={route} className="network-signal-trail" />
-        <circle r="2" className="network-packet"><animateMotion dur="7s" repeatCount="indefinite" path={route} /></circle>
-        <circle r="1.2" className="network-packet packet-secondary"><animateMotion dur="9s" begin="-4s" repeatCount="indefinite" path={route} /></circle>
+        <circle r="1.8" className="network-packet"><animateMotion dur="7s" repeatCount="indefinite" path={route} /></circle>
+        <circle r="1.1" className="network-packet packet-secondary"><animateMotion dur="9s" begin="-4s" repeatCount="indefinite" path={route} /></circle>
       </svg>
-      <div className="absolute bottom-4 left-4 right-4 z-10 flex flex-wrap gap-2">
-        {["DNS", "API", "SAP", "LLM", "SQL", "CI/CD"].map((t) => <span key={t} className="rounded-[3px] border border-white/15 bg-[#03100f]/75 px-2 py-1 font-mono text-[10px] text-white/80 backdrop-blur-sm">{t}</span>)}
+      <div className="absolute bottom-4 left-4 right-4 z-20 flex flex-wrap gap-2">
+        {chips.map(([label, group]) => <button key={label} type="button" onClick={() => setSelectedSkill(group)} className={"rounded-[3px] border px-3 py-2 font-mono text-[10px] backdrop-blur-sm transition-colors " + (selectedSkill === group ? "border-teal bg-teal/20 text-white" : "border-white/20 bg-[#03100f]/80 text-white/80 hover:border-teal hover:text-white")}>{label}</button>)}
       </div>
-      <div className="absolute right-4 top-4 z-10 text-right">
-        <div className="font-display text-[28px] leading-none text-teal">01—06</div>
-        <div className="font-mono text-[9px] uppercase tracking-[.12em] text-white/65">Connected layers</div>
-      </div>
-      <div className="pointer-events-none absolute bottom-14 right-4 z-10 font-mono text-[9px] uppercase tracking-[.12em] text-white/45">Move pointer to explore</div>
+      <div className="absolute bottom-[62px] left-4 z-10 font-mono text-[9px] uppercase tracking-[.12em] text-white/60">Select a glowing node or tag</div>
+      {selected && <div className="skill-detail absolute left-4 right-4 top-14 z-20 max-w-[360px] rounded-[4px] border border-teal/40 bg-[#03100f]/95 p-4 text-white shadow-2xl backdrop-blur-md sm:left-auto sm:right-5 sm:top-14">
+        <div className="flex items-start justify-between gap-3">
+          <div><div className="font-mono text-[9px] uppercase tracking-[.14em] text-teal">Capability / selected</div><h3 className="mt-1 text-[15px] font-semibold">{selected.title}</h3></div>
+          <button type="button" onClick={() => setSelectedSkill(null)} aria-label="Close skill details" className="rounded border border-white/20 px-2 py-1 text-xs text-white/70 hover:border-teal hover:text-white">Close</button>
+        </div>
+        <p className="mt-2 text-[11px] leading-5 text-white/70">{selected.detail}</p>
+        <div className="mt-3 flex flex-wrap gap-1.5">{selected.items.map((item) => <span key={item} className="rounded-[3px] border border-white/15 bg-white/[.06] px-2 py-1 font-mono text-[9px] text-white/85">{item}</span>)}</div>
+      </div>}
       <div className="pointer-events-none absolute inset-0 network-scanline" />
     </div>
   );
+}
+
+function ImpactMetric({ row }: { row: (typeof impact)[number] }) {
+  const [display, setDisplay] = useState("0");
+  const frame = useRef<number | null>(null);
+  const started = useRef(false);
+  const parsed = row.result.match(/^([+]?)([\d,]+)(.*)$/);
+  const target = parsed ? Number(parsed[2].replace(/,/g, "")) : 0;
+  const prefix = parsed?.[1] ?? "";
+  const suffix = parsed?.[3] ?? "";
+  const runCount = () => {
+    if (!parsed) { setDisplay(row.result); return; }
+    if (frame.current !== null) cancelAnimationFrame(frame.current);
+    const start = performance.now();
+    const duration = 1250;
+    const tick = (now: number) => {
+      const progress = Math.min(1, (now - start) / duration);
+      const eased = 1 - Math.pow(1 - progress, 4);
+      const value = Math.round(target * eased);
+      setDisplay(prefix + value.toLocaleString("en-US") + suffix);
+      if (progress < 1) frame.current = requestAnimationFrame(tick);
+      else frame.current = null;
+    };
+    frame.current = requestAnimationFrame(tick);
+  };
+  useEffect(() => {
+    const element = document.getElementById("impact");
+    if (!element || started.current) return;
+    const observer = new IntersectionObserver((entries) => {
+      if (entries.some((entry) => entry.isIntersecting) && !started.current) {
+        started.current = true;
+        runCount();
+        observer.disconnect();
+      }
+    }, { threshold: 0.18 });
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, []);
+  useEffect(() => () => { if (frame.current !== null) cancelAnimationFrame(frame.current); }, []);
+  return <button type="button" onClick={runCount} className="impact-card group text-left" aria-label={`Replay count-up for ${row.label}: ${row.result}`}>
+    <div className="flex items-start justify-between gap-3"><span className="font-mono text-[9px] uppercase tracking-[.13em] text-muted">{row.org} · {row.period}</span><span className="text-[10px] text-teal opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">Replay ↻</span></div>
+    <div className="mt-5 font-display text-[clamp(2rem,5vw,3rem)] leading-none tracking-[-.04em] text-fg tabular-nums">{display}</div>
+    <h3 className="mt-3 text-[13px] font-semibold">{row.label}</h3>
+    <p className="mt-1 text-[11px] leading-5 text-muted">{row.sub}</p>
+    {row.resultNote && <p className="mt-2 text-[10px] text-teal">{row.resultNote}</p>}
+    <div className="mt-4 border-t border-line pt-3 font-mono text-[9px] uppercase tracking-wider text-muted">{row.stack}</div>
+  </button>;
 }
 function AgentPreview() {
   const steps = [
@@ -139,7 +218,7 @@ export default function Home() {
           <span className="inline-flex items-center gap-2 rounded-full border border-line px-3 py-1.5 font-mono text-[10px] text-muted"><span className="h-1.5 w-1.5 rounded-full bg-teal pulse-dot"/> NAIROBI, KENYA</span>
           <span className="font-mono text-[10px] text-subtle">AVAILABLE FOR SELECT PROJECTS · 2026</span>
         </div>
-        <div className="grid gap-8 md:grid-cols-[1.12fr_.88fr] md:items-end">
+        <div className="grid gap-8 md:grid-cols-1 md:items-end">
           <div>
             <p className={mono}>SOFTWARE · SYSTEMS · AUTOMATION</p>
             <h1 className="mt-4 font-display text-[clamp(3rem,9vw,6.3rem)] uppercase leading-[.88] tracking-[-.055em] text-fg">WANYOIKE<br/><span className="text-muted">MARK</span></h1>
@@ -196,13 +275,10 @@ export default function Home() {
 
       <section id="impact" className={sectionClass + " py-16 sm:py-20"}>
         <Reveal><SectionHeading eyebrow="03 / SELECTED IMPACT" title="Evidence over adjectives." description="A few concrete outcomes and scale indicators drawn from the roles and projects documented in my CV." /></Reveal>
-        <div className="overflow-x-auto rounded-[4px] border border-line">
-          <table className="w-full min-w-[610px] border-collapse text-left text-[12px]">
-            <thead className="bg-elev font-mono text-[9px] uppercase tracking-wider text-muted"><tr><th className="px-4 py-3 font-normal">Area</th><th className="bg-hl-bg px-4 py-3 font-normal text-fg">Outcome</th><th className="px-4 py-3 font-normal">Organisation</th><th className="px-4 py-3 font-normal">Period</th></tr></thead>
-            <tbody>{impact.map((row) => <tr key={row.label} className="border-t border-line"><td className="px-4 py-3.5"><div className="font-medium">{row.label}</div><div className="mt-1 text-[10px] text-muted">{row.sub}</div></td><td className="bg-hl-bg px-4 py-3.5"><span className="font-display text-[22px] tracking-tight">{row.result}</span>{row.resultNote && <span className="ml-1 text-[10px] text-muted">{row.resultNote}</span>}</td><td className="px-4 py-3.5 text-muted">{row.org}</td><td className="px-4 py-3.5 font-mono text-[10px] text-muted">{row.period}</td></tr>)}</tbody>
-          </table>
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {impact.map((row) => <ImpactMetric key={row.label} row={row} />)}
         </div>
-        <p className="mt-3 text-[10px] leading-5 text-muted">Figures reflect the experience and project details supplied in the CVs; they are not independently audited benchmarks.</p>
+        <p className="mt-4 text-[10px] leading-5 text-muted">Figures reflect the experience and project details supplied in the CVs; they are not independently audited benchmarks. Select any metric to replay its count-up animation.</p>
       </section>
 
       <section id="timeline" className="border-y border-line bg-elev/35 py-16 sm:py-20">
