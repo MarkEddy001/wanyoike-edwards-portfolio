@@ -416,7 +416,17 @@ export default function Home() {
 
       <section className="border-y border-line bg-elev/35 py-16 sm:py-20">
         <div className={sectionClass}>
-          <Reveal><SectionHeading eyebrow="08 / A LITTLE MORE" title="A practical, curious builder." description="I’m interested in technology that makes essential services more reliable, helps teams work better and gives people clearer access to information." /></Reveal>
+          <Reveal><SectionHeading eyebrow="08 / BEYOND THE CODE" title="A practical, curious builder." description="The questions and technologies I keep exploring beyond day-to-day delivery—from intelligent systems to cryptography and decentralized software." /></Reveal>
+          <div className="mb-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {[
+              {icon:Bot,title:"AI, AGI & intelligent agents",desc:"Reasoning systems, agent workflows, model evaluation, human oversight and the open research questions around general intelligence.",tags:["LLMs","AI agents","Evaluation"]},
+              {icon:Network,title:"Blockchain & Web3",desc:"Decentralized applications, Solidity, smart-contract patterns, token standards and exchange mechanisms.",tags:["Solidity","Smart contracts","DEX"]},
+              {icon:ShieldCheck,title:"Cryptography & security",desc:"The foundations of digital trust: hashing, public-key concepts, signatures, secure APIs and post-quantum migration.",tags:["RSA concepts","SHA-256","PQC"]},
+              {icon:Code2,title:"Software engineering",desc:"Reliable application architecture, maintainable APIs, testing, developer experience and full-stack product delivery.",tags:["Python","TypeScript","FastAPI"]},
+              {icon:Workflow,title:"DevOps & automation",desc:"Connecting development and operations through repeatable workflows, CI/CD, observability and supervised automation.",tags:["CI/CD","AIOps","Workflows"]},
+              {icon:Database,title:"Data & digital infrastructure",desc:"Information systems, data quality, interoperability and technology that helps essential services operate more reliably.",tags:["Data systems","APIs","Integration"]},
+            ].map((item,i)=><Reveal key={item.title} delay={i*35}><article className="h-full rounded-[4px] border border-line bg-bg p-5 transition-all duration-300 hover:-translate-y-1 hover:border-teal/50 hover:shadow-[0_14px_36px_-28px_var(--teal)]"><div className="flex items-center justify-between"><item.icon size={18} className="text-teal"/><span className="font-mono text-[9px] text-muted">0{i+1} / 06</span></div><h3 className="mt-5 text-[14px] font-semibold">{item.title}</h3><p className="mt-2 min-h-[76px] text-[11px] leading-6 text-muted">{item.desc}</p><div className="mt-4 flex flex-wrap gap-1.5">{item.tags.map(tag=><span key={tag} className="rounded border border-line px-2 py-1 font-mono text-[8px] text-muted">{tag}</span>)}</div></article></Reveal>)}
+          </div>
           <Accordion type="single" collapsible className="border-t border-line">
             {[
               ["Who is Wanyoike Mark Edwards?","A Nairobi-based software and ICT systems professional with experience across IT support, enterprise systems, compliance and full-stack software projects."],
