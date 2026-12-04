@@ -3,6 +3,7 @@ import "./globals.css";
 import ClientBody from "./ClientBody";
 import Script from "next/script";
 import { ThemeProvider } from "@/components/theme";
+import { FloatingControls } from "@/components/site/FloatingControls";
 
 export const metadata: Metadata = {
   title: "Wanyoike Mark Edwards — AI, Automation & ICT Systems",
@@ -61,6 +62,7 @@ export default function RootLayout({
       <body suppressHydrationWarning className="antialiased">
         <ThemeProvider>
           <ClientBody>{children}</ClientBody>
+          <FloatingControls />
         </ThemeProvider>
       </body>
     </html>
