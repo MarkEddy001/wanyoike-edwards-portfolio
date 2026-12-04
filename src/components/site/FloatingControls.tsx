@@ -24,7 +24,7 @@ export function FloatingControls() {
   }, []);
 
   return (
-    <aside className="floating-site-controls fixed bottom-4 right-4 z-[70] flex flex-col items-center gap-2 rounded-full p-2 sm:bottom-5 sm:right-5" aria-label="Quick page controls">
+    <aside className="floating-site-controls fixed bottom-4 right-4 z-[70] flex flex-row items-center gap-1 rounded-full p-1.5 sm:bottom-5 sm:right-5" aria-label="Quick page controls">
       <ThemeSwitcher className="!bg-transparent" />
       <div className="flex items-center gap-1">
         {showTop && (
