@@ -235,6 +235,27 @@ export default function Home() {
         </div>
       </section>
 
+      <section id="research" className="border-y border-line bg-elev/35 py-20 sm:py-24">
+        <div className={sectionClass}>
+          <Reveal><SectionHeading eyebrow="08 / RESEARCH & INTELLIGENCE" title="Questions at the edge of what comes next." description="A developing research notebook on intelligent systems, digital trust and the infrastructure behind emerging technology." /></Reveal>
+          <div className="grid gap-3 md:grid-cols-3">
+            {[
+              {n:"01",tag:"INTELLIGENCE",title:"From narrow AI to AGI",desc:"What distinguishes task-specific systems from more general intelligence? A grounded look at capability, evaluation, agency and the open questions around AGI.",topics:["Model capability","Evaluation","AI agents"]},
+              {n:"02",tag:"CRYPTOGRAPHY",title:"The mathematics of digital trust",desc:"How hashing, public-key cryptography and RSA help protect integrity, authenticate identities and secure information moving across networks.",topics:["Hash functions","RSA","Digital signatures"]},
+              {n:"03",tag:"WHAT COMES NEXT",title:"Preparing for post-quantum security",desc:"Why quantum computing challenges some public-key cryptography, how post-quantum approaches are being developed, and what a careful migration could involve.",topics:["Quantum threat model","PQC","Crypto agility"]},
+            ].map((item,i)=><Reveal key={item.n} delay={i*60}><article className="research-card group flex h-full flex-col rounded-[5px] border border-line bg-bg p-5 sm:p-6">
+              <div className="flex items-center justify-between"><span className="font-mono text-[10px] text-teal">{item.n} / NOTE</span><span className="font-mono text-[9px] tracking-[.14em] text-muted">{item.tag}</span></div>
+              <div className="my-7 grid h-24 place-items-center overflow-hidden rounded-[3px] border border-line bg-elev">
+                {i===0 ? <div className="flex items-center gap-3 font-mono text-[10px] text-muted"><span className="rounded border border-line-strong px-3 py-2">INPUT</span><ArrowUpRight className="text-teal"/><span className="rounded border border-teal/40 bg-teal/10 px-3 py-2 text-teal">MODEL</span><ArrowUpRight className="text-teal"/><span className="rounded border border-line-strong px-3 py-2">OUTPUT</span></div> : i===1 ? <div className="flex items-center gap-2 font-mono text-[10px]"><span className="rounded border border-line-strong px-3 py-2 text-muted">DATA</span><ArrowUpRight className="text-teal"/><span className="rounded border border-teal/40 bg-teal/10 px-3 py-2 text-teal">HASH</span><ArrowUpRight className="text-teal"/><span className="rounded border border-line-strong px-3 py-2 text-muted">VERIFY</span></div> : <div className="flex items-center gap-2 font-mono text-[10px] text-muted"><ShieldCheck size={22} className="text-teal"/><span className="text-teal">CRYPTO</span><span className="text-muted">→</span><span>AGILITY</span><span className="text-muted">→</span><span>RESILIENCE</span></div>}
+              </div>
+              <h3 className="text-[17px] font-semibold tracking-tight">{item.title}</h3><p className="mt-3 flex-1 text-[12px] leading-6 text-muted">{item.desc}</p>
+              <div className="mt-5 flex flex-wrap gap-1.5">{item.topics.map(t=><span key={t} className="rounded-[3px] border border-line px-2 py-1 font-mono text-[9px] text-muted">{t}</span>)}</div>
+              <div className="mt-5 border-t border-line pt-3 font-mono text-[9px] uppercase tracking-wider text-teal">Research direction · Notes in development</div>
+            </article></Reveal>)}
+          </div>
+        </div>
+      </section>
+
       <section id="contact" className={sectionClass + " py-20 sm:py-28"}>
         <div className="rounded-[4px] border border-line bg-elev p-6 sm:p-10">
           <div className={mono}>09 / CONTACT</div>
