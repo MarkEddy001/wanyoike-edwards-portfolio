@@ -347,3 +347,14 @@ section[id] { scroll-margin-top: 82px; }
   .network-hero-image, .network-signal-trail, .network-scanline { animation: none !important; }
   .network-visual:hover .network-hero-image { transform: none; }
 }
+
+
+.network-cursor {
+  fill: rgba(112, 205, 187, .08);
+  stroke: rgba(112, 205, 187, .8);
+  stroke-width: .45;
+  pointer-events: none;
+  filter: drop-shadow(0 0 4px rgba(112, 205, 187, .65));
+  transition: cx .08s linear, cy .08s linear;
+}
+.network-node, .network-line { transition: opacity .18s ease, stroke .18s ease; }
