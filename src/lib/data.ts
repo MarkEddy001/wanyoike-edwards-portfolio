@@ -27,6 +27,10 @@ export type Project = {
   stack: string[];
   href?: string;
   hrefLabel?: string;
+  repo?: string;
+  demo?: string;
+  presentation?: string;
+  video?: string;
 };
 
 export const projects: Project[] = [
@@ -37,9 +41,9 @@ export const projects: Project[] = [
     tile: "SentinelLab AI",
     tileVariant: "slate",
     summary: "An offline-first defensive security operations prototype for asset inventory, policy-controlled agent access, event ingestion, findings and replayable Wazuh alert data.",
-    stack: ["Python", "FastAPI", "SQLite", "Policy controls", "Wazuh replay"],
+    stack: ["Python", "FastAPI", "SQLite", "RBAC / policy controls", "Wazuh alert replay"],
     href: "/projects/sentinellab-ai",
-    hrefLabel: "Explore case study",
+    hrefLabel: "Explore work in progress",
   },
   {
     id: "afya",
@@ -49,9 +53,10 @@ export const projects: Project[] = [
     tileVariant: "teal",
     summary:
       "An end-to-end platform for healthcare providers to register clients, manage program enrollment and track records, with an API layer that exposes client profiles to external systems.",
-    stack: ["React", "Tailwind CSS", "React Query", "React Router v6", "Radix UI"],
+    stack: ["React", "TypeScript", "Vite", "Tailwind CSS", "TanStack Query", "Radix UI"],
     href: "https://afya-health-connect.lovable.app",
-    hrefLabel: "afya-health-connect.lovable.app",
+    hrefLabel: "Open prototype",
+    repo: "https://github.com/MarkEddy001/afya-health-connect",
   },
   {
     id: "auth",
@@ -61,7 +66,9 @@ export const projects: Project[] = [
     tileVariant: "slate",
     summary:
       "Production-style registration, login and password reset on industry-standard security practices, plus an LLM-powered assistant that explains the API endpoints to developers.",
-    stack: ["REST APIs", "LLM API", "Security"],
+    stack: ["React", "Node.js", "Express", "MongoDB", "JWT", "bcrypt", "Mailtrap"],
+    hrefLabel: "Repository",
+    repo: "https://github.com/MarkEddy001/MERN-SECURE-AUTHENTICATION",
   },
   {
     id: "dex",
@@ -71,7 +78,30 @@ export const projects: Project[] = [
     tileVariant: "light",
     summary:
       "A full-stack ERC-20 token swap application, delivered independently from system design and API integration through to a deployed working prototype.",
-    stack: ["ERC-20", "Full-stack", "Deployment"],
+    stack: ["React", "JavaScript", "wagmi", "ethers.js", "Moralis", "Express"],
+    hrefLabel: "Repository",
+    repo: "https://github.com/MarkEddy001/dexStarter",
+  },
+  {
+    id: "agent-security",
+    title: "Securing AI Agents with Tool Access",
+    label: "Independent security research · Scenario-based prototype",
+    tile: "AI Agent Security",
+    tileVariant: "slate",
+    summary: "A scenario-based exploration of risks that emerge when language-model agents can use tools, with examples covering prompt injection, excessive permissions and defensive controls.",
+    stack: ["Python", "LLM APIs", "OpenRouter", "Prompt-injection defence", "Tool permissions"],
+    hrefLabel: "View source and scenarios",
+    repo: "https://github.com/MarkEddy001/Securing-AI-Agents-When-Your-LLM-Has-Tool-Access",
+  },
+  {
+    id: "loopdrive",
+    title: "LoopDrive — Electric Efficiency Concept",
+    label: "Independent concept · Early exploration",
+    tile: "LoopDrive",
+    tileVariant: "teal",
+    summary: "An early concept exploring how electric mobility systems might improve energy efficiency through smarter use, recovery and management of available energy. The engineering model and feasibility remain to be researched and validated.",
+    stack: ["Electric mobility", "Energy efficiency", "Systems thinking", "Concept research"],
+    hrefLabel: "Concept overview",
   },
 ];
 
