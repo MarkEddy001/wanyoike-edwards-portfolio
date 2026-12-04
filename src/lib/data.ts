@@ -3,7 +3,7 @@ export const profile = {
   shortName: "Wanyoike Mark",
   headline: "AI, Automation & ICT Systems",
   tagline:
-    "Software engineer and ICT systems professional building automation, LLM tools and reliable infrastructure, in that order or all at once.",
+    "I turn complex operational challenges into reliable software, intelligent automation and resilient systems—built around the people who depend on them.",
   location: "Nairobi, Kenya",
   phone: "+254 797 087 094",
   phoneHref: "tel:+254797087094",
