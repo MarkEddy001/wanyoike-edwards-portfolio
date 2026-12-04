@@ -11,7 +11,6 @@ import { profile, projects, capabilities, impact, timeline, experience, educatio
 import { AnnouncementBar } from "@/components/site/AnnouncementBar";
 import { Navbar } from "@/components/site/Navbar";
 import { Reveal } from "@/components/site/Reveal";
-import { ThemeSwitcher } from "@/components/theme";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 
 const sectionClass = "container-narrow";
@@ -583,8 +582,8 @@ export default function Home() {
           </div>
           <div className="mt-9 grid gap-3 border-t border-line pt-6 sm:grid-cols-2 lg:grid-cols-3">
             <a href={"mailto:"+profile.email} className="contact-link"><Mail size={16}/> {profile.email}<ArrowUpRight size={14}/></a>
-            <a href={profile.linkedin} target="_blank" rel="noreferrer" className="contact-link"><Linkedin size={16}/> LinkedIn<ArrowUpRight size={14}/></a>
-            <a href={profile.github} target="_blank" rel="noreferrer" className="contact-link"><Github size={16}/> GitHub<ArrowUpRight size={14}/></a>
+            <a href={profile.linkedin} target="_blank" rel="noreferrer" aria-label="Visit LinkedIn profile" title="LinkedIn" className="contact-social-icon"><Linkedin size={19}/></a>
+            <a href={profile.github} target="_blank" rel="noreferrer" aria-label="Visit GitHub profile" title="GitHub" className="contact-social-icon"><Github size={19}/></a>
             <a href={profile.cvAi} download className="contact-link"><Download size={16}/> AI & Software CV<ArrowUpRight size={14}/></a>
             <a href={profile.cvIct} download className="contact-link"><Download size={16}/> ICT Support CV<ArrowUpRight size={14}/></a>
             <div className="contact-link"><MapPin size={16}/> {profile.location}</div>
@@ -596,10 +595,9 @@ export default function Home() {
         <div className={sectionClass + " flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between"}>
           <div className="order-1"><div className="font-display text-[15px] uppercase tracking-wide">WANYOIKE EDWARDS</div><p className="mt-1 font-mono text-[9px] text-muted">SOFTWARE · SYSTEMS · AUTOMATION</p></div>
           <div className="order-2 flex flex-wrap items-center gap-4">
-            <a href={profile.github} target="_blank" rel="noreferrer" aria-label="GitHub profile" className="inline-flex items-center gap-1.5 text-[11px] text-muted transition-colors hover:text-fg"><Github size={14}/> GitHub</a>
-            <a href={profile.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn profile" className="inline-flex items-center gap-1.5 text-[11px] text-muted transition-colors hover:text-fg"><Linkedin size={14}/> LinkedIn</a>
-            <a href={profile.cvAi} download className="text-[11px] text-muted hover:text-fg">AI & Software CV</a>
-            <a href={profile.cvIct} download className="text-[11px] text-muted hover:text-fg">ICT Support CV</a><ThemeSwitcher/>
+            <a href={profile.github} target="_blank" rel="noreferrer" aria-label="Visit GitHub profile" title="GitHub" className="footer-social-icon"><Github size={18}/></a>
+            <a href={profile.linkedin} target="_blank" rel="noreferrer" aria-label="Visit LinkedIn profile" title="LinkedIn" className="footer-social-icon"><Linkedin size={18}/></a>
+
           </div>
           <p className="order-3 font-mono text-[9px] text-muted">© {new Date().getFullYear()} WANYOIKE MARK EDWARDS</p>
         </div>
