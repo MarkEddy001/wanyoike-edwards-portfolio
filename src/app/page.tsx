@@ -4,7 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import {
   ArrowUpRight, Bot, Braces, Check, Code2, Database, Download, Github,
-  Globe2, GraduationCap, Mail, MapPin, Network, ShieldCheck, Terminal, Workflow,
+  GraduationCap, Mail, MapPin, Network, ShieldCheck, Terminal, Workflow,
 } from "lucide-react";
 import { profile, projects, capabilities, impact, timeline, experience, education, certifications, ciscoBadges, interests } from "@/lib/data";
 import { AnnouncementBar } from "@/components/site/AnnouncementBar";
@@ -237,7 +237,7 @@ function TechConstellation() {
         <div className="tech-scene-grid" aria-hidden="true" />
         <div className="tech-orbit orbit-one" aria-hidden="true" />
         <div className="tech-orbit orbit-two" aria-hidden="true" />
-        <div className="tech-core" style={{ transform: `rotateX(${tilt.x}deg) rotateY(${tilt.y}deg)` }}>
+        <div className="tech-core" style={{ transform: `translate(-50%, -50%) rotateX(${tilt.x}deg) rotateY(${tilt.y}deg)` }}>
           <div className="tech-core-inner"><span className="font-mono text-[8px] uppercase tracking-[.18em] text-muted">Technology stack</span><span className="mt-2 font-display text-[25px] tracking-[-.05em] text-fg">Build / connect</span><span className="mt-1 font-mono text-[8px] uppercase tracking-wider text-muted">Select a node</span></div>
         </div>
         {technologyItems.map((tech, index) => {
