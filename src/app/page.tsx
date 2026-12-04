@@ -5,7 +5,7 @@ import {
   ArrowUpRight, Bot, Braces, Check, Code2, Database, Download, Github,
   Globe2, GraduationCap, Mail, MapPin, Network, ShieldCheck, Terminal,
 } from "lucide-react";
-import { profile, projects, capabilities, impact, timeline, experience, education, certifications, interests } from "@/lib/data";
+import { profile, projects, capabilities, impact, timeline, experience, education, certifications, ciscoBadges, interests } from "@/lib/data";
 import { AnnouncementBar } from "@/components/site/AnnouncementBar";
 import { Navbar } from "@/components/site/Navbar";
 import { Reveal } from "@/components/site/Reveal";
@@ -356,7 +356,31 @@ export default function Home() {
         <Reveal><SectionHeading eyebrow="07 / FOUNDATION" title="Learning, credentials and direction." description="Formal training and focused learning have supported a career that moves between software, infrastructure and service delivery." /></Reveal>
         <div className="grid gap-8 md:grid-cols-2">
           <div><div className="mb-4 flex items-center gap-2"><GraduationCap size={16} className="text-teal"/><h3 className="text-[13px] font-semibold">Education</h3></div><div className="space-y-3">{education.map(e=><div key={e.title} className="border-l border-line-strong pl-4"><div className={mono}>{e.date}</div><h4 className="mt-1 text-[13px] font-semibold">{e.title}</h4><p className="mt-1 text-[11px] text-muted">{e.org}</p><p className="mt-2 text-[11px] leading-5 text-muted">{e.detail}</p></div>)}</div></div>
-          <div><div className="mb-4 flex items-center gap-2"><ShieldCheck size={16} className="text-teal"/><h3 className="text-[13px] font-semibold">Certifications & programmes</h3></div><div className="space-y-3">{certifications.map(c=><div key={c.title} className="border-l border-line-strong pl-4"><h4 className="text-[13px] font-semibold">{c.title}</h4><p className="mt-1 text-[11px] text-muted">{c.org}</p><p className="mt-2 text-[11px] leading-5 text-muted">{c.detail}</p></div>)}</div></div>
+          <div className="md:col-span-2">
+            <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+              <div className="flex items-center gap-2"><ShieldCheck size={16} className="text-teal"/><h3 className="text-[13px] font-semibold">Cisco cybersecurity badges</h3><span className="font-mono text-[9px] text-muted">05 CREDENTIALS</span></div>
+              <a href="https://www.credly.com/users/wanyoike-edwards" target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 font-mono text-[9px] uppercase tracking-wider text-teal hover:text-fg">View Credly profile <ArrowUpRight size={12}/></a>
+            </div>
+            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              {ciscoBadges.map((badge,i)=><Reveal key={badge.title} delay={i*35}>
+                <a href="https://www.credly.com/users/wanyoike-edwards" target="_blank" rel="noreferrer" className="group flex h-full gap-3 rounded-[5px] border border-line bg-bg p-4 transition-all duration-300 hover:-translate-y-1 hover:border-teal/50 hover:shadow-[0_12px_32px_rgba(20,184,166,.08)]">
+                  <img src={badge.image} alt={badge.title + " Cisco Credly badge"} loading="lazy" className="h-[76px] w-[76px] shrink-0 object-contain transition-transform duration-500 group-hover:rotate-[-4deg] group-hover:scale-105"/>
+                  <div className="min-w-0">
+                    <h4 className="text-[12px] font-semibold leading-5">{badge.title}</h4>
+                    <p className="mt-1 text-[10px] text-muted">{badge.issuer} · Issued {badge.issued}</p>
+                    <p className="mt-2 text-[10px] leading-5 text-muted">{badge.skills.join(" · ")}</p>
+                    <span className="mt-2 inline-flex items-center gap-1 font-mono text-[8px] uppercase tracking-wider text-teal">View on Credly <ArrowUpRight size={10}/></span>
+                  </div>
+                </a>
+              </Reveal>)}
+            </div>
+            <div className="mt-7 border-t border-line pt-5">
+              <h3 className="mb-3 text-[12px] font-semibold">Additional programmes</h3>
+              <div className="grid gap-3 sm:grid-cols-2">
+                {certifications.map(c=><div key={c.title} className="rounded-[4px] border border-line bg-bg p-4"><h4 className="text-[12px] font-semibold">{c.title}</h4><p className="mt-1 text-[10px] text-muted">{c.org}</p><p className="mt-2 text-[11px] leading-5 text-muted">{c.detail}</p></div>)}
+              </div>
+            </div>
+          </div>
         </div>
         <div className="mt-10 border-t border-line pt-6"><div className={mono}>AREAS I WANT TO BUILD IN</div><div className="mt-3 flex flex-wrap gap-2">{interests.map(x=><span key={x} className="rounded-full border border-line px-3 py-1.5 text-[11px] text-muted">{x}</span>)}</div></div>
       </section>
