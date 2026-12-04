@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { Github } from "lucide-react";
 import { profile } from "@/lib/data";
 import { cn } from "@/lib/utils";
 import { Logo } from "./Logo";
@@ -14,7 +15,7 @@ const NAV: NavItem[] = [
     href: "#work",
     children: [
       { label: "Selected projects", href: "#work" },
-      { label: "Experience", href: "#experience" },
+      { label: "Experience", href: "/experience" },
       { label: "Timeline", href: "#timeline" },
     ],
   },
@@ -28,6 +29,7 @@ const NAV: NavItem[] = [
       { label: "Across the stack", href: "#stack" },
     ],
   },
+  { label: "Experience", href: "/experience" },
   { label: "Impact", href: "#impact" },
   { label: "Research", href: "#research" },
   { label: "Credentials", href: "#foundation" },
@@ -115,9 +117,11 @@ export function Navbar() {
             href={profile.github}
             target="_blank"
             rel="noreferrer"
-            className="hidden px-2 text-[14.5px] text-fg/90 transition-colors hover:text-fg sm:block"
+            aria-label="Visit GitHub profile"
+            className="group inline-flex items-center gap-2 rounded-full border border-line px-3 py-2 text-[13px] font-medium text-fg/90 transition-all hover:border-teal/60 hover:bg-elev hover:text-fg hover:shadow-[0_6px_22px_-14px_var(--teal)]"
           >
-            GitHub
+            <Github size={17} strokeWidth={2.1} className="transition-transform duration-300 group-hover:rotate-[-8deg] group-hover:scale-110"/>
+            <span className="hidden sm:inline">GitHub</span>
           </a>
           <a href="#contact" className="pill-outline hidden sm:inline-flex">
             Contact
