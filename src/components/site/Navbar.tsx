@@ -29,6 +29,7 @@ const NAV: NavItem[] = [
     ],
   },
   { label: "Impact", href: "#impact" },
+  { label: "Research", href: "#research" },
   { label: "Credentials", href: "#foundation" },
   {
     label: "Resume",
