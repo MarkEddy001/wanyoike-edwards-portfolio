@@ -311,6 +311,17 @@ function SectionHeading({ eyebrow, title, description }: { eyebrow: string; titl
 export default function Home() {
   const [timelineFilter, setTimelineFilter] = useState<"all" | "work" | "learning">("all");
   const [activeTimeline, setActiveTimeline] = useState("nssf");
+  const [contactFocused, setContactFocused] = useState(false);
+  const [contactName, setContactName] = useState("");
+  const [contactEmail, setContactEmail] = useState("");
+  const [contactMessage, setContactMessage] = useState("");
+
+  const handleContactSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const subject = `Portfolio enquiry from ${contactName.trim()}`;
+    const body = `Name: ${contactName.trim()}\\nEmail: ${contactEmail.trim()}\\n\\n${contactMessage.trim()}`;
+    window.location.href = `mailto:${profile.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  };
   const filteredTimeline = useMemo(() => timeline.filter((item) => timelineFilter === "all" || item.kind === timelineFilter), [timelineFilter]);
   const selectedTimeline = timeline.find((item) => item.id === activeTimeline) ?? timeline[0];
 
@@ -529,19 +540,53 @@ export default function Home() {
       </section>
 
       <section id="contact" className={sectionClass + " py-20 sm:py-28"}>
-        <div className="rounded-[4px] border border-line bg-elev p-6 sm:p-10">
+        <div className="overflow-hidden rounded-[6px] border border-line bg-elev p-6 sm:p-9 lg:p-10">
           <div className={mono}>09 / CONTACT</div>
-          <div className="mt-4 grid gap-8 md:grid-cols-[1fr_auto] md:items-end">
-            <div><h2 className="max-w-[560px] font-display text-[clamp(2.3rem,7vw,4.5rem)] leading-[.95] tracking-[-.05em]">Have a system to improve?</h2><p className="mt-4 max-w-[450px] text-[13px] leading-6 text-muted">Let’s talk about the problem, the people using the system and what a useful outcome could look like.</p></div>
-            <a href={"mailto:"+profile.email+"?subject=Portfolio%20enquiry"} className="pill-primary w-fit">Get in touch <ArrowUpRight size={15}/></a>
+          <div className="mt-4 grid gap-8 lg:grid-cols-[minmax(0,1.15fr)_minmax(250px,.85fr)] lg:gap-12">
+            <div>
+              <h2 className="max-w-[560px] font-display text-[clamp(2.3rem,6vw,4.1rem)] leading-[1.02] tracking-[-.05em]">Have a system to improve?</h2>
+              <p className="mt-4 max-w-[520px] text-[14px] leading-7 text-muted">Tell me what you’re working on, what feels difficult and what a useful outcome would look like. I’m interested in thoughtful work across software, AI, automation and systems.</p>
+              <form className="contact-form mt-7 space-y-4" onSubmit={handleContactSubmit} onFocus={() => setContactFocused(true)} onBlur={() => setContactFocused(false)}>
+                <div className="grid gap-4 sm:grid-cols-2">
+                  <label className="block"><span className="mb-2 block font-mono text-[10px] uppercase tracking-[.12em] text-muted">Your name</span><input required autoComplete="name" value={contactName} onChange={(event) => setContactName(event.target.value)} placeholder="How should I address you?" className="contact-input"/></label>
+                  <label className="block"><span className="mb-2 block font-mono text-[10px] uppercase tracking-[.12em] text-muted">Email address</span><input required type="email" autoComplete="email" value={contactEmail} onChange={(event) => setContactEmail(event.target.value)} placeholder="you@example.com" className="contact-input"/></label>
+                </div>
+                <label className="block"><span className="mb-2 block font-mono text-[10px] uppercase tracking-[.12em] text-muted">Your message</span><textarea required rows={4} value={contactMessage} onChange={(event) => setContactMessage(event.target.value)} placeholder="A little context about what you have in mind..." className="contact-input resize-y"/></label>
+                <div className="flex flex-wrap items-center gap-3">
+                  <button type="submit" className="pill-primary">Prepare message <ArrowUpRight size={15}/></button>
+                  <span className="text-[12px] leading-5 text-muted">Opens your email app with the message ready to send.</span>
+                </div>
+              </form>
+            </div>
+            <aside className={"contact-companion flex min-h-[260px] flex-col items-center justify-center rounded-[5px] border border-line bg-bg px-5 py-7 text-center " + (contactFocused ? "is-focused " : "") + (contactMessage.trim() ? "has-message" : "")} aria-live="polite">
+              <div className="contact-art relative flex h-[190px] w-full max-w-[290px] items-center justify-center">
+                <div className="contact-art-halo" aria-hidden="true"/>
+                <svg viewBox="0 0 280 190" role="img" aria-label="An illustrated envelope and paper plane representing a message being sent" className="relative z-10 h-full w-full overflow-visible">
+                  <path className="contact-flight-path" d="M28 42 C76 4 198 4 244 56 C273 90 234 146 185 145" fill="none" stroke="currentColor" strokeWidth="1.2" strokeDasharray="3 6" opacity=".35"/>
+                  <g className="contact-plane"><path d="M198 39 L254 18 L233 72 L220 52 Z" fill="var(--bg-elev-2)" stroke="var(--fg-muted)" strokeWidth="1.4" strokeLinejoin="round"/><path d="M220 52 L254 18" fill="none" stroke="var(--fg-muted)" strokeWidth="1.2"/><path d="M220 52 L218 66 L229 58" fill="none" stroke="var(--fg-muted)" strokeWidth="1.2" strokeLinejoin="round"/></g>
+                  <g className="contact-envelope">
+                    <rect x="48" y="77" width="150" height="91" rx="5" fill="var(--bg-elev)" stroke="var(--line-strong)" strokeWidth="1.5"/>
+                    <path d="M50 82 L123 137 L196 82" fill="none" stroke="var(--fg-muted)" strokeWidth="1.6" strokeLinejoin="round"/>
+                    <path className="contact-flap" d="M50 83 L123 135 L196 83" fill="var(--bg-elev-2)" stroke="var(--fg-muted)" strokeWidth="1.5" strokeLinejoin="round"/>
+                    <path d="M53 164 L102 122 M193 164 L144 122" fill="none" stroke="var(--line-strong)" strokeWidth="1.2"/>
+                    <circle cx="123" cy="137" r="3.5" fill="var(--teal)"/>
+                  </g>
+                  <circle className="contact-spark spark-one" cx="40" cy="113" r="3" fill="var(--teal)"/>
+                  <circle className="contact-spark spark-two" cx="228" cy="127" r="2.5" fill="var(--fg-muted)"/>
+                  <path className="contact-spark spark-three" d="M75 37 l4 8 8 4 -8 4 -4 8 -4 -8 -8 -4 8 -4z" fill="var(--teal)" opacity=".75"/>
+                </svg>
+              </div>
+              <p className="font-display text-[21px] tracking-[-.03em] text-fg">{contactMessage.trim() ? "A message is taking shape." : contactFocused ? "I'm following along." : "A good conversation starts here."}</p>
+              <p className="mt-2 max-w-[270px] text-[13px] leading-6 text-muted">{contactMessage.trim() ? "Add any final details, then prepare your message." : "A small note is enough to get the conversation moving."}</p>
+            </aside>
           </div>
-          <div className="mt-9 grid gap-3 border-t border-line pt-6 sm:grid-cols-2">
-            <a href={"mailto:"+profile.email} className="contact-link"><Mail size={15}/> {profile.email}<ArrowUpRight size={13}/></a>
-            <a href={profile.linkedin} target="_blank" rel="noreferrer" className="contact-link"><Linkedin size={15}/> LinkedIn<ArrowUpRight size={13}/></a>
-            <a href={profile.github} target="_blank" rel="noreferrer" className="contact-link"><Github size={15}/> GitHub<ArrowUpRight size={13}/></a>
-            <a href={profile.cvAi} download className="contact-link"><Download size={15}/> AI & Software CV<ArrowUpRight size={13}/></a>
-            <a href={profile.cvIct} download className="contact-link"><Download size={15}/> ICT Support CV<ArrowUpRight size={13}/></a>
-            <div className="contact-link"><MapPin size={15}/> {profile.location}</div>
+          <div className="mt-9 grid gap-3 border-t border-line pt-6 sm:grid-cols-2 lg:grid-cols-3">
+            <a href={"mailto:"+profile.email} className="contact-link"><Mail size={16}/> {profile.email}<ArrowUpRight size={14}/></a>
+            <a href={profile.linkedin} target="_blank" rel="noreferrer" className="contact-link"><Linkedin size={16}/> LinkedIn<ArrowUpRight size={14}/></a>
+            <a href={profile.github} target="_blank" rel="noreferrer" className="contact-link"><Github size={16}/> GitHub<ArrowUpRight size={14}/></a>
+            <a href={profile.cvAi} download className="contact-link"><Download size={16}/> AI & Software CV<ArrowUpRight size={14}/></a>
+            <a href={profile.cvIct} download className="contact-link"><Download size={16}/> ICT Support CV<ArrowUpRight size={14}/></a>
+            <div className="contact-link"><MapPin size={16}/> {profile.location}</div>
           </div>
         </div>
       </section>
