@@ -104,7 +104,7 @@
   ::selection { background: var(--accent); color: #fff; }
 }
 @layer components {
-  .container-narrow { @apply mx-auto w-full max-w-[850px] px-5; }
+  .container-narrow { @apply mx-auto w-full max-w-[1040px] px-5 sm:px-7; }
   .section-title { @apply text-[19px] font-bold leading-tight tracking-[-.01em] text-fg; }
   .card { @apply rounded-[4px] border border-line bg-elev; }
   .pill-primary { @apply inline-flex items-center gap-1.5 rounded-full bg-btn-bg px-[22px] py-[9px] text-[16px] text-btn-fg transition-[opacity,transform] duration-200 hover:opacity-90 active:scale-[.98]; }
@@ -248,4 +248,52 @@ button:focus-visible {
   .pill-primary:hover,
   .pill-outline:hover,
   .contact-link:hover { transform: none; }
+}
+
+
+/* ---------- Visual foundation: editorial systems portfolio ---------- */
+:root { --surface-glow: rgba(47,179,160,.075); }
+.dark { --surface-glow: rgba(79,209,189,.09); }
+body {
+  background-image: radial-gradient(ellipse at 50% -18%, var(--surface-glow), transparent 42%);
+  background-attachment: fixed;
+}
+#top > section:first-of-type { position: relative; }
+#top > section:first-of-type::before {
+  content: ""; position: absolute; inset: 0 0 auto; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--line-strong), transparent);
+}
+.network-visual {
+  min-height: 280px;
+  background-image:
+    linear-gradient(to right, var(--line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--line) 1px, transparent 1px),
+    radial-gradient(ellipse at 70% 35%, var(--surface-glow), transparent 60%);
+  background-size: 28px 28px, 28px 28px, auto;
+  box-shadow: inset 0 0 70px rgba(0,0,0,.06);
+}
+.network-visual::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(110deg, transparent 15%, rgba(255,255,255,.025) 50%, transparent 80%);
+}
+.research-card, .project-tile, .contact-link, .pill-primary, .pill-outline {
+  transition: transform .24s ease, border-color .24s ease, background-color .24s ease, box-shadow .24s ease;
+}
+.research-card:hover {
+  transform: translateY(-4px);
+  border-color: color-mix(in srgb, var(--teal) 42%, var(--line));
+  box-shadow: 0 18px 50px -36px var(--teal);
+}
+.project-tile { min-height: 190px; }
+.project-tile:hover { transform: translateY(-3px); }
+.pill-primary { box-shadow: 0 7px 24px -16px var(--teal); }
+.pill-primary:hover { transform: translateY(-2px); }
+.pill-outline:hover, .contact-link:hover { transform: translateY(-1px); }
+section[id] { scroll-margin-top: 82px; }
+@media (min-width: 768px) {
+  .network-visual { min-height: 340px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .research-card, .project-tile, .contact-link, .pill-primary, .pill-outline { transition: none !important; }
+  .research-card:hover, .project-tile:hover, .pill-primary:hover, .pill-outline:hover, .contact-link:hover { transform: none; }
 }
