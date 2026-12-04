@@ -125,7 +125,7 @@ function ImpactMetric({ row }: { row: (typeof impact)[number] }) {
   const frame = useRef<number | null>(null);
   const started = useRef(false);
   const runCount = useCallback(() => {
-    const parsed = row.result.match(/^([+]?)([\\d,]+)(.*)$/);
+    const parsed = row.result.match(/^([+]?)([0-9,]+)(.*)$/);
     if (!parsed || window.matchMedia("(prefers-reduced-motion: reduce)").matches) { setDisplay(row.result); return; }
     const prefix = parsed[1] ?? "";
     const target = Number(parsed[2].replace(/,/g, ""));
