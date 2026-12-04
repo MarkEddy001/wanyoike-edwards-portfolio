@@ -1,5 +1,7 @@
 "use client";
 
+
+import Link from "next/link";
 import { useState } from "react";
 import {
   ArrowLeft, ArrowUpRight, Check, Code2, Database,
@@ -100,8 +102,8 @@ export default function ExperiencePage() {
     <main className="min-h-screen bg-bg text-fg">
       <header className="border-b border-line">
         <div className="container-narrow flex items-center justify-between py-4">
-          <a href="/" className="inline-flex items-center gap-2 text-[12px] text-muted transition-colors hover:text-fg"><ArrowLeft size={14}/> Back to portfolio</a>
-          <a href="/#contact" className="inline-flex items-center gap-1 text-[12px] text-teal hover:text-fg">Contact <ArrowUpRight size={13}/></a>
+          <Link href="/" className="inline-flex items-center gap-2 text-[12px] text-muted transition-colors hover:text-fg"><ArrowLeft size={14}/> Back to portfolio</Link>
+          <Link href="/#contact" className="inline-flex items-center gap-1 text-[12px] text-teal hover:text-fg">Contact <ArrowUpRight size={13}/></Link>
         </div>
       </header>
       <section className="container-narrow py-16 sm:py-24">
@@ -150,9 +152,9 @@ export default function ExperiencePage() {
         </div>
       </section>
       <section className="container-narrow py-14 sm:py-20">
-        <div className="rounded border border-line bg-elev p-6 sm:p-8"><p className="font-mono text-[10px] uppercase tracking-wider text-teal">CONTINUING THE ENGINEERING WORK</p><h2 className="mt-3 text-2xl font-semibold">SentinelLab AI</h2><p className="mt-3 max-w-[700px] text-[13px] leading-6 text-muted">An independent defensive-security project in development, bringing together API engineering, policy-controlled access, event ingestion and offline alert replay.</p><a href="/projects/sentinellab-ai" className="mt-5 inline-flex items-center gap-2 text-[12px] text-teal hover:text-fg">Explore the SentinelLab case study <ArrowUpRight size={14}/></a></div>
+        <div className="rounded border border-line bg-elev p-6 sm:p-8"><p className="font-mono text-[10px] uppercase tracking-wider text-teal">CONTINUING THE ENGINEERING WORK</p><h2 className="mt-3 text-2xl font-semibold">SentinelLab AI</h2><p className="mt-3 max-w-[700px] text-[13px] leading-6 text-muted">An independent defensive-security project in development, bringing together API engineering, policy-controlled access, event ingestion and offline alert replay.</p><Link href="/projects/sentinellab-ai" className="mt-5 inline-flex items-center gap-2 text-[12px] text-teal hover:text-fg">Explore the SentinelLab case study <ArrowUpRight size={14}/></Link></div>
       </section>
-      <footer className="border-t border-line py-6"><div className="container-narrow flex flex-wrap items-center justify-between gap-3 text-[10px] text-muted"><span>WANYOIKE MARK EDWARDS · EXPERIENCE</span><a href="/#top" className="hover:text-fg">Back to home ↑</a></div></footer>
+      <footer className="border-t border-line py-6"><div className="container-narrow flex flex-wrap items-center justify-between gap-3 text-[10px] text-muted"><span>WANYOIKE MARK EDWARDS · EXPERIENCE</span><Link href="/#top" className="hover:text-fg">Back to home ↑</Link></div></footer>
     </main>
   );
 }
