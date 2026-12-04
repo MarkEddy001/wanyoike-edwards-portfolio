@@ -580,13 +580,11 @@ export default function Home() {
               <p className="mt-2 max-w-[270px] text-[13px] leading-6 text-muted">{contactMessage.trim() ? "Add any final details, then prepare your message." : "A small note is enough to get the conversation moving."}</p>
             </aside>
           </div>
-          <div className="mt-9 grid gap-3 border-t border-line pt-6 sm:grid-cols-2 lg:grid-cols-3">
-            <a href={"mailto:"+profile.email} className="contact-link"><Mail size={16}/> {profile.email}<ArrowUpRight size={14}/></a>
+          <div className="mt-8 flex flex-wrap items-center gap-2 border-t border-line pt-5 sm:gap-3" aria-label="Contact and profile links">
+            <a href={"mailto:"+profile.email} aria-label="Send email" title="Email" className="contact-social-icon"><Mail size={19}/></a>
             <a href={profile.linkedin} target="_blank" rel="noreferrer" aria-label="Visit LinkedIn profile" title="LinkedIn" className="contact-social-icon"><Linkedin size={19}/></a>
             <a href={profile.github} target="_blank" rel="noreferrer" aria-label="Visit GitHub profile" title="GitHub" className="contact-social-icon"><Github size={19}/></a>
-            <a href={profile.cvAi} download className="contact-link"><Download size={16}/> AI & Software CV<ArrowUpRight size={14}/></a>
-            <a href={profile.cvIct} download className="contact-link"><Download size={16}/> ICT Support CV<ArrowUpRight size={14}/></a>
-            <div className="contact-link"><MapPin size={16}/> {profile.location}</div>
+            <a href={"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(profile.location)} target="_blank" rel="noreferrer" aria-label={"Location: "+profile.location} title={profile.location} className="contact-social-icon"><MapPin size={19}/></a>
           </div>
         </div>
       </section>
