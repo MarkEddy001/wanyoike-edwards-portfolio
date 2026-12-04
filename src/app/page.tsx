@@ -129,7 +129,7 @@ function ImpactMetric({ row }: { row: (typeof impact)[number] }) {
   const prefix = parsed?.[1] ?? "";
   const suffix = parsed?.[3] ?? "";
   const runCount = () => {
-    if (!parsed) { setDisplay(row.result); return; }
+    if (!parsed || window.matchMedia("(prefers-reduced-motion: reduce)").matches) { setDisplay(row.result); return; }
     if (frame.current !== null) cancelAnimationFrame(frame.current);
     setDisplay(prefix + "0" + suffix);
     const start = performance.now();
