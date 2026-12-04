@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   ArrowUpRight, Bot, Braces, Check, Code2, Database, Download, Github,
-  Globe2, GraduationCap, Mail, MapPin, Network, ShieldCheck, Terminal,
+  Globe2, GraduationCap, Mail, MapPin, Network, ShieldCheck, Terminal, Workflow,
 } from "lucide-react";
 import { profile, projects, capabilities, impact, timeline, experience, education, certifications, ciscoBadges, interests } from "@/lib/data";
 import { AnnouncementBar } from "@/components/site/AnnouncementBar";
