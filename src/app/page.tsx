@@ -121,7 +121,7 @@ function NetworkVisual() {
 }
 
 function ImpactMetric({ row }: { row: (typeof impact)[number] }) {
-  const [display, setDisplay] = useState("0");
+  const [display, setDisplay] = useState(row.result);
   const frame = useRef<number | null>(null);
   const started = useRef(false);
   const parsed = row.result.match(/^([+]?)([\d,]+)(.*)$/);
@@ -131,6 +131,7 @@ function ImpactMetric({ row }: { row: (typeof impact)[number] }) {
   const runCount = () => {
     if (!parsed) { setDisplay(row.result); return; }
     if (frame.current !== null) cancelAnimationFrame(frame.current);
+    setDisplay(prefix + "0" + suffix);
     const start = performance.now();
     const duration = 1250;
     const tick = (now: number) => {
