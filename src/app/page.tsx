@@ -16,13 +16,37 @@ const sectionClass = "container-narrow";
 const mono = "font-mono text-[11px] uppercase tracking-[.12em] text-muted";
 
 function NetworkVisual() {
+  const [pointer, setPointer] = useState<{ x: number; y: number } | null>(null);
   const nodes = Array.from({ length: 42 }, (_, i) => ({
     x: 24 + (i % 7) * 15 + Math.sin(i * 4) * 2.2,
     y: 14 + Math.floor(i / 7) * 16 + Math.cos(i * 2) * 2,
   }));
+  const activeNodes = nodes.map((node) => {
+    if (!pointer) return node;
+    const dx = node.x - pointer.x;
+    const dy = node.y - pointer.y;
+    const distance = Math.hypot(dx, dy) || 1;
+    const influence = Math.max(0, 1 - distance / 28);
+    const movement = influence * 4.5;
+    return {
+      x: node.x + (dx / distance) * movement,
+      y: node.y + (dy / distance) * movement,
+    };
+  });
   const route = "M3 81 L20 72 L35 75 L50 49 L66 54 L82 28 L98 35 L121 12";
   return (
-    <div className="network-visual relative h-[245px] overflow-hidden rounded-[4px] border border-line bg-[#020b0b] sm:h-[340px]" aria-label="Animated technical network visualization">
+    <div
+      className="network-visual relative h-[245px] overflow-hidden rounded-[4px] border border-line bg-[#020b0b] cursor-crosshair sm:h-[340px]"
+      aria-label="Interactive animated technical network visualization. Move your pointer over the graph to make nearby nodes respond."
+      onPointerMove={(event) => {
+        const bounds = event.currentTarget.getBoundingClientRect();
+        setPointer({
+          x: ((event.clientX - bounds.left) / bounds.width) * 124,
+          y: ((event.clientY - bounds.top) / bounds.height) * 112,
+        });
+      }}
+      onPointerLeave={() => setPointer(null)}
+    >
       <img
         src="https://fstech.digital/images/blog/dados-substantivos-negocio-cover.jpg"
         alt="Abstract connected-node network visualization"
@@ -34,16 +58,17 @@ function NetworkVisual() {
         <span className="h-1.5 w-1.5 rounded-full bg-teal pulse-dot" />
         <span className={mono}>Systems map / live</span>
       </div>
-      <svg viewBox="0 0 124 112" className="network-signal absolute inset-0 h-full w-full" preserveAspectRatio="none" role="img" aria-label="Animated signal travelling through connected network nodes">
-        {nodes.map((n, i) => {
-          const right = nodes[i + 1];
-          const down = nodes[i + 7];
+      <svg viewBox="0 0 124 112" className="network-signal absolute inset-0 h-full w-full" preserveAspectRatio="none" role="img" aria-label="Animated connected nodes respond to pointer movement">
+        {activeNodes.map((n, i) => {
+          const right = activeNodes[i + 1];
+          const down = activeNodes[i + 7];
           return <g key={i}>
             {i % 7 !== 6 && right && <line x1={n.x} y1={n.y} x2={right.x} y2={right.y} className="network-line network-line-soft" />}
             {down && <line x1={n.x} y1={n.y} x2={down.x} y2={down.y} className="network-line network-line-soft" />}
             <circle cx={n.x} cy={n.y} r={i % 5 === 0 ? 1.15 : .65} className={i % 5 === 0 ? "network-node active" : "network-node"} />
           </g>;
         })}
+        {pointer && <circle cx={pointer.x} cy={pointer.y} r="7" className="network-cursor" />}
         <path d={route} className="network-route" />
         <path d={route} className="network-signal-trail" />
         <circle r="2" className="network-packet"><animateMotion dur="7s" repeatCount="indefinite" path={route} /></circle>
@@ -56,11 +81,11 @@ function NetworkVisual() {
         <div className="font-display text-[28px] leading-none text-teal">01—06</div>
         <div className="font-mono text-[9px] uppercase tracking-[.12em] text-white/65">Connected layers</div>
       </div>
+      <div className="pointer-events-none absolute bottom-14 right-4 z-10 font-mono text-[9px] uppercase tracking-[.12em] text-white/45">Move pointer to explore</div>
       <div className="pointer-events-none absolute inset-0 network-scanline" />
     </div>
   );
 }
-
 function AgentPreview() {
   const steps = [
     ["01", "Inspect existing systems", "complete"],
