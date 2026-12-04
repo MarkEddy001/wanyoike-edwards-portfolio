@@ -467,3 +467,42 @@ section[id] { scroll-margin-top: 82px; }
   .hero-meta-chip { transition: none; }
   .hero-meta-chip:hover { transform: none; }
 }
+
+
+/* Hero alignment and per-character 3D identity rotation */
+.name-slot {
+  display: block;
+  height: .92em;
+  overflow: hidden;
+  line-height: .92;
+  perspective: 520px;
+  white-space: nowrap;
+}
+.name-letter-row {
+  display: inline-flex;
+  align-items: flex-start;
+  white-space: nowrap;
+}
+.name-letter {
+  display: inline-block;
+  transform-origin: 50% 55%;
+  backface-visibility: hidden;
+  animation: name-letter-flip .48s cubic-bezier(.18,.72,.22,1) both;
+}
+@keyframes name-letter-flip {
+  0% { opacity: 0; transform: rotateX(-100deg) translateY(.12em); filter: blur(2px); }
+  65% { opacity: 1; transform: rotateX(12deg) translateY(-.015em); filter: blur(0); }
+  100% { opacity: 1; transform: rotateX(0) translateY(0); filter: blur(0); }
+}
+.network-visual {
+  width: 100%;
+  max-width: 420px;
+  min-height: 0 !important;
+  aspect-ratio: 1 / 1;
+}
+@media (min-width: 768px) {
+  .network-visual { min-height: 0 !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .name-letter { animation: none !important; }
+}
