@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Github, Mail } from "lucide-react";
+import { Github, Linkedin, Mail } from "lucide-react";
 import { profile } from "@/lib/data";
 import { cn } from "@/lib/utils";
 import { Logo } from "./Logo";
@@ -143,6 +143,16 @@ export function Navbar() {
             <Github size={17} strokeWidth={2.1} className="transition-transform duration-300 group-hover:rotate-[-8deg] group-hover:scale-110"/>
             <span className="hidden sm:inline">GitHub</span>
           </a>
+          <a
+            href={profile.linkedin}
+            target="_blank"
+            rel="noreferrer"
+            aria-label="Visit LinkedIn profile"
+            className="group inline-flex items-center gap-2 rounded-full border border-line px-3 py-2 text-[13px] font-medium text-fg/90 transition-all hover:border-[#0A66C2]/60 hover:bg-elev hover:text-fg"
+          >
+            <Linkedin size={16} className="text-[#0A66C2] transition-transform duration-300 group-hover:scale-110"/>
+            <span className="hidden sm:inline">LinkedIn</span>
+          </a>
           <a href="#contact" className="pill-outline hidden items-center gap-2 sm:inline-flex">
             <Mail size={14}/> Contact
           </a>
@@ -234,6 +244,15 @@ export function Navbar() {
             className="inline-flex items-center justify-center gap-2 py-2 text-center text-[16px] text-muted"
           >
             <Github size={17}/> GitHub &#8599;
+          </a>
+          <a
+            href={profile.linkedin}
+            target="_blank"
+            rel="noreferrer"
+            onClick={() => setOpen(false)}
+            className="inline-flex items-center justify-center gap-2 py-2 text-center text-[16px] text-muted"
+          >
+            <Linkedin size={17} className="text-[#0A66C2]"/> LinkedIn &#8599;
           </a>
         </div>
       </div>
