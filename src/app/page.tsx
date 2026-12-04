@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import type { FormEvent } from "react";
 import Link from "next/link";
 import {
   ArrowUpRight, Bot, Braces, Check, Code2, Database, Download, Github, Linkedin,
@@ -316,7 +317,7 @@ export default function Home() {
   const [contactEmail, setContactEmail] = useState("");
   const [contactMessage, setContactMessage] = useState("");
 
-  const handleContactSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+  const handleContactSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const subject = `Portfolio enquiry from ${contactName.trim()}`;
     const body = `Name: ${contactName.trim()}\\nEmail: ${contactEmail.trim()}\\n\\n${contactMessage.trim()}`;
