@@ -640,3 +640,22 @@ p { text-wrap: pretty; }
   .contact-plane, .contact-flight-path, .contact-spark { animation: none; }
   .contact-envelope, .contact-flap, .contact-plane, .contact-input { transition: none; }
 }
+
+
+/* Icon-only social links: visible focus, generous targets, Casa-neutral hover. */
+.contact-social-icon,
+.footer-social-icon {
+  display: grid; place-items: center; width: 44px; height: 44px;
+  border: 1px solid var(--line); border-radius: 999px;
+  color: var(--fg-muted);
+  transition: transform .2s ease, color .2s ease, border-color .2s ease, background-color .2s ease;
+}
+.contact-social-icon:hover,
+.footer-social-icon:hover {
+  transform: translateY(-2px); color: var(--fg);
+  border-color: var(--line-strong); background: var(--bg-elev);
+}
+.contact-social-icon:focus-visible,
+.footer-social-icon:focus-visible {
+  outline: 2px solid var(--teal); outline-offset: 3px;
+}
