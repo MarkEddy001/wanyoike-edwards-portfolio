@@ -30,7 +30,7 @@ const platformGroups = [
   },
 ] as const;
 
-const platformCards = platformGroups.flatMap((group) => group.items);
+const platformCardCount = 12;
 
 export function LogoFlipShowcase() {
   const [autoIndex, setAutoIndex] = useState(0);
@@ -48,7 +48,7 @@ export function LogoFlipShowcase() {
       setAutoFlipped(true);
       flipBackTimeout = window.setTimeout(() => {
         setAutoFlipped(false);
-        setAutoIndex((current) => (current + 1) % platformCards.length);
+        setAutoIndex((current) => (current + 1) % platformCardCount);
       }, 2200);
     }, 5000);
 
