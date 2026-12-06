@@ -2,7 +2,7 @@ name: Portfolio CI
 
 on:
   push:
-    branches: [main]
+    branches: [main, redesign/visual-foundation]
   pull_request:
     branches: [main]
 
