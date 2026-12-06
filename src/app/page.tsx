@@ -580,7 +580,7 @@ export default function Home() {
               <p className="mt-2 max-w-[270px] text-[13px] leading-6 text-muted">{contactMessage.trim() ? "Add any final details, then prepare your message." : "A small note is enough to get the conversation moving."}</p>
             </aside>
           </div>
-          <div className="mt-8 flex flex-wrap items-center gap-2 border-t border-line pt-5 sm:gap-3" aria-label="Contact and profile links">
+          <div className="mt-8 flex flex-wrap items-center gap-1.5 border-t border-line pt-5 sm:gap-2" aria-label="Contact and profile links">
             <a href={"mailto:"+profile.email} aria-label="Send email" title="Email" className="contact-social-icon"><Mail size={19}/></a>
             <a href={profile.linkedin} target="_blank" rel="noreferrer" aria-label="Visit LinkedIn profile" title="LinkedIn" className="contact-social-icon"><Linkedin size={19}/></a>
             <a href={profile.github} target="_blank" rel="noreferrer" aria-label="Visit GitHub profile" title="GitHub" className="contact-social-icon"><Github size={19}/></a>
