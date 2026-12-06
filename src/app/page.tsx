@@ -11,6 +11,7 @@ import { profile, projects, capabilities, impact, timeline, experience, educatio
 import { AnnouncementBar } from "@/components/site/AnnouncementBar";
 import { Navbar } from "@/components/site/Navbar";
 import { Reveal } from "@/components/site/Reveal";
+import { LogoFlipShowcase } from "@/components/site/LogoFlipShowcase";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 
 const sectionClass = "container-narrow";
@@ -354,6 +355,8 @@ export default function Home() {
           {[["01","AI & automation"],["02","Full-stack builds"],["03","ICT infrastructure"],["04","Enterprise systems"]].map(([n,t]) => <div key={n} className="flex items-center gap-3"><span className="font-mono text-[10px] text-teal">{n}</span><span className="text-[12px] text-muted">{t}</span></div>)}
         </div>
       </section>
+
+      <LogoFlipShowcase />
 
       <section className="border-y border-line bg-elev/45 py-16 sm:py-20">
         <div className={sectionClass}>
