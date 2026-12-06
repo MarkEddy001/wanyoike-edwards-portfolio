@@ -122,9 +122,15 @@ export function LogoFlipShowcase() {
 
   const selectFace = (nextFace: number) => {
     if (isFlipping || nextFace === activeFace) return;
+    if (!motionAllowed) {
+      setActiveFace(nextFace);
+      setFromFace(nextFace);
+      setIsFlipping(false);
+      return;
+    }
     setFromFace(activeFace);
     setActiveFace(nextFace);
-    setIsFlipping(motionAllowed);
+    setIsFlipping(true);
   };
 
   const finishFlip = (event: TransitionEvent<HTMLDivElement>) => {
