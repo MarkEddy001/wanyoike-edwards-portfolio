@@ -14,6 +14,9 @@ export const metadata: Metadata = {
     "Software engineer and ICT systems professional in Nairobi, Kenya. Full-stack apps, LLM-integrated tools, workflow automation, infrastructure and enterprise systems.",
   applicationName: "Wanyoike Mark Edwards Portfolio",
   keywords: ["Wanyoike Mark Edwards", "software engineering", "AI automation", "ICT systems", "Nairobi", "FastAPI", "React", "IT support"],
+  alternates: { canonical: "/" },
+  robots: { index: true, follow: true },
+  twitter: { card: "summary_large_image", title: "Wanyoike Mark Edwards", description: "Software, AI automation and ICT systems." },
   openGraph: {
     title: "Wanyoike Mark Edwards",
     description:
