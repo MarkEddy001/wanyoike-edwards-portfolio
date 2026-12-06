@@ -115,7 +115,7 @@ export function LogoFlipShowcase() {
       setFromFace(activeFace);
       setActiveFace((activeFace + 1) % platformGroups.length);
       setIsFlipping(true);
-    }, 6500);
+    }, 4500);
 
     return () => window.clearInterval(flipInterval);
   }, [activeFace, isPaused, motionAllowed]);
@@ -165,7 +165,7 @@ export function LogoFlipShowcase() {
           </div>
           <div className="flex items-center justify-between gap-3 sm:justify-end">
             <span className="font-mono text-[9px] uppercase tracking-wider text-subtle">
-              {motionAllowed ? (isPaused ? "AUTO-FLIP PAUSED" : "AUTO-FLIPPING · 6.5 SEC / FACE") : "MANUAL FLIP"}
+              {motionAllowed ? (isPaused ? "AUTO-FLIP PAUSED" : "AUTO-FLIPPING · 4.5 SEC / FACE") : "MANUAL FLIP"}
             </span>
             <button
               type="button"
