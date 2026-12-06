@@ -1163,3 +1163,45 @@ p { text-wrap: pretty; }
   .announcement-marquee-track { animation: none; transform: none; }
   .announcement-marquee-copy[aria-hidden="true"] { display: none; }
 }
+
+
+/* ---------- Bottom-right language selector ---------- */
+.language-switcher { position: relative; display: inline-flex; align-items: center; }
+.language-switcher-trigger {
+  display: inline-flex; min-width: 42px; height: 36px; align-items: center; justify-content: center; gap: 5px;
+  padding: 0 8px; border: 1px solid transparent; border-radius: 999px;
+  background: transparent; color: var(--fg-muted); cursor: pointer;
+  font-family: "Berkeley Mono", monospace; font-size: 9px; letter-spacing: .04em;
+}
+.language-switcher-trigger:hover,
+.language-switcher-trigger[aria-expanded="true"] {
+  border-color: var(--line); background: var(--bg-elev); color: var(--fg);
+}
+.language-switcher-trigger:focus-visible,
+.language-switcher-option:focus-visible {
+  outline: 2px solid var(--teal); outline-offset: 2px;
+}
+.language-switcher-menu {
+  position: absolute; right: 0; bottom: calc(100% + 12px); z-index: 90;
+  width: min(280px, calc(100vw - 32px)); max-height: min(440px, calc(100vh - 120px));
+  overflow-y: auto; padding: 7px; border: 1px solid var(--line-strong); border-radius: 10px;
+  background: var(--bg); color: var(--fg); box-shadow: 0 18px 48px -20px rgba(0,0,0,.5);
+}
+.language-switcher-heading {
+  padding: 9px 10px 10px; border-bottom: 1px solid var(--line); margin-bottom: 5px;
+  color: var(--fg-subtle); font-family: "Berkeley Mono", monospace; font-size: 9px;
+  letter-spacing: .13em; text-transform: uppercase;
+}
+.language-switcher-option {
+  display: grid; width: 100%; grid-template-columns: minmax(0,1fr) auto 16px; align-items: center;
+  gap: 8px; min-height: 37px; padding: 7px 10px; border: 0; border-radius: 5px;
+  background: transparent; color: var(--fg-muted); text-align: left; cursor: pointer;
+}
+.language-switcher-option:hover,
+.language-switcher-option[aria-checked="true"] { background: var(--bg-elev); color: var(--fg); }
+.language-native { font-size: 13px; font-weight: 600; }
+.language-english { color: var(--fg-subtle); font-size: 10px; }
+.language-switcher-option svg { color: var(--teal); }
+@media (prefers-reduced-motion: reduce) {
+  .language-switcher-trigger { transition: none; }
+}
