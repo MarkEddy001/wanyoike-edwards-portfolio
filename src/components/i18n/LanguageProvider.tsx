@@ -40,7 +40,7 @@ const en: Record<MessageKey, string> = {
   "section.projects":"Projects built to solve real problems.","section.capabilities":"Built for software and the systems around it.","section.impact":"Evidence over adjectives.","section.timeline":"A path across support, systems and software.","section.stack":"Technology is useful when it connects.","section.experience":"Experience across people, platforms and infrastructure.","section.foundation":"Learning, credentials and direction.","section.beyondCode":"A practical, curious builder.","section.research":"Research, grounded in primary sources."
 };
 
-const dictionaries: Partial<Record<Locale, Record<MessageKey,string>>> = {
+const dictionaries: Partial<Record<Locale, Partial<Record<MessageKey, string>>>> = {
   "zh-CN": {
     "nav.work":"作品","nav.capabilities":"专业能力","nav.experience":"工作经历","nav.impact":"成果","nav.research":"研究","nav.credentials":"资历","nav.resume":"简历",
     "nav.selectedProjects":"精选项目","nav.timeline":"经历时间线","nav.aiAutomation":"人工智能与自动化","nav.infrastructure":"基础设施","nav.enterpriseSystems":"企业系统","nav.acrossStack":"全栈技术",
