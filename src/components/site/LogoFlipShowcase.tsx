@@ -95,7 +95,8 @@ export function LogoFlipShowcase() {
   const [activeFace, setActiveFace] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
   const [motionAllowed, setMotionAllowed] = useState(false);
-  const [flipKey, setFlipKey] = useState(0);
+  const [fromFace, setFromFace] = useState(0);
+  const [isFlipping, setIsFlipping] = useState(false);
 
   useEffect(() => {
     const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -111,16 +112,28 @@ export function LogoFlipShowcase() {
     if (!motionAllowed || isPaused) return;
 
     const flipInterval = window.setInterval(() => {
-      setActiveFace((current) => (current + 1) % platformGroups.length);
-      setFlipKey((current) => current + 1);
+      setActiveFace((current) => {
+        const nextFace = (current + 1) % platformGroups.length;
+        setFromFace(current);
+        setIsFlipping(true);
+        return nextFace;
+      });
     }, 6500);
 
     return () => window.clearInterval(flipInterval);
   }, [isPaused, motionAllowed]);
 
   const selectFace = (nextFace: number) => {
+    if (isFlipping || nextFace === activeFace) return;
+    setFromFace(activeFace);
     setActiveFace(nextFace);
-    setFlipKey((current) => current + 1);
+    setIsFlipping(true);
+  };
+
+  const finishFlip = (event: React.TransitionEvent<HTMLDivElement>) => {
+    if (event.target !== event.currentTarget || !isFlipping) return;
+    setFromFace(activeFace);
+    setIsFlipping(false);
   };
 
   const showPreviousFace = () => {
@@ -132,6 +145,7 @@ export function LogoFlipShowcase() {
   };
 
   const activeGroup = platformGroups[activeFace];
+  const previousGroup = platformGroups[fromFace];
 
   return (
     <section aria-labelledby="platform-showcase-title" className="border-y border-line bg-elev/35 py-10 sm:py-14">
@@ -180,15 +194,30 @@ export function LogoFlipShowcase() {
         </div>
 
         <div className="logo-flip-stage" aria-live="polite">
-          <div key={flipKey} className={`logo-flip-panel ${motionAllowed ? "is-animated" : ""}`}>
-            {activeGroup.items.map((technology) => (
-              <div className="technology-showcase-card" key={technology.name}>
-                <span className="logo-brand-icon">
-                  <TechnologyMark technology={technology} />
-                </span>
-                <span className="logo-card-name">{technology.name}</span>
-              </div>
-            ))}
+          <div
+            className={`logo-flip-panel ${isFlipping && motionAllowed ? "is-flipping" : ""}`}
+            onTransitionEnd={finishFlip}
+          >
+            <div className="logo-flip-face logo-flip-front">
+              {previousGroup.items.map((technology) => (
+                <div className="technology-showcase-card" key={technology.name}>
+                  <span className="logo-brand-icon">
+                    <TechnologyMark technology={technology} />
+                  </span>
+                  <span className="logo-card-name">{technology.name}</span>
+                </div>
+              ))}
+            </div>
+            <div className="logo-flip-face logo-flip-back">
+              {activeGroup.items.map((technology) => (
+                <div className="technology-showcase-card" key={technology.name}>
+                  <span className="logo-brand-icon">
+                    <TechnologyMark technology={technology} />
+                  </span>
+                  <span className="logo-card-name">{technology.name}</span>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
 
@@ -197,10 +226,10 @@ export function LogoFlipShowcase() {
             {motionAllowed ? "Each complete set flips as one panel. Pause or browse the groups at any time." : "Automatic flipping is off because reduced motion is enabled. Browse the groups manually."}
           </p>
           <div className="flex shrink-0 items-center gap-1.5">
-            <button type="button" className="showcase-control" onClick={showPreviousFace} aria-label="Previous technology group" title="Previous group">
+            <button type="button" className="showcase-control" onClick={showPreviousFace} disabled={isFlipping} aria-label="Previous technology group" title="Previous group">
               <ChevronLeft size={15} />
             </button>
-            <button type="button" className="showcase-control" onClick={showNextFace} aria-label="Next technology group" title="Next group">
+            <button type="button" className="showcase-control" onClick={showNextFace} disabled={isFlipping} aria-label="Next technology group" title="Next group">
               <ChevronRight size={15} />
             </button>
           </div>
