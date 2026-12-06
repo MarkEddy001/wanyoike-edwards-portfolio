@@ -955,7 +955,7 @@ p { text-wrap: pretty; }
 }
 
 
-/* ---------- Fixed-size auto-flipping technology panel ---------- */
+/* ---------- Fixed-size two-sided technology flip panel ---------- */
 .logo-flip-stage {
   position: relative;
   width: 100%;
@@ -966,21 +966,26 @@ p { text-wrap: pretty; }
 .logo-flip-panel {
   position: absolute;
   inset: 0;
+  transform-style: preserve-3d;
+  transform: rotateY(0deg);
+  transition: transform .86s cubic-bezier(.2,.7,.2,1);
+  will-change: transform;
+}
+.logo-flip-panel.is-flipping {
+  transform: rotateY(-180deg);
+}
+.logo-flip-face {
+  position: absolute;
+  inset: 0;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   grid-template-rows: repeat(2, minmax(0, 1fr));
   gap: 10px;
-  transform-origin: 50% 50%;
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
 }
-.logo-flip-panel.is-animated {
-  animation: technology-panel-flip .82s cubic-bezier(.2,.7,.2,1) both;
-}
-@keyframes technology-panel-flip {
-  0% { opacity: .72; transform: rotateY(-82deg); }
-  68% { opacity: 1; transform: rotateY(9deg); }
-  100% { opacity: 1; transform: rotateY(0deg); }
+.logo-flip-back {
+  transform: rotateY(180deg);
 }
 .technology-showcase-card {
   box-sizing: border-box;
@@ -1037,7 +1042,7 @@ p { text-wrap: pretty; }
 }
 @media (max-width: 640px) {
   .logo-flip-stage { height: 350px; }
-  .logo-flip-panel {
+  .logo-flip-face {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     grid-template-rows: repeat(3, minmax(0, 1fr));
     gap: 8px;
@@ -1055,7 +1060,7 @@ p { text-wrap: pretty; }
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .logo-flip-panel.is-animated { animation: none; }
+  .logo-flip-panel { transition: none; will-change: auto; }
 }
 
 /* ---------- Subtle moving availability ticker ---------- */
