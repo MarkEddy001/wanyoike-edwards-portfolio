@@ -1,7 +1,21 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Database } from "lucide-react";
+import {
+  ChevronLeft,
+  ChevronRight,
+  Code2,
+  Database,
+  Network,
+  Pause,
+  Play,
+  Server,
+} from "lucide-react";
+
+type Technology = {
+  readonly name: string;
+  readonly icon: string | null;
+};
 
 function MicrosoftMark() {
   return (
@@ -14,68 +28,103 @@ function MicrosoftMark() {
   );
 }
 
+function TechnologyMark({ technology }: { technology: Technology }) {
+  const [imageFailed, setImageFailed] = useState(false);
+
+  if (technology.name === "Microsoft") return <MicrosoftMark />;
+  if (technology.name === "SQL") return <Database size={32} strokeWidth={1.7} />;
+  if (technology.name === "Active Directory") return <Network size={32} strokeWidth={1.7} />;
+  if (technology.name === "Hyper-V") return <Server size={32} strokeWidth={1.7} />;
+
+  if (!technology.icon || imageFailed) {
+    return <Code2 size={32} strokeWidth={1.7} aria-hidden="true" />;
+  }
+
+  return (
+    <img
+      src={`https://cdn.simpleicons.org/${technology.icon}`}
+      alt=""
+      aria-hidden="true"
+      loading="eager"
+      decoding="async"
+      onError={() => setImageFailed(true)}
+    />
+  );
+}
+
 const platformGroups = [
   {
-    label: "CORE BUILD STACK",
+    label: "APPLICATION DEVELOPMENT",
     range: "01—06",
     items: [
-      { name: "Python", icon: "python", category: "LANGUAGE", detail: "Backend services, automation scripts and practical AI workflows." },
-      { name: "React", icon: "react", category: "INTERFACES", detail: "Component-driven interfaces for responsive web applications." },
-      { name: "TypeScript", icon: "typescript", category: "LANGUAGE", detail: "Typed application code that makes larger interfaces easier to maintain." },
-      { name: "Next.js", icon: "nextdotjs", category: "WEB PLATFORM", detail: "Full-stack web experiences, routing and production-ready portfolio builds." },
-      { name: "FastAPI", icon: "fastapi", category: "BACKEND", detail: "Python APIs, service integrations and structured application endpoints." },
-      { name: "GitHub", icon: "github", category: "DEVELOPMENT", detail: "Version control, collaboration and the source history behind project work." },
+      { name: "Python", icon: "python" },
+      { name: "React", icon: "react" },
+      { name: "TypeScript", icon: "typescript" },
+      { name: "Next.js", icon: "nextdotjs" },
+      { name: "FastAPI", icon: "fastapi" },
+      { name: "GitHub", icon: "github" },
     ],
   },
   {
     label: "PLATFORMS & INFRASTRUCTURE",
     range: "07—12",
     items: [
-      { name: "Cisco", icon: "cisco", category: "NETWORKING", detail: "Networking and cybersecurity foundations, supported by Cisco learning credentials." },
-      { name: "Microsoft", icon: "microsoft", category: "SYSTEMS", detail: "Enterprise productivity, identity and IT support environments." },
-      { name: "SAP", icon: "sap", category: "ENTERPRISE", detail: "Enterprise workflows and business-system support experience." },
-      { name: "Docker", icon: "docker", category: "INFRASTRUCTURE", detail: "Container concepts for repeatable development and deployment environments." },
-      { name: "SQL", icon: null, category: "DATA", detail: "Working with structured data, queries and application persistence." },
-      { name: "Tailwind CSS", icon: "tailwindcss", category: "STYLING", detail: "Utility-first styling for consistent, responsive user interfaces." },
+      { name: "Cisco", icon: "cisco" },
+      { name: "Microsoft", icon: "microsoft" },
+      { name: "SAP", icon: "sap" },
+      { name: "Docker", icon: "docker" },
+      { name: "SQL", icon: null },
+      { name: "Tailwind CSS", icon: "tailwindcss" },
+    ],
+  },
+  {
+    label: "SYSTEMS & AUTOMATION",
+    range: "13—18",
+    items: [
+      { name: "Flask", icon: "flask" },
+      { name: "Node.js", icon: "nodedotjs" },
+      { name: "Kubernetes", icon: "kubernetes" },
+      { name: "Zapier", icon: "zapier" },
+      { name: "Active Directory", icon: null },
+      { name: "Hyper-V", icon: null },
     ],
   },
 ] as const;
 
-const platformCardCount = 12;
-
 export function LogoFlipShowcase() {
-  const [autoIndex, setAutoIndex] = useState(0);
-  const [autoFlipped, setAutoFlipped] = useState(false);
-  const [manualFlipped, setManualFlipped] = useState<string[]>([]);
+  const [activeFace, setActiveFace] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
+  const [motionAllowed, setMotionAllowed] = useState(false);
 
   useEffect(() => {
-    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    if (reduceMotion.matches) return;
+    const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const updateMotionPreference = () => setMotionAllowed(!motionPreference.matches);
 
-    let flipBackTimeout: number | undefined;
+    updateMotionPreference();
+    motionPreference.addEventListener("change", updateMotionPreference);
 
-    // Each card gets a five-second turn; its description remains visible for 2.2 seconds.
-    const flipInterval = window.setInterval(() => {
-      setAutoFlipped(true);
-      flipBackTimeout = window.setTimeout(() => {
-        setAutoFlipped(false);
-        setAutoIndex((current) => (current + 1) % platformCardCount);
-      }, 2200);
-    }, 5000);
-
-    return () => {
-      window.clearInterval(flipInterval);
-      if (flipBackTimeout !== undefined) window.clearTimeout(flipBackTimeout);
-    };
+    return () => motionPreference.removeEventListener("change", updateMotionPreference);
   }, []);
 
-  const toggleCard = (name: string) => {
-    setManualFlipped((current) =>
-      current.includes(name) ? current.filter((item) => item !== name) : [...current, name],
-    );
+  useEffect(() => {
+    if (!motionAllowed || isPaused) return;
+
+    const rotationInterval = window.setInterval(() => {
+      setActiveFace((current) => (current + 1) % platformGroups.length);
+    }, 6500);
+
+    return () => window.clearInterval(rotationInterval);
+  }, [isPaused, motionAllowed]);
+
+  const showPreviousFace = () => {
+    setActiveFace((current) => (current + platformGroups.length - 1) % platformGroups.length);
   };
 
-  let cardIndex = 0;
+  const showNextFace = () => {
+    setActiveFace((current) => (current + 1) % platformGroups.length);
+  };
+
+  const activeGroup = platformGroups[activeFace];
 
   return (
     <section aria-labelledby="platform-showcase-title" className="border-y border-line bg-elev/35 py-10 sm:py-14">
@@ -87,63 +136,79 @@ export function LogoFlipShowcase() {
               Technologies behind the work.
             </h2>
             <p className="mt-2 max-w-[590px] text-[12px] leading-6 text-muted">
-              A selection of languages, platforms and tools represented across my projects, learning and professional experience.
+              Eighteen technologies across application development, infrastructure, systems and automation.
             </p>
           </div>
-          <span className="font-mono text-[9px] uppercase tracking-wider text-subtle">AUTO-ROTATING · 5 SEC / CARD</span>
+          <div className="flex items-center justify-between gap-3 sm:justify-end">
+            <span className="font-mono text-[9px] uppercase tracking-wider text-subtle">
+              {motionAllowed ? (isPaused ? "ROTATION PAUSED" : "AUTO-ROTATING · 6.5 SEC / FACE") : "MANUAL ROTATION"}
+            </span>
+            <button
+              type="button"
+              className="showcase-control"
+              onClick={() => setIsPaused((paused) => !paused)}
+              aria-label={isPaused ? "Resume technology showcase rotation" : "Pause technology showcase rotation"}
+              title={isPaused ? "Resume rotation" : "Pause rotation"}
+              disabled={!motionAllowed}
+            >
+              {isPaused || !motionAllowed ? <Play size={14} /> : <Pause size={14} />}
+            </button>
+          </div>
         </div>
 
-        {platformGroups.map((group, groupIndex) => (
-          <div key={group.label} className={groupIndex === 0 ? "" : "mt-6"}>
-            <div className="mb-2.5 flex items-center justify-between">
-              <p className="font-mono text-[9px] uppercase tracking-[.13em] text-muted">{group.label}</p>
-              <span className="font-mono text-[9px] text-subtle">{group.range}</span>
-            </div>
-            <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 sm:gap-2.5">
-              {group.items.map((platform) => {
-                const index = cardIndex++;
-                const isFlipped = manualFlipped.includes(platform.name) || (autoFlipped && autoIndex === index);
-                return (
-                  <button
-                    key={platform.name}
-                    type="button"
-                    className={`logo-flip-card text-left ${isFlipped ? "is-flipped" : ""}`}
-                    aria-label={isFlipped ? `Show ${platform.name} logo` : `Show how ${platform.name} is used`}
-                    aria-pressed={isFlipped}
-                    onClick={() => toggleCard(platform.name)}
-                  >
-                    <span className="logo-flip-card-inner">
-                      <span className="logo-flip-card-face logo-flip-card-front" aria-hidden={isFlipped}>
-                        <span className="logo-brand-icon" aria-hidden="true">
-                          {platform.name === "Microsoft" ? (
-                            <MicrosoftMark />
-                          ) : platform.icon ? (
-                            <img
-                              src={`https://cdn.simpleicons.org/${platform.icon}`}
-                              alt=""
-                              loading="lazy"
-                              decoding="async"
-                            />
-                          ) : (
-                            <Database size={32} strokeWidth={1.7} />
-                          )}
-                        </span>
-                        <span className="logo-card-name">{platform.name}</span>
-                      </span>
-                      <span className="logo-flip-card-face logo-flip-card-back" aria-hidden={!isFlipped}>
-                        <span className="logo-card-category">{platform.category}</span>
-                        <span className="logo-card-back-title">{platform.name}</span>
-                        <span className="logo-card-detail">{platform.detail}</span>
-                      </span>
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
+        <div className="mb-3 flex items-center justify-between gap-3">
+          <div>
+            <p className="font-mono text-[9px] uppercase tracking-[.13em] text-muted">{activeGroup.label}</p>
+            <span className="font-mono text-[9px] text-subtle">{activeGroup.range} / 18</span>
           </div>
-        ))}
+          <div className="flex items-center gap-1.5" aria-label={`Technology group ${activeFace + 1} of 3`}>
+            {platformGroups.map((group, index) => (
+              <span
+                key={group.label}
+                className={`showcase-progress-dot ${index === activeFace ? "is-active" : ""}`}
+                aria-hidden="true"
+              />
+            ))}
+          </div>
+        </div>
+
+        <div className="logo-prism-stage">
+          <div className={`logo-prism-rotator face-${activeFace}`}>
+            {platformGroups.map((group, groupIndex) => (
+              <div
+                key={group.label}
+                className={`logo-prism-face prism-face-${groupIndex}`}
+                aria-hidden={groupIndex !== activeFace}
+              >
+                {group.items.map((technology) => (
+                  <div className="technology-showcase-card" key={technology.name}>
+                    <span className="logo-brand-icon">
+                      <TechnologyMark technology={technology} />
+                    </span>
+                    <span className="logo-card-name">{technology.name}</span>
+                  </div>
+                ))}
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div className="mt-4 flex items-center justify-between gap-3">
+          <p className="text-[10px] leading-5 text-muted">
+            {motionAllowed ? "The showcase advances automatically. You can pause or browse the groups." : "Automatic motion is off because reduced motion is enabled. Browse the groups manually."}
+          </p>
+          <div className="flex shrink-0 items-center gap-1.5">
+            <button type="button" className="showcase-control" onClick={showPreviousFace} aria-label="Previous technology group" title="Previous group">
+              <ChevronLeft size={15} />
+            </button>
+            <button type="button" className="showcase-control" onClick={showNextFace} aria-label="Next technology group" title="Next group">
+              <ChevronRight size={15} />
+            </button>
+          </div>
+        </div>
+
         <p className="mt-3 text-[10px] leading-5 text-muted">
-          This is a skills and platform showcase, not a list of client endorsements or formal vendor partnerships.
+          A selection of technologies represented across my projects, learning and professional experience—not a list of client endorsements or formal vendor partnerships.
         </p>
       </div>
     </section>
