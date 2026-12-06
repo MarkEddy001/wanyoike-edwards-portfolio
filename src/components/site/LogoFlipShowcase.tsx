@@ -31,7 +31,7 @@ export function LogoFlipShowcase() {
       return;
     }
 
-    let flipTimeout: ReturnType<typeof setTimeout> | undefined;
+    let flipTimeout: number | undefined;
     const flipInterval = window.setInterval(() => {
       setAutoFlipped(true);
       flipTimeout = window.setTimeout(() => {
