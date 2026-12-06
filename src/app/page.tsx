@@ -13,6 +13,7 @@ import { Navbar } from "@/components/site/Navbar";
 import { Reveal } from "@/components/site/Reveal";
 import { LogoFlipShowcase } from "@/components/site/LogoFlipShowcase";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import { useLanguage } from "@/components/i18n/LanguageProvider";
 
 const sectionClass = "container-narrow";
 const mono = "font-mono text-[11px] uppercase tracking-[.12em] text-muted";
@@ -310,6 +311,8 @@ function SectionHeading({ eyebrow, title, description }: { eyebrow: string; titl
 }
 
 export default function Home() {
+  const { t } = useLanguage();
+  const [contactStatus, setContactStatus] = useState("");
   const [timelineFilter, setTimelineFilter] = useState<"all" | "work" | "learning">("all");
   const [activeTimeline, setActiveTimeline] = useState("nssf");
   const [contactFocused, setContactFocused] = useState(false);
@@ -317,8 +320,30 @@ export default function Home() {
   const [contactEmail, setContactEmail] = useState("");
   const [contactMessage, setContactMessage] = useState("");
 
-  const handleContactSubmit = (event: FormEvent<HTMLFormElement>) => {
+  const handleContactSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    const form = event.currentTarget;
+    const website = (new FormData(form).get("website") ?? "").toString();
+    if (website) return;
+    setContactStatus("Sending your message…");
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name: contactName.trim(), email: contactEmail.trim(), message: contactMessage.trim(), website }),
+      });
+      if (response.ok) {
+        setContactStatus("Your message has been sent. Thank you.");
+        setContactName("");
+        setContactEmail("");
+        setContactMessage("");
+        form.reset();
+        return;
+      }
+      if (response.status !== 503) throw new Error("Message delivery is temporarily unavailable.");
+    } catch {
+      setContactStatus("Direct delivery is unavailable. Opening your email app instead.");
+    }
     const subject = `Portfolio enquiry from ${contactName.trim()}`;
     const body = `Name: ${contactName.trim()}\nEmail: ${contactEmail.trim()}\n\n${contactMessage.trim()}`;
     window.location.href = `mailto:${profile.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
@@ -338,13 +363,13 @@ export default function Home() {
         </div>
         <div className="grid gap-9 md:grid-cols-[minmax(0,1fr)_minmax(300px,.82fr)] md:items-center xl:gap-12">
           <div className="min-w-0">
-            <p className={mono}>SOFTWARE · SYSTEMS · AUTOMATION</p>
+            <p className={mono}>{t("footer.descriptor")}</p>
             <RotatingName />
             <p className="mt-6 max-w-[520px] text-[16px] leading-7 text-muted">{profile.tagline}</p>
             <div className="mt-7 flex flex-wrap gap-3">
               <a href="#contact" className="pill-primary">Start a conversation <ArrowUpRight size={15}/></a>
-              <a href={profile.cvAi} download className="pill-outline py-2.5">Download CV <Download size={14}/></a>
-              <a href="/experience" className="pill-outline py-2.5">Explore experience <ArrowUpRight size={14}/></a>
+              <a href={profile.cvAi} download className="pill-outline py-2.5">{t("nav.downloadCv")} <Download size={14}/></a>
+              <a href="/experience" className="pill-outline py-2.5">{t("home.exploreExperience")} <ArrowUpRight size={14}/></a>
             </div>
           </div>
           <div className="min-w-0 w-full max-w-[420px] justify-self-center md:justify-self-end">
@@ -547,17 +572,18 @@ export default function Home() {
           <div className={mono}>09 / CONTACT</div>
           <div className="mt-4 grid gap-8 lg:grid-cols-[minmax(0,1.15fr)_minmax(250px,.85fr)] lg:gap-12">
             <div>
-              <h2 className="max-w-[560px] font-display text-[clamp(2.3rem,6vw,4.1rem)] leading-[1.02] tracking-[-.05em]">Have a system to improve?</h2>
+              <h2 className="max-w-[560px] font-display text-[clamp(2.3rem,6vw,4.1rem)] leading-[1.02] tracking-[-.05em]">{t("home.haveSystem")}</h2>
               <p className="mt-4 max-w-[520px] text-[14px] leading-7 text-muted">Tell me what you’re working on, what feels difficult and what a useful outcome would look like. I’m interested in thoughtful work across software, AI, automation and systems.</p>
               <form className="contact-form mt-7 space-y-4" onSubmit={handleContactSubmit} onFocus={() => setContactFocused(true)} onBlur={() => setContactFocused(false)}>
+                <label className="sr-only" aria-hidden="true">Leave this field empty<input type="text" name="website" tabIndex={-1} autoComplete="off"/></label>
                 <div className="grid gap-4 sm:grid-cols-2">
-                  <label className="block"><span className="mb-2 block font-mono text-[10px] uppercase tracking-[.12em] text-muted">Your name</span><input required autoComplete="name" value={contactName} onChange={(event) => setContactName(event.target.value)} placeholder="How should I address you?" className="contact-input"/></label>
-                  <label className="block"><span className="mb-2 block font-mono text-[10px] uppercase tracking-[.12em] text-muted">Email address</span><input required type="email" autoComplete="email" value={contactEmail} onChange={(event) => setContactEmail(event.target.value)} placeholder="you@example.com" className="contact-input"/></label>
+                  <label className="block"><span className="mb-2 block font-mono text-[10px] uppercase tracking-[.12em] text-muted">{t("contact.yourName")}</span><input required autoComplete="name" value={contactName} onChange={(event) => setContactName(event.target.value)} placeholder="How should I address you?" className="contact-input"/></label>
+                  <label className="block"><span className="mb-2 block font-mono text-[10px] uppercase tracking-[.12em] text-muted">{t("contact.email")}</span><input required type="email" autoComplete="email" value={contactEmail} onChange={(event) => setContactEmail(event.target.value)} placeholder="you@example.com" className="contact-input"/></label>
                 </div>
-                <label className="block"><span className="mb-2 block font-mono text-[10px] uppercase tracking-[.12em] text-muted">Your message</span><textarea required rows={4} value={contactMessage} onChange={(event) => setContactMessage(event.target.value)} placeholder="A little context about what you have in mind..." className="contact-input resize-y"/></label>
+                <label className="block"><span className="mb-2 block font-mono text-[10px] uppercase tracking-[.12em] text-muted">{t("contact.message")}</span><textarea required rows={4} value={contactMessage} onChange={(event) => setContactMessage(event.target.value)} placeholder="A little context about what you have in mind..." className="contact-input resize-y"/></label>
                 <div className="flex flex-wrap items-center gap-3">
-                  <button type="submit" className="pill-primary">Prepare message <ArrowUpRight size={15}/></button>
-                  <span className="text-[12px] leading-5 text-muted">Opens your email app with the message ready to send.</span>
+                  <button type="submit" className="pill-primary">{t("contact.prepare")} <ArrowUpRight size={15}/></button>
+                  <span className="text-[12px] leading-5 text-muted">{contactStatus || t("contact.mailHint")}</span>
                 </div>
               </form>
             </div>
