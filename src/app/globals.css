@@ -814,3 +814,142 @@ p { text-wrap: pretty; }
   width: 32px;
   height: 32px;
 }
+
+
+/* ---------- Three-face technology showcase ---------- */
+.logo-prism-stage {
+  position: relative;
+  width: 100%;
+  height: 238px;
+  overflow: hidden;
+  container-type: inline-size;
+  perspective: 1500px;
+  perspective-origin: 50% 50%;
+}
+.logo-prism-rotator {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transition: transform 1.05s cubic-bezier(.2,.7,.2,1);
+  will-change: transform;
+}
+.logo-prism-rotator.face-0 { transform: rotateY(0deg); }
+.logo-prism-rotator.face-1 { transform: rotateY(-120deg); }
+.logo-prism-rotator.face-2 { transform: rotateY(-240deg); }
+.logo-prism-face {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.logo-prism-face.prism-face-0 { transform: rotateY(0deg) translateZ(28.8675cqw); }
+.logo-prism-face.prism-face-1 { transform: rotateY(120deg) translateZ(28.8675cqw); }
+.logo-prism-face.prism-face-2 { transform: rotateY(240deg) translateZ(28.8675cqw); }
+.technology-showcase-card {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background:
+    radial-gradient(ellipse at 50% 0%, color-mix(in srgb, var(--teal) 8%, transparent), transparent 72%),
+    var(--bg);
+  color: var(--fg);
+  transition: border-color .22s ease, box-shadow .22s ease;
+}
+.technology-showcase-card:hover {
+  border-color: color-mix(in srgb, var(--teal) 48%, var(--line));
+  box-shadow: 0 12px 30px -24px var(--teal);
+}
+.technology-showcase-card .logo-brand-icon {
+  display: flex;
+  width: 36px;
+  height: 36px;
+  align-items: center;
+  justify-content: center;
+  color: var(--fg-muted);
+}
+.technology-showcase-card .logo-brand-icon img {
+  display: block;
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+  filter: grayscale(1) opacity(.86);
+}
+.technology-showcase-card .logo-brand-icon svg {
+  width: 32px;
+  height: 32px;
+  color: var(--fg-muted);
+}
+.technology-showcase-card .logo-card-name {
+  max-width: 100%;
+  padding: 0 5px;
+  color: var(--fg-muted);
+  font-size: 10px;
+  line-height: 1.3;
+  text-align: center;
+  letter-spacing: .025em;
+}
+.showcase-control {
+  display: inline-flex;
+  width: 30px;
+  height: 30px;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--line-strong);
+  border-radius: 4px;
+  background: var(--bg);
+  color: var(--fg-muted);
+  transition: border-color .2s ease, color .2s ease, background-color .2s ease;
+}
+.showcase-control:hover:not(:disabled) {
+  border-color: color-mix(in srgb, var(--teal) 55%, var(--line));
+  color: var(--fg);
+}
+.showcase-control:disabled {
+  cursor: not-allowed;
+  opacity: .45;
+}
+.showcase-progress-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 999px;
+  background: var(--line-strong);
+  transition: width .25s ease, background-color .25s ease;
+}
+.showcase-progress-dot.is-active {
+  width: 18px;
+  background: var(--teal);
+}
+@media (max-width: 640px) {
+  .logo-prism-stage { height: 350px; }
+  .logo-prism-face {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .technology-showcase-card .logo-brand-icon,
+  .technology-showcase-card .logo-brand-icon img,
+  .technology-showcase-card .logo-brand-icon svg {
+    width: 30px;
+    height: 30px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .logo-prism-rotator,
+  .technology-showcase-card,
+  .showcase-control,
+  .showcase-progress-dot {
+    transition: none;
+    will-change: auto;
+  }
+}
