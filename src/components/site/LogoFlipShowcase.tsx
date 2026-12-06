@@ -95,6 +95,7 @@ export function LogoFlipShowcase() {
   const [activeFace, setActiveFace] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
   const [motionAllowed, setMotionAllowed] = useState(false);
+  const [flipKey, setFlipKey] = useState(0);
 
   useEffect(() => {
     const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -109,19 +110,25 @@ export function LogoFlipShowcase() {
   useEffect(() => {
     if (!motionAllowed || isPaused) return;
 
-    const rotationInterval = window.setInterval(() => {
+    const flipInterval = window.setInterval(() => {
       setActiveFace((current) => (current + 1) % platformGroups.length);
+      setFlipKey((current) => current + 1);
     }, 6500);
 
-    return () => window.clearInterval(rotationInterval);
+    return () => window.clearInterval(flipInterval);
   }, [isPaused, motionAllowed]);
 
+  const selectFace = (nextFace: number) => {
+    setActiveFace(nextFace);
+    setFlipKey((current) => current + 1);
+  };
+
   const showPreviousFace = () => {
-    setActiveFace((current) => (current + platformGroups.length - 1) % platformGroups.length);
+    selectFace((activeFace + platformGroups.length - 1) % platformGroups.length);
   };
 
   const showNextFace = () => {
-    setActiveFace((current) => (current + 1) % platformGroups.length);
+    selectFace((activeFace + 1) % platformGroups.length);
   };
 
   const activeGroup = platformGroups[activeFace];
@@ -141,14 +148,14 @@ export function LogoFlipShowcase() {
           </div>
           <div className="flex items-center justify-between gap-3 sm:justify-end">
             <span className="font-mono text-[9px] uppercase tracking-wider text-subtle">
-              {motionAllowed ? (isPaused ? "ROTATION PAUSED" : "AUTO-ROTATING · 6.5 SEC / FACE") : "MANUAL ROTATION"}
+              {motionAllowed ? (isPaused ? "AUTO-FLIP PAUSED" : "AUTO-FLIPPING · 6.5 SEC / FACE") : "MANUAL FLIP"}
             </span>
             <button
               type="button"
               className="showcase-control"
               onClick={() => setIsPaused((paused) => !paused)}
-              aria-label={isPaused ? "Resume technology showcase rotation" : "Pause technology showcase rotation"}
-              title={isPaused ? "Resume rotation" : "Pause rotation"}
+              aria-label={isPaused ? "Resume technology showcase flipping" : "Pause technology showcase flipping"}
+              title={isPaused ? "Resume flipping" : "Pause flipping"}
               disabled={!motionAllowed}
             >
               {isPaused || !motionAllowed ? <Play size={14} /> : <Pause size={14} />}
@@ -172,22 +179,14 @@ export function LogoFlipShowcase() {
           </div>
         </div>
 
-        <div className="logo-prism-stage">
-          <div className={`logo-prism-rotator face-${activeFace}`}>
-            {platformGroups.map((group, groupIndex) => (
-              <div
-                key={group.label}
-                className={`logo-prism-face prism-face-${groupIndex}`}
-                aria-hidden={groupIndex !== activeFace}
-              >
-                {group.items.map((technology) => (
-                  <div className="technology-showcase-card" key={technology.name}>
-                    <span className="logo-brand-icon">
-                      <TechnologyMark technology={technology} />
-                    </span>
-                    <span className="logo-card-name">{technology.name}</span>
-                  </div>
-                ))}
+        <div className="logo-flip-stage" aria-live="polite">
+          <div key={flipKey} className={`logo-flip-panel ${motionAllowed ? "is-animated" : ""}`}>
+            {activeGroup.items.map((technology) => (
+              <div className="technology-showcase-card" key={technology.name}>
+                <span className="logo-brand-icon">
+                  <TechnologyMark technology={technology} />
+                </span>
+                <span className="logo-card-name">{technology.name}</span>
               </div>
             ))}
           </div>
@@ -195,7 +194,7 @@ export function LogoFlipShowcase() {
 
         <div className="mt-4 flex items-center justify-between gap-3">
           <p className="text-[10px] leading-5 text-muted">
-            {motionAllowed ? "The showcase advances automatically. You can pause or browse the groups." : "Automatic motion is off because reduced motion is enabled. Browse the groups manually."}
+            {motionAllowed ? "Each complete set flips as one panel. Pause or browse the groups at any time." : "Automatic flipping is off because reduced motion is enabled. Browse the groups manually."}
           </p>
           <div className="flex shrink-0 items-center gap-1.5">
             <button type="button" className="showcase-control" onClick={showPreviousFace} aria-label="Previous technology group" title="Previous group">
