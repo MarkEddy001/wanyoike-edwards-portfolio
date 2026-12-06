@@ -25,7 +25,8 @@ export type MessageKey =
   | "controls.language" | "controls.backToTop" | "controls.goToBottom"
   | "home.startConversation" | "home.exploreExperience" | "home.haveSystem"
   | "contact.yourName" | "contact.email" | "contact.message" | "contact.prepare" | "contact.mailHint"
-  | "footer.descriptor";
+  | "footer.descriptor"
+  | "home.tagline" | "section.projects" | "section.capabilities" | "section.impact" | "section.timeline" | "section.stack" | "section.experience" | "section.foundation" | "section.beyondCode" | "section.research";
 
 const en: Record<MessageKey, string> = {
   "nav.work":"Work","nav.capabilities":"Capabilities","nav.experience":"Experience","nav.impact":"Impact","nav.research":"Research","nav.credentials":"Credentials","nav.resume":"Resume",
@@ -34,7 +35,9 @@ const en: Record<MessageKey, string> = {
   "controls.language":"Choose language","controls.backToTop":"Back to top","controls.goToBottom":"Go to bottom",
   "home.startConversation":"Start a conversation","home.exploreExperience":"Explore experience","home.haveSystem":"Have a system to improve?",
   "contact.yourName":"Your name","contact.email":"Email address","contact.message":"Your message","contact.prepare":"Prepare message","contact.mailHint":"Opens your email app with the message ready to send.",
-  "footer.descriptor":"SOFTWARE · SYSTEMS · AUTOMATION"
+  "footer.descriptor":"SOFTWARE · SYSTEMS · AUTOMATION",
+  "home.tagline":"I turn complex operational challenges into reliable software, intelligent automation and resilient systems—built around the people who depend on them.",
+  "section.projects":"Projects built to solve real problems.","section.capabilities":"Built for software and the systems around it.","section.impact":"Evidence over adjectives.","section.timeline":"A path across support, systems and software.","section.stack":"Technology is useful when it connects.","section.experience":"Experience across people, platforms and infrastructure.","section.foundation":"Learning, credentials and direction.","section.beyondCode":"A practical, curious builder.","section.research":"Research, grounded in primary sources."
 };
 
 const dictionaries: Partial<Record<Locale, Record<MessageKey,string>>> = {
@@ -130,6 +133,49 @@ const dictionaries: Partial<Record<Locale, Record<MessageKey,string>>> = {
   }
 };
 
+const extendedTranslations: Partial<Record<Locale, Partial<Record<MessageKey, string>>>> = {
+  "zh-CN": {
+    "home.tagline":"我将复杂的运营挑战转化为可靠的软件、智能自动化和稳健系统，并始终关注依赖这些系统的人。",
+    "section.projects":"为解决真实问题而打造的项目","section.capabilities":"面向软件及其周边系统的能力","section.impact":"用成果说话","section.timeline":"从技术支持、系统到软件的职业路径","section.stack":"技术的价值在于连接","section.experience":"跨越人员、平台与基础设施的经验","section.foundation":"学习、资历与发展方向","section.beyondCode":"务实而充满好奇的创造者","section.research":"以一手资料为依据的研究"
+  },
+  ja: {
+    "home.tagline":"複雑な業務課題を、信頼できるソフトウェア、インテリジェントな自動化、そして利用する人々を中心に考えた堅牢なシステムへと変えていきます。",
+    "section.projects":"実際の課題を解決するためのプロジェクト","section.capabilities":"ソフトウェアと周辺システムを支えるスキル","section.impact":"形容詞ではなく成果で示す","section.timeline":"サポート、システム、ソフトウェアを横断する歩み","section.stack":"技術はつながることで価値を生む","section.experience":"人・プラットフォーム・インフラにまたがる経験","section.foundation":"学習、資格、これからの方向性","section.beyondCode":"実践的で好奇心旺盛な開発者","section.research":"一次情報に基づくリサーチ"
+  },
+  "zh-TW": {
+    "home.tagline":"我將複雜的營運挑戰轉化為可靠的軟體、智慧自動化與穩健系統，並以依賴這些系統的人為核心。",
+    "section.projects":"為解決實際問題而打造的專案","section.capabilities":"面向軟體及周邊系統的能力","section.impact":"以成果而非形容詞說話","section.timeline":"從支援、系統到軟體的職涯路徑","section.stack":"技術在連結中發揮價值","section.experience":"跨越人員、平台與基礎架構的經驗","section.foundation":"學習、資歷與發展方向","section.beyondCode":"務實且充滿好奇心的建構者","section.research":"以第一手來源為基礎的研究"
+  },
+  es: {
+    "home.tagline":"Convierto desafíos operativos complejos en software fiable, automatización inteligente y sistemas resilientes, centrados en las personas que dependen de ellos.",
+    "section.projects":"Proyectos creados para resolver problemas reales","section.capabilities":"Capacidades para el software y los sistemas que lo rodean","section.impact":"Resultados por encima de los adjetivos","section.timeline":"Un recorrido entre soporte, sistemas y software","section.stack":"La tecnología aporta valor cuando conecta","section.experience":"Experiencia con personas, plataformas e infraestructura","section.foundation":"Aprendizaje, credenciales y dirección","section.beyondCode":"Un creador práctico y curioso","section.research":"Investigación basada en fuentes primarias"
+  },
+  fr: {
+    "home.tagline":"Je transforme des défis opérationnels complexes en logiciels fiables, automatisations intelligentes et systèmes résilients, conçus autour des personnes qui en dépendent.",
+    "section.projects":"Des projets conçus pour résoudre de vrais problèmes","section.capabilities":"Des compétences au service du logiciel et des systèmes associés","section.impact":"Des résultats plutôt que des adjectifs","section.timeline":"Un parcours entre support, systèmes et logiciel","section.stack":"La technologie est utile lorsqu’elle relie","section.experience":"Une expérience au croisement des personnes, plateformes et infrastructures","section.foundation":"Apprentissage, qualifications et orientation","section.beyondCode":"Un créateur pragmatique et curieux","section.research":"Une recherche fondée sur des sources primaires"
+  },
+  pt: {
+    "home.tagline":"Transformo desafios operacionais complexos em software confiável, automação inteligente e sistemas resilientes, pensados para as pessoas que dependem deles.",
+    "section.projects":"Projetos criados para resolver problemas reais","section.capabilities":"Competências para software e os sistemas ao seu redor","section.impact":"Resultados acima de adjetivos","section.timeline":"Uma trajetória entre suporte, sistemas e software","section.stack":"A tecnologia é útil quando conecta","section.experience":"Experiência com pessoas, plataformas e infraestrutura","section.foundation":"Aprendizagem, credenciais e direção","section.beyondCode":"Um criador prático e curioso","section.research":"Pesquisa fundamentada em fontes primárias"
+  },
+  ko: {
+    "home.tagline":"복잡한 운영 과제를 신뢰할 수 있는 소프트웨어, 지능형 자동화, 그리고 이를 사용하는 사람을 중심으로 설계한 탄탄한 시스템으로 전환합니다.",
+    "section.projects":"실제 문제 해결을 위해 만든 프로젝트","section.capabilities":"소프트웨어와 주변 시스템을 위한 역량","section.impact":"수식어보다 성과로 증명","section.timeline":"지원, 시스템, 소프트웨어를 잇는 여정","section.stack":"기술은 연결될 때 가치가 있습니다","section.experience":"사람, 플랫폼, 인프라 전반의 경험","section.foundation":"학습, 자격, 성장 방향","section.beyondCode":"실용적이고 호기심 많은 빌더","section.research":"1차 자료에 기반한 리서치"
+  },
+  de: {
+    "home.tagline":"Ich verwandle komplexe betriebliche Herausforderungen in zuverlässige Software, intelligente Automatisierung und robuste Systeme – ausgerichtet auf die Menschen, die darauf angewiesen sind.",
+    "section.projects":"Projekte zur Lösung realer Probleme","section.capabilities":"Kompetenzen für Software und die Systeme dahinter","section.impact":"Belege statt bloßer Schlagwörter","section.timeline":"Ein Weg durch Support, Systeme und Software","section.stack":"Technologie ist wertvoll, wenn sie verbindet","section.experience":"Erfahrung mit Menschen, Plattformen und Infrastruktur","section.foundation":"Lernen, Qualifikationen und Ausrichtung","section.beyondCode":"Ein praxisorientierter, neugieriger Entwickler","section.research":"Forschung auf Basis von Primärquellen"
+  },
+  hi: {
+    "home.tagline":"मैं जटिल संचालन संबंधी चुनौतियों को भरोसेमंद सॉफ़्टवेयर, बुद्धिमान ऑटोमेशन और उन लोगों को ध्यान में रखकर बनाए गए मजबूत सिस्टम में बदलता हूँ जो उन पर निर्भर हैं।",
+    "section.projects":"वास्तविक समस्याएँ हल करने के लिए बनाए गए प्रोजेक्ट","section.capabilities":"सॉफ़्टवेयर और उससे जुड़े सिस्टम की क्षमताएँ","section.impact":"विशेषण नहीं, ठोस परिणाम","section.timeline":"सपोर्ट, सिस्टम और सॉफ़्टवेयर की यात्रा","section.stack":"तकनीक तब उपयोगी है जब वह जोड़ती है","section.experience":"लोगों, प्लेटफ़ॉर्म और इन्फ्रास्ट्रक्चर का अनुभव","section.foundation":"सीखना, योग्यताएँ और दिशा","section.beyondCode":"व्यावहारिक और जिज्ञासु निर्माता","section.research":"प्राथमिक स्रोतों पर आधारित शोध"
+  },
+  it: {
+    "home.tagline":"Trasformo sfide operative complesse in software affidabile, automazione intelligente e sistemi resilienti, progettati attorno alle persone che ne dipendono.",
+    "section.projects":"Progetti creati per risolvere problemi reali","section.capabilities":"Competenze per il software e i sistemi che lo supportano","section.impact":"I risultati contano più degli aggettivi","section.timeline":"Un percorso tra supporto, sistemi e software","section.stack":"La tecnologia è utile quando mette in connessione","section.experience":"Esperienza tra persone, piattaforme e infrastrutture","section.foundation":"Apprendimento, credenziali e direzione","section.beyondCode":"Un creatore pratico e curioso","section.research":"Ricerca basata su fonti primarie"
+  }
+};
+
 const context = createContext<{ locale: Locale; setLocale: (locale: Locale) => void; t: (key: MessageKey) => string }>({
   locale: "en",
   setLocale: () => undefined,
@@ -154,7 +200,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   const value = useMemo(() => ({
     locale,
     setLocale: (next: Locale) => setLocaleState(next),
-    t: (key: MessageKey) => dictionaries[locale]?.[key] ?? en[key],
+    t: (key: MessageKey) => extendedTranslations[locale]?.[key] ?? dictionaries[locale]?.[key] ?? en[key],
   }), [locale]);
 
   return <context.Provider value={value}>{children}</context.Provider>;
