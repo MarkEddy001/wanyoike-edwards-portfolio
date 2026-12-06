@@ -366,7 +366,7 @@ export default function Home() {
           <div className="min-w-0">
             <p className={mono}>{t("footer.descriptor")}</p>
             <RotatingName />
-            <p className="mt-6 max-w-[520px] text-[16px] leading-7 text-muted">{profile.tagline}</p>
+            <p className="mt-6 max-w-[520px] text-[16px] leading-7 text-muted">{t("home.tagline")}</p>
             <div className="mt-7 flex flex-wrap gap-3">
               <a href="#contact" className="pill-primary">Start a conversation <ArrowUpRight size={15}/></a>
               <a href={profile.cvAi} download className="pill-outline py-2.5">{t("nav.downloadCv")} <Download size={14}/></a>
@@ -393,7 +393,7 @@ export default function Home() {
       </section>
 
       <section id="work" className={sectionClass + " py-16 sm:py-20"}>
-        <Reveal><SectionHeading eyebrow="01 / SELECTED WORK" title="Projects built to solve real problems." description="A portfolio of independent builds and explorations across cultural AI, health information, application security, Web3, defensive security and energy-efficiency systems." /></Reveal>
+        <Reveal><SectionHeading eyebrow="01 / SELECTED WORK" title={t("section.projects")} description="A portfolio of independent builds and explorations across cultural AI, health information, application security, Web3, defensive security and energy-efficiency systems." /></Reveal>
         <div className="grid gap-3">
           {projects.map((project, index) => <Reveal key={project.id} delay={index * 70}>
             <article className="group grid gap-5 rounded-[4px] border border-line bg-elev/55 p-4 transition-colors hover:bg-elev sm:grid-cols-[.78fr_1.22fr] sm:items-center sm:p-5">
@@ -421,7 +421,7 @@ export default function Home() {
 
       <section id="capabilities" className="border-y border-line bg-elev/35 py-16 sm:py-20">
         <div className={sectionClass}>
-          <Reveal><SectionHeading eyebrow="02 / CAPABILITIES" title="Built for software and the systems around it." description="A practical mix of engineering, infrastructure and operational experience—connecting the application layer to the people and processes that depend on it." /></Reveal>
+          <Reveal><SectionHeading eyebrow="02 / CAPABILITIES" title={t("section.capabilities")} description="A practical mix of engineering, infrastructure and operational experience—connecting the application layer to the people and processes that depend on it." /></Reveal>
           <div className="divide-y divide-line border-y border-line">
             {capabilities.map((item, i) => <Reveal key={i} delay={i * 35} className="grid gap-2 py-5 sm:grid-cols-[.65fr_1.35fr] sm:gap-8"><div className="flex items-start gap-3"><span className="font-mono text-[10px] text-teal">0{i+1}</span><h3 className="text-[14px] font-semibold">{item.title.join(" ")}</h3></div><p className="text-[13px] leading-6 text-muted">{item.body}</p></Reveal>)}
           </div>
@@ -429,7 +429,7 @@ export default function Home() {
       </section>
 
       <section id="impact" className={sectionClass + " py-16 sm:py-20"}>
-        <Reveal><SectionHeading eyebrow="03 / SELECTED IMPACT" title="Evidence over adjectives." description="A few concrete outcomes and scale indicators drawn from the roles and projects documented in my CV." /></Reveal>
+        <Reveal><SectionHeading eyebrow="03 / SELECTED IMPACT" title={t("section.impact")} description="A few concrete outcomes and scale indicators drawn from the roles and projects documented in my CV." /></Reveal>
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {impact.map((row) => <ImpactMetric key={row.label} row={row} />)}
         </div>
@@ -438,7 +438,7 @@ export default function Home() {
 
       <section id="timeline" className="border-y border-line bg-elev/35 py-16 sm:py-20">
         <div className={sectionClass}>
-          <Reveal><SectionHeading eyebrow="04 / CAREER TIMELINE" title="A path across support, systems and software." description="Select a milestone to see the role or learning experience behind it." /></Reveal>
+          <Reveal><SectionHeading eyebrow="04 / CAREER TIMELINE" title={t("section.timeline")} description="Select a milestone to see the role or learning experience behind it." /></Reveal>
           <div className="mb-5 flex flex-wrap items-center gap-2">
             {(["all","work","learning"] as const).map((f) => <button key={f} onClick={() => setTimelineFilter(f)} className={"rounded-full border px-3 py-1.5 font-mono text-[10px] uppercase tracking-wider transition-colors " + (timelineFilter === f ? "border-fg bg-fg text-bg" : "border-line text-muted hover:border-line-strong")}>{f === "all" ? "All milestones" : f}</button>)}
           </div>
@@ -461,7 +461,7 @@ export default function Home() {
       </section>
 
       <section id="stack" className={sectionClass + " py-16 sm:py-20"}>
-        <Reveal><SectionHeading eyebrow="05 / ACROSS THE STACK" title="Technology is useful when it connects." description="I enjoy working between the layers: building interfaces, integrating services, supporting infrastructure and making systems usable." /></Reveal>
+        <Reveal><SectionHeading eyebrow="05 / ACROSS THE STACK" title={t("section.stack")} description="I enjoy working between the layers: building interfaces, integrating services, supporting infrastructure and making systems usable." /></Reveal>
         <TechConstellation />
         <div className="mt-6 grid gap-3 sm:grid-cols-2">
           {[
@@ -475,7 +475,7 @@ export default function Home() {
 
       <section id="experience" className="border-y border-line bg-elev/35 py-16 sm:py-20">
         <div className={sectionClass}>
-          <Reveal><SectionHeading eyebrow="06 / EXPERIENCE" title="Experience across people, platforms and infrastructure." description="From enterprise IT support and registration operations to SAP workflows and independent software development. Explore the responsibilities, systems and technical context behind each role." /></Reveal>
+          <Reveal><SectionHeading eyebrow="06 / EXPERIENCE" title={t("section.experience")} description="From enterprise IT support and registration operations to SAP workflows and independent software development. Explore the responsibilities, systems and technical context behind each role." /></Reveal>
           <div className="grid gap-3 sm:grid-cols-2">
             {experience.map((role,i)=><Reveal key={role.id} delay={i*45}><article className="h-full rounded-[4px] border border-line bg-bg p-5 transition-all duration-300 hover:-translate-y-1 hover:border-teal/40"><div className="font-mono text-[9px] uppercase tracking-wider text-teal">{role.period}</div><h3 className="mt-2 text-[15px] font-semibold">{role.title}</h3><p className="mt-1 text-[11px] text-muted">{role.org} · {role.place}</p><p className="mt-4 text-[11px] leading-5 text-muted">{role.bullets[0]}</p><span className="mt-4 inline-flex items-center gap-1 text-[10px] text-teal">Explore role details <ArrowUpRight size={12}/></span></article></Reveal>)}
           </div>
@@ -484,7 +484,7 @@ export default function Home() {
       </section>
 
       <section id="foundation" className={sectionClass + " py-16 sm:py-20"}>
-        <Reveal><SectionHeading eyebrow="07 / FOUNDATION" title="Learning, credentials and direction." description="Formal training and focused learning have supported a career that moves between software, infrastructure and service delivery." /></Reveal>
+        <Reveal><SectionHeading eyebrow="07 / FOUNDATION" title={t("section.foundation")} description="Formal training and focused learning have supported a career that moves between software, infrastructure and service delivery." /></Reveal>
         <div className="grid gap-8 md:grid-cols-2">
           <div><div className="mb-4 flex items-center gap-2"><GraduationCap size={16} className="text-teal"/><h3 className="text-[13px] font-semibold">Education</h3></div><div className="space-y-3">{education.map(e=><div key={e.title} className="border-l border-line-strong pl-4"><div className={mono}>{e.date}</div><h4 className="mt-1 text-[13px] font-semibold">{e.title}</h4><p className="mt-1 text-[11px] text-muted">{e.org}</p><p className="mt-2 text-[11px] leading-5 text-muted">{e.detail}</p></div>)}</div></div>
           <div className="md:col-span-2">
@@ -519,7 +519,7 @@ export default function Home() {
 
       <section className="border-y border-line bg-elev/35 py-16 sm:py-20">
         <div className={sectionClass}>
-          <Reveal><SectionHeading eyebrow="08 / BEYOND THE CODE" title="A practical, curious builder." description="The questions and technologies I keep exploring beyond day-to-day delivery—from intelligent systems to cryptography and decentralized software." /></Reveal>
+          <Reveal><SectionHeading eyebrow="08 / BEYOND THE CODE" title={t("section.beyondCode")} description="The questions and technologies I keep exploring beyond day-to-day delivery—from intelligent systems to cryptography and decentralized software." /></Reveal>
           <div className="mb-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {[
               {icon:Bot,title:"AI, AGI & intelligent agents",desc:"Reasoning systems, agent workflows, model evaluation, human oversight and the open research questions around general intelligence.",tags:["LLMs","AI agents","Evaluation"]},
@@ -543,7 +543,7 @@ export default function Home() {
 
       <section id="research" className="border-y border-line bg-elev/35 py-20 sm:py-24">
         <div className={sectionClass}>
-          <Reveal><SectionHeading eyebrow="08 / RESEARCH & INTELLIGENCE" title="Research, grounded in primary sources." description="A curated research desk covering intelligent systems, AI evaluation and cryptographic resilience. Each update links to its original publisher and carries its publication date." /></Reveal>
+          <Reveal><SectionHeading eyebrow="08 / RESEARCH & INTELLIGENCE" title={t("section.research")} description="A curated research desk covering intelligent systems, AI evaluation and cryptographic resilience. Each update links to its original publisher and carries its publication date." /></Reveal>
           <div className="mb-5 flex flex-wrap items-center justify-between gap-3 border-y border-line py-3">
             <span className="font-mono text-[9px] uppercase tracking-[.14em] text-muted">Editorial feed / verified sources</span>
             <span className="inline-flex items-center gap-2 font-mono text-[9px] text-teal"><span className="h-1.5 w-1.5 rounded-full bg-teal"/> SOURCE-LINKED UPDATES</span>
