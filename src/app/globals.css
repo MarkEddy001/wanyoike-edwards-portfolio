@@ -1063,11 +1063,11 @@ p { text-wrap: pretty; }
   .logo-flip-panel { transition: none; will-change: auto; }
 }
 
-/* ---------- Subtle moving availability ticker ---------- */
+/* ---------- Readable, controllable availability ticker ---------- */
 .announcement-bar {
   position: relative;
   width: 100%;
-  height: 38px;
+  height: 46px;
   overflow: hidden;
   background: var(--bar-bg);
   color: var(--bar-fg);
@@ -1089,12 +1089,15 @@ p { text-wrap: pretty; }
   height: 100%;
   flex: 0 0 auto;
   align-items: center;
-  gap: 7px;
+  gap: 8px;
   padding-right: 12px;
   background: var(--bar-bg);
+  color: inherit;
   font-family: "Berkeley Mono", monospace;
-  font-size: 9px;
+  font-size: 11px;
+  font-weight: 600;
   letter-spacing: .12em;
+  text-decoration: none;
 }
 .announcement-marquee {
   display: block;
@@ -1107,36 +1110,54 @@ p { text-wrap: pretty; }
   display: flex;
   width: max-content;
   align-items: center;
-  animation: announcement-scroll 27s linear infinite;
+  animation: announcement-scroll 30s linear infinite;
+}
+.announcement-marquee-track.is-paused,
+.announcement-track-link:hover .announcement-marquee-track,
+.announcement-track-link:focus-within .announcement-marquee-track {
+  animation-play-state: paused;
 }
 .announcement-marquee-copy {
   display: inline-block;
   flex: 0 0 auto;
-  padding-right: 56px;
+  padding-right: 64px;
   font-family: "Berkeley Mono", monospace;
-  font-size: 9px;
-  line-height: 38px;
-  letter-spacing: .105em;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 46px;
+  letter-spacing: .09em;
   white-space: nowrap;
 }
-.announcement-arrow {
+.announcement-pause {
   position: relative;
   z-index: 2;
   display: inline-flex;
-  height: 100%;
-  flex: 0 0 auto;
+  width: 32px;
+  height: 32px;
+  flex: 0 0 32px;
   align-items: center;
-  padding-left: 10px;
+  justify-content: center;
+  border: 1px solid color-mix(in srgb, var(--bar-fg) 35%, transparent);
+  border-radius: 4px;
   background: var(--bar-bg);
-  font-size: 15px;
+  color: var(--bar-fg);
+  cursor: pointer;
+}
+.announcement-pause:hover,
+.announcement-pause:focus-visible {
+  border-color: var(--bar-fg);
+  outline-offset: 3px;
 }
 @keyframes announcement-scroll {
   from { transform: translateX(0); }
   to { transform: translateX(-50%); }
 }
-.announcement-track-link:hover .announcement-marquee-track,
-.announcement-track-link:focus-visible .announcement-marquee-track {
-  animation-play-state: paused;
+@media (max-width: 640px) {
+  .announcement-bar { height: 44px; }
+  .announcement-track-link { gap: 8px; padding: 0 10px; }
+  .announcement-label { gap: 6px; padding-right: 5px; font-size: 10px; }
+  .announcement-marquee-copy { font-size: 10.5px; line-height: 44px; letter-spacing: .065em; }
+  .announcement-pause { width: 29px; height: 29px; flex-basis: 29px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .announcement-marquee-track { animation: none; transform: none; }
