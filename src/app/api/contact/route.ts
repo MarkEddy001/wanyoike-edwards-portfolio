@@ -15,7 +15,11 @@ const clean = (value: unknown, maxLength: number) =>
 export async function POST(request: Request) {
   let payload: ContactPayload;
   try {
-    payload = (await request.json()) as ContactPayload;
+    const parsed: unknown = await request.json();
+    if (!parsed || typeof parsed !== "object") {
+      return NextResponse.json({ error: "Invalid request." }, { status: 400 });
+    }
+    payload = parsed as ContactPayload;
   } catch {
     return NextResponse.json({ error: "Invalid request." }, { status: 400 });
   }
