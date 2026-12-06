@@ -5,6 +5,8 @@ import { Github, Linkedin, Mail } from "lucide-react";
 import { profile } from "@/lib/data";
 import { cn } from "@/lib/utils";
 import { Logo } from "./Logo";
+import { useLanguage } from "@/components/i18n/LanguageProvider";
+import type { MessageKey } from "@/components/i18n/LanguageProvider";
 
 type NavChild = { label: string; href: string; download?: boolean };
 type NavItem = { label: string; href: string; children?: NavChild[] };
@@ -44,6 +46,12 @@ const NAV: NavItem[] = [
 ];
 
 export function Navbar() {
+  const { t } = useLanguage();
+  const labelKeys: Record<string, MessageKey> = {
+    "Work":"nav.work","Capabilities":"nav.capabilities","Experience":"nav.experience","Impact":"nav.impact","Research":"nav.research","Credentials":"nav.credentials","Resume":"nav.resume",
+    "Selected projects":"nav.selectedProjects","Timeline":"nav.timeline","AI & automation":"nav.aiAutomation","Infrastructure":"nav.infrastructure","Enterprise systems":"nav.enterpriseSystems","Across the stack":"nav.acrossStack","AI & Software CV":"nav.aiSoftwareCv","ICT Support CV":"nav.ictSupportCv","Download CV":"nav.downloadCv"
+  };
+  const label = (value: string) => labelKeys[value] ? t(labelKeys[value]) : value;
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [activeHref, setActiveHref] = useState("");
@@ -102,7 +110,7 @@ export function Navbar() {
         {/* Desktop center links */}
         <ul className="absolute left-1/2 hidden -translate-x-1/2 items-center lg:flex">
           {NAV.map((item) => (
-            <li key={item.label} className="group relative">
+            <li key={label(item.label)} className="group relative">
               <a
                 href={item.href}
                 aria-current={activeHref === item.href ? (item.href.startsWith("#") ? "location" : "page") : undefined}
@@ -114,7 +122,7 @@ export function Navbar() {
                 <div className="invisible absolute left-1/2 top-full z-10 -translate-x-1/2 pt-2 opacity-0 transition-[opacity,visibility,transform] duration-200 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
                   <ul className="min-w-[190px] rounded-[6px] border border-line bg-elev p-1.5 shadow-[0_12px_32px_-12px_rgba(0,0,0,0.35)]">
                     {item.children.map((c) => (
-                      <li key={c.label}>
+                      <li key={label(c.label)}>
                         <a
                           href={c.href}
                           download={c.download ? "" : undefined}
