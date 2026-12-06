@@ -340,7 +340,8 @@ export default function Home() {
         form.reset();
         return;
       }
-      if (response.status !== 503) throw new Error("Message delivery is temporarily unavailable.");
+      if (response.status === 503) setContactStatus("Direct delivery is not configured yet. Opening your email app instead.");
+      else throw new Error("Message delivery is temporarily unavailable.");
     } catch {
       setContactStatus("Direct delivery is unavailable. Opening your email app instead.");
     }
