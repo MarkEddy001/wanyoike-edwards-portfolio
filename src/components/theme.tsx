@@ -94,7 +94,7 @@ export function ThemeSwitcher({ className }: { className?: string }) {
       role="radiogroup"
       aria-label="Theme"
       className={cn(
-        "inline-flex items-center gap-0.5 rounded-full bg-elev-2 p-[3px]",
+        "inline-flex items-center gap-0.5",
         className,
       )}
     >
@@ -107,8 +107,8 @@ export function ThemeSwitcher({ className }: { className?: string }) {
           aria-label={label}
           onClick={() => setMode(value)}
           className={cn(
-            "grid h-[26px] w-[34px] place-items-center rounded-full text-muted transition-colors duration-200 hover:text-fg",
-            mode === value && "bg-bg text-fg shadow-[0_0_0_1px_var(--line)]",
+            "relative grid h-[30px] w-[34px] place-items-center rounded-full text-muted transition-colors duration-200 hover:bg-elev-2 hover:text-fg",
+            mode === value && "text-fg after:absolute after:bottom-[3px] after:h-[2px] after:w-3 after:rounded-full after:bg-current",
           )}
         >
           <Icon className="h-[13px] w-[13px]" strokeWidth={1.75} />
