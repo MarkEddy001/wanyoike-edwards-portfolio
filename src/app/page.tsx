@@ -368,7 +368,7 @@ export default function Home() {
             <RotatingName />
             <p className="mt-6 max-w-[520px] text-[16px] leading-7 text-muted">{t("home.tagline")}</p>
             <div className="mt-7 flex flex-wrap gap-3">
-              <a href="#contact" className="pill-primary">Start a conversation <ArrowUpRight size={15}/></a>
+              <a href="#contact" className="pill-primary">{t("home.startConversation")} <ArrowUpRight size={15}/></a>
               <a href={profile.cvAi} download className="pill-outline py-2.5">{t("nav.downloadCv")} <Download size={14}/></a>
               <a href="/experience" className="pill-outline py-2.5">{t("home.exploreExperience")} <ArrowUpRight size={14}/></a>
             </div>
