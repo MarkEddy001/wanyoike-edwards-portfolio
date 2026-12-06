@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, type TransitionEvent } from "react";
 import {
   ChevronLeft,
   ChevronRight,
@@ -112,25 +112,22 @@ export function LogoFlipShowcase() {
     if (!motionAllowed || isPaused) return;
 
     const flipInterval = window.setInterval(() => {
-      setActiveFace((current) => {
-        const nextFace = (current + 1) % platformGroups.length;
-        setFromFace(current);
-        setIsFlipping(true);
-        return nextFace;
-      });
+      setFromFace(activeFace);
+      setActiveFace((activeFace + 1) % platformGroups.length);
+      setIsFlipping(true);
     }, 6500);
 
     return () => window.clearInterval(flipInterval);
-  }, [isPaused, motionAllowed]);
+  }, [activeFace, isPaused, motionAllowed]);
 
   const selectFace = (nextFace: number) => {
     if (isFlipping || nextFace === activeFace) return;
     setFromFace(activeFace);
     setActiveFace(nextFace);
-    setIsFlipping(true);
+    setIsFlipping(motionAllowed);
   };
 
-  const finishFlip = (event: React.TransitionEvent<HTMLDivElement>) => {
+  const finishFlip = (event: TransitionEvent<HTMLDivElement>) => {
     if (event.target !== event.currentTarget || !isFlipping) return;
     setFromFace(activeFace);
     setIsFlipping(false);
