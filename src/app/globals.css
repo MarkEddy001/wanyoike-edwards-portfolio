@@ -659,3 +659,130 @@ p { text-wrap: pretty; }
 .footer-social-icon:focus-visible {
   outline: 2px solid var(--teal); outline-offset: 3px;
 }
+
+
+/* Technology logo flip showcase */
+.logo-flip-card {
+  position: relative;
+  display: block;
+  width: 100%;
+  min-height: 148px;
+  perspective: 900px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: var(--bg);
+  color: var(--fg);
+  text-align: left;
+  transition: border-color .22s ease, box-shadow .22s ease, transform .22s ease;
+}
+.logo-flip-card:hover {
+  transform: translateY(-2px);
+  border-color: color-mix(in srgb, var(--teal) 55%, var(--line));
+  box-shadow: 0 12px 30px -24px var(--teal);
+}
+.logo-flip-card:focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: 4px;
+}
+.logo-flip-card-inner {
+  position: absolute;
+  inset: 0;
+  display: block;
+  transform-style: preserve-3d;
+  transition: transform .62s cubic-bezier(.2,.7,.2,1);
+}
+.logo-flip-card.is-flipped .logo-flip-card-inner { transform: rotateY(180deg); }
+.logo-flip-card-face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  overflow: hidden;
+  padding: 14px;
+  border-radius: inherit;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.logo-flip-card-front {
+  background:
+    radial-gradient(ellipse at 50% 0%, color-mix(in srgb, var(--teal) 9%, transparent), transparent 70%),
+    var(--bg);
+}
+.logo-flip-card-back {
+  transform: rotateY(180deg);
+  align-items: flex-start;
+  background:
+    radial-gradient(ellipse at 100% 0%, color-mix(in srgb, var(--teal) 13%, transparent), transparent 65%),
+    var(--bg-elev);
+}
+.logo-wordmark {
+  display: block;
+  max-width: 100%;
+  font-family: var(--font-display, inherit);
+  font-size: clamp(1.35rem, 3vw, 1.8rem);
+  font-weight: 700;
+  letter-spacing: -.055em;
+  line-height: 1;
+  text-align: center;
+}
+.logo-wordmark-python { color: #3776ab; }
+.logo-wordmark-react { color: #49c9e8; }
+.logo-wordmark-typescript { color: #3178c6; }
+.logo-wordmark-next { color: var(--fg); }
+.logo-wordmark-fastapi { color: #159b83; font-size: clamp(1.05rem, 2.5vw, 1.45rem); }
+.logo-wordmark-github { color: var(--fg); }
+.logo-wordmark-cisco { color: #049fd9; letter-spacing: .12em; }
+.logo-wordmark-microsoft { color: var(--fg); font-size: clamp(1.05rem, 2.5vw, 1.45rem); }
+.logo-wordmark-sap { color: #1686c7; font-style: italic; }
+.logo-wordmark-docker { color: #2496ed; font-size: clamp(1.15rem, 2.6vw, 1.55rem); }
+.logo-wordmark-sql { color: var(--teal); }
+.logo-wordmark-tailwind { color: #38bdf8; font-size: clamp(1.1rem, 2.5vw, 1.45rem); }
+.logo-card-name {
+  color: var(--fg-muted);
+  font-size: 10px;
+  letter-spacing: .04em;
+}
+.logo-card-hint {
+  position: absolute;
+  right: 10px;
+  bottom: 9px;
+  left: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--fg-subtle);
+  font-family: "Berkeley Mono", monospace;
+  font-size: 8px;
+  letter-spacing: .09em;
+}
+.logo-card-category {
+  color: var(--teal);
+  font-family: "Berkeley Mono", monospace;
+  font-size: 8px;
+  letter-spacing: .12em;
+}
+.logo-card-back-title {
+  color: var(--fg);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -.02em;
+}
+.logo-card-detail {
+  max-width: 100%;
+  color: var(--fg-muted);
+  font-size: 10px;
+  line-height: 1.55;
+}
+@media (max-width: 420px) {
+  .logo-flip-card { min-height: 136px; }
+  .logo-flip-card-face { padding: 11px; }
+  .logo-card-detail { font-size: 9px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .logo-flip-card,
+  .logo-flip-card-inner { transition: none; }
+  .logo-flip-card:hover { transform: none; }
+}
