@@ -1,18 +1,25 @@
 import { LogoMark } from "./Logo";
 
+const announcement =
+  "MARK WANYOIKE — AVAILABLE FOR SELECT FREELANCE TECHNOLOGY PROJECTS · SOFTWARE DEVELOPMENT · IT SUPPORT · SYSTEMS & AUTOMATION";
+
 export function AnnouncementBar() {
   return (
-    <a
-      href="#contact"
-      className="group flex h-[42px] items-center justify-center gap-2 bg-bar-bg px-4 text-[14px] text-bar-fg"
-    >
-      <LogoMark className="h-[15px] w-[15px]" />
-      <span className="truncate">
-        Mark is now taking freelance technology assignments
-      </span>
-      <span className="transition-transform duration-200 group-hover:translate-x-0.5">
-        &rarr;
-      </span>
-    </a>
+    <div className="announcement-bar" role="region" aria-label="Professional availability">
+      <a href="#contact" className="announcement-track-link">
+        <span className="announcement-label">
+          <LogoMark className="h-[15px] w-[15px]" />
+          <span>AVAILABLE</span>
+        </span>
+        <span className="announcement-marquee">
+          <span className="announcement-marquee-track">
+            <span className="announcement-marquee-copy">{announcement}</span>
+            <span className="announcement-marquee-copy" aria-hidden="true">{announcement}</span>
+          </span>
+        </span>
+        <span className="announcement-arrow" aria-hidden="true">↗</span>
+      </a>
+      <span className="sr-only">{announcement}</span>
+    </div>
   );
 }
