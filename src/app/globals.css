@@ -740,6 +740,12 @@ p { text-wrap: pretty; }
 .logo-wordmark-docker { color: #2496ed; font-size: clamp(1.15rem, 2.6vw, 1.55rem); }
 .logo-wordmark-sql { color: var(--teal); }
 .logo-wordmark-tailwind { color: #38bdf8; font-size: clamp(1.1rem, 2.5vw, 1.45rem); }
+.logo-brand-icon img {
+  filter: grayscale(1) opacity(.86);
+}
+.logo-brand-icon svg {
+  color: var(--fg-muted);
+}
 .logo-card-name {
   color: var(--fg-muted);
   font-size: 10px;
