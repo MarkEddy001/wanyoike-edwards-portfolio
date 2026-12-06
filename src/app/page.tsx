@@ -584,7 +584,7 @@ export default function Home() {
                 <label className="block"><span className="mb-2 block font-mono text-[10px] uppercase tracking-[.12em] text-muted">{t("contact.message")}</span><textarea required rows={4} value={contactMessage} onChange={(event) => setContactMessage(event.target.value)} placeholder="A little context about what you have in mind..." className="contact-input resize-y"/></label>
                 <div className="flex flex-wrap items-center gap-3">
                   <button type="submit" className="pill-primary">{t("contact.prepare")} <ArrowUpRight size={15}/></button>
-                  <span className="text-[12px] leading-5 text-muted">{contactStatus || t("contact.mailHint")}</span>
+                  <span role="status" aria-live="polite" className="text-[12px] leading-5 text-muted">{contactStatus || t("contact.mailHint")}</span>
                 </div>
               </form>
             </div>
