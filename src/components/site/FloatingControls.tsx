@@ -28,7 +28,7 @@ export function FloatingControls() {
       <ThemeSwitcher className="!bg-transparent !p-0" />
       <div className="flex items-center gap-1">
         {showTop && (
-          <button type="button" aria-label="Back to top" title="Back to top" onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })} className="grid h-9 w-9 place-items-center rounded-full border border-line bg-bg text-fg hover:border-teal hover:text-teal">
+          <button type="button" aria-label="Back to top" title="Back to top" onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })} className="grid h-9 w-9 place-items-center rounded-full text-muted transition-colors hover:bg-elev-2 hover:text-fg">
             <ArrowUp size={16}/>
           </button>
         )}
