@@ -33,7 +33,7 @@ export function FloatingControls() {
           </button>
         )}
         {showBottom && (
-          <button type="button" aria-label="Go to bottom" title="Go to bottom" onClick={() => window.scrollTo({ top: document.documentElement.scrollHeight, behavior: "smooth" })} className="grid h-9 w-9 place-items-center rounded-full border border-line bg-bg text-fg hover:border-teal hover:text-teal">
+          <button type="button" aria-label="Go to bottom" title="Go to bottom" onClick={() => window.scrollTo({ top: document.documentElement.scrollHeight, behavior: "smooth" })} className="grid h-9 w-9 place-items-center rounded-full text-muted transition-colors hover:bg-elev-2 hover:text-fg">
             <ArrowDown size={16}/>
           </button>
         )}
