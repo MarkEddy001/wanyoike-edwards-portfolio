@@ -3,6 +3,17 @@
 import { useEffect, useState } from "react";
 import { Database } from "lucide-react";
 
+function MicrosoftMark() {
+  return (
+    <svg viewBox="0 0 24 24" role="img" aria-label="Microsoft" className="h-8 w-8" fill="currentColor">
+      <rect x="1" y="1" width="10" height="10" />
+      <rect x="13" y="1" width="10" height="10" />
+      <rect x="1" y="13" width="10" height="10" />
+      <rect x="13" y="13" width="10" height="10" />
+    </svg>
+  );
+}
+
 const platformGroups = [
   {
     label: "CORE BUILD STACK",
@@ -104,7 +115,9 @@ export function LogoFlipShowcase() {
                     <span className="logo-flip-card-inner">
                       <span className="logo-flip-card-face logo-flip-card-front" aria-hidden={isFlipped}>
                         <span className="logo-brand-icon" aria-hidden="true">
-                          {platform.icon ? (
+                          {platform.name === "Microsoft" ? (
+                            <MicrosoftMark />
+                          ) : platform.icon ? (
                             <img
                               src={`https://cdn.simpleicons.org/${platform.icon}`}
                               alt=""
