@@ -3,7 +3,7 @@ export const profile = {
   shortName: "Wanyoike Mark",
   headline: "AI, Automation & ICT Systems",
   tagline:
-    "Software engineer and ICT systems professional building automation, LLM tools and reliable infrastructure, in that order or all at once.",
+    "I turn complex operational challenges into reliable software, intelligent automation and resilient systems—built around the people who depend on them.",
   location: "Nairobi, Kenya",
   phone: "+254 797 087 094",
   phoneHref: "tel:+254797087094",
@@ -27,9 +27,24 @@ export type Project = {
   stack: string[];
   href?: string;
   hrefLabel?: string;
+  repo?: string;
+  demo?: string;
+  presentation?: string;
+  video?: string;
 };
 
 export const projects: Project[] = [
+  {
+    id: "sentinellab",
+    title: "SentinelLab AI — Defensive Security Operations",
+    label: "Independent build · In development",
+    tile: "SentinelLab AI",
+    tileVariant: "slate",
+    summary: "An offline-first defensive security operations prototype for asset inventory, policy-controlled agent access, event ingestion, findings and replayable Wazuh alert data.",
+    stack: ["Python", "FastAPI", "SQLite", "RBAC / policy controls", "Wazuh alert replay"],
+    href: "/projects/sentinellab-ai",
+    hrefLabel: "Explore work in progress",
+  },
   {
     id: "afya",
     title: "Afya — Health Information System",
@@ -38,9 +53,12 @@ export const projects: Project[] = [
     tileVariant: "teal",
     summary:
       "An end-to-end platform for healthcare providers to register clients, manage program enrollment and track records, with an API layer that exposes client profiles to external systems.",
-    stack: ["React", "Tailwind CSS", "React Query", "React Router v6", "Radix UI"],
-    href: "https://afya-health-connect.lovable.app",
-    hrefLabel: "afya-health-connect.lovable.app",
+    stack: ["React", "TypeScript", "Vite", "Tailwind CSS", "TanStack Query", "Radix UI"],
+    href: "/projects/afya",
+    hrefLabel: "View case study",
+    demo: "https://afya-health-connect.lovable.app",
+    repo: "https://github.com/MarkEddy001/afya-health-connect",
+    presentation: "https://docs.google.com/presentation/d/1hGNdHiflqHMFSaCehNP5ghKXZjbZM8zJ8P_dnpXNxEk/edit?usp=sharing",
   },
   {
     id: "auth",
@@ -50,7 +68,11 @@ export const projects: Project[] = [
     tileVariant: "slate",
     summary:
       "Production-style registration, login and password reset on industry-standard security practices, plus an LLM-powered assistant that explains the API endpoints to developers.",
-    stack: ["REST APIs", "LLM API", "Security"],
+    stack: ["React", "Node.js", "Express", "MongoDB", "JWT", "bcrypt", "Mailtrap"],
+    href: "/projects/secure-authentication",
+    hrefLabel: "View case study",
+    demo: "https://mern-secure-authentication.onrender.com",
+    repo: "https://github.com/MarkEddy001/MERN-SECURE-AUTHENTICATION",
   },
   {
     id: "dex",
@@ -60,7 +82,46 @@ export const projects: Project[] = [
     tileVariant: "light",
     summary:
       "A full-stack ERC-20 token swap application, delivered independently from system design and API integration through to a deployed working prototype.",
-    stack: ["ERC-20", "Full-stack", "Deployment"],
+    stack: ["React", "JavaScript", "wagmi", "ethers.js", "Moralis", "Express"],
+    href: "/projects/jamboswap",
+    hrefLabel: "View case study",
+    repo: "https://github.com/MarkEddy001/dexStarter",
+  },
+  {
+    id: "agent-security",
+    title: "Securing AI Agents with Tool Access",
+    label: "Independent security research · Scenario-based prototype",
+    tile: "AI Agent Security",
+    tileVariant: "slate",
+    summary: "A scenario-based exploration of risks that emerge when language-model agents can use tools, with examples covering prompt injection, excessive permissions and defensive controls.",
+    stack: ["Python", "LLM APIs", "OpenRouter", "Prompt-injection defence", "Tool permissions"],
+    href: "/projects/ai-agent-security",
+    hrefLabel: "View case study",
+    repo: "https://github.com/MarkEddy001/Securing-AI-Agents-When-Your-LLM-Has-Tool-Access",
+  },
+  {
+    id: "kenyadata",
+    title: "KenyaData Pro — Cultural AI & Data Platform",
+    label: "Independent build · Rocket.new · Prototype",
+    tile: "KenyaData Pro",
+    tileVariant: "teal",
+    summary: "A Kenyan cultural-data platform concept exploring dataset discovery, community contribution, AI experimentation and responsible data governance through an interactive multi-section application.",
+    stack: ["React 18", "Vite", "JavaScript", "Redux Toolkit", "Tailwind CSS", "React Router", "D3.js", "Recharts", "Framer Motion"],
+    href: "/projects/kenyadata-pro",
+    hrefLabel: "View case study",
+    repo: "https://github.com/MarkEddy001/kenyadata_pro",
+    demo: "https://kenyadata-pro-9wo279.app.builtwithrocket.new",
+  },
+  {
+    id: "loopdrive",
+    title: "LoopDrive — Electric Efficiency Concept",
+    label: "Independent concept · Early exploration",
+    tile: "LoopDrive",
+    tileVariant: "teal",
+    summary: "An early concept exploring how electric mobility systems might improve energy efficiency through smarter use, recovery and management of available energy. The engineering model and feasibility remain to be researched and validated.",
+    stack: ["Electric mobility", "Energy efficiency", "Systems thinking", "Concept research"],
+    href: "/projects/loopdrive",
+    hrefLabel: "View concept",
   },
 ];
 
@@ -253,8 +314,8 @@ export const timeline: TimelineItem[] = [
   {
     id: "freelance",
     kind: "work",
-    role: "Freelance Technology Services",
-    short: "Freelance",
+    role: "Freelance & Independent Technology Projects",
+    short: "Independent projects",
     org: "Self-employed (online)",
     start: ym(2026, 8),
     end: ym(2026, 12),
@@ -277,24 +338,28 @@ export type Role = {
 export const experience: Role[] = [
   {
     id: "freelance",
-    title: "Freelance Technology Services",
-    org: "Self-employed",
-    place: "Online",
+    title: "Freelance & Independent Technology Projects",
+    org: "Independent development",
+    place: "Remote",
     period: "2026 – Present",
-    bullets: ["Working independently online on technology freelance assignments."],
+    bullets: [
+      "Developing SentinelLab AI, an offline-first defensive security operations prototype focused on asset visibility, controlled access, event ingestion and security findings.",
+      "Building and testing Python / FastAPI services, authentication controls, policy checks, SQLite-backed records and replayable Wazuh alert fixtures.",
+      "Documenting architecture, scope boundaries, test evidence and the distinction between simulated lab activity and production integrations.",
+    ],
   },
   {
     id: "nssf",
-    title: "IT Support Technician & Compliance Officer (Intern)",
+    title: "IT Support Technician & Compliance Officer",
     org: "National Social Security Fund (NSSF)",
     place: "Ukunda, Diani, Kwale",
     period: "Jul 2025 – Jul 2026",
     bullets: [
-      "Conducted compliance reviews supporting adherence to corporate governance, data-protection and regulatory frameworks.",
-      "Took part in the Mombasa regional backup data centre project: DHCP/DNS, Active Directory and domain controllers, Hyper-V and Kubernetes for disaster recovery.",
-      "Applied network optimization practices to keep the backup site and NSSF Head Office reliably connected.",
-      "Managed and reconciled over 3,000 client registration records.",
-      "Analyzed departmental workflows to find automation opportunities and streamlined processes across departments.",
+      "Supported compliance reviews and operational record checks against internal procedures, governance requirements and applicable data-protection practices.",
+      "Participated in work associated with the Mombasa regional backup data centre, gaining exposure to DNS and DHCP services, Active Directory and domain controllers, virtualisation with Hyper-V, and disaster-recovery planning.",
+      "Supported network reliability activities connecting the regional environment with head-office services, including basic connectivity checks and troubleshooting.",
+      "Processed, maintained and reconciled more than 3,000 client registration records, with attention to completeness, accuracy and traceability.",
+      "Reviewed departmental workflows, identified repetitive administrative steps and contributed to process improvements and more consistent handling of registration information.",
     ],
   },
   {
@@ -304,9 +369,9 @@ export const experience: Role[] = [
     place: "Kenya",
     period: "Sep 2022 – Dec 2022",
     bullets: [
-      "Supported SAP implementation by integrating modules across the organization, improving team productivity by 20%.",
-      "Delivered SAP training and documentation, improving system utilization and user proficiency.",
-      "Reduced downtime through technical troubleshooting and proactive monitoring.",
+      "Assisted with SAP implementation and module-related workflows, helping teams coordinate business information across enterprise processes; the supplied role record attributes a 20% productivity improvement to this work.",
+      "Supported users with SAP guidance, basic troubleshooting and documentation to improve familiarity with system workflows.",
+      "Helped investigate application and user issues, escalating technical faults and supporting continuity of day-to-day operations.",
     ],
   },
   {
@@ -316,9 +381,9 @@ export const experience: Role[] = [
     place: "Nairobi",
     period: "Nov 2021 – May 2022",
     bullets: [
-      "Installed operating systems and company software, keeping systems operational for over 100 users.",
-      "Configured switches and routers and resolved user login conflicts to keep the network reliable.",
-      "Managed installation of ERP and CRM systems and trained users on hardware and software.",
+      "Installed and configured operating systems and business software, supporting a user environment of more than 100 people.",
+      "Assisted with network-device configuration and resolved user login and connectivity issues, escalating faults where specialist access was required.",
+      "Supported ERP and CRM application setup and user adoption, alongside hardware and software guidance for day-to-day users.",
     ],
   },
 ];
@@ -339,23 +404,61 @@ export const education = [
   },
 ];
 
-export const certifications = [
+export const ciscoBadges = [
   {
-    title: "Cybersecurity",
-    org: "Cisco",
-    detail: "Cybersecurity fundamentals",
+    title: "Network Defense",
+    issuer: "Cisco",
+    credentialType: "Cisco Networking Academy learning badge",
+    issued: "Jul 4, 2023",
+    image: "https://images.credly.com/images/51526f76-711b-4caf-b04d-27f89512b112/NetworkDefense_v1_091721.png",
+    skills: ["Access controls", "Firewalls", "Cloud security", "Network hardening", "Security alert evaluation"],
   },
+  {
+    title: "Introduction to Cybersecurity",
+    issuer: "Cisco",
+    credentialType: "Cisco Networking Academy learning badge",
+    issued: "May 6, 2023",
+    image: "https://images.credly.com/images/af8c6b4e-fc31-47c4-8dcb-eb7a2065dc5b/I2CS__1_.png",
+    skills: ["Cybersecurity fundamentals", "Threat detection", "Network vulnerabilities", "Privacy and data confidentiality"],
+  },
+  {
+    title: "Cybersecurity Essentials",
+    issuer: "Cisco",
+    credentialType: "Cisco Networking Academy learning badge",
+    issued: "May 8, 2023",
+    image: "https://images.credly.com/images/054913b2-e271-49a2-a1a4-9bf1c1f9a404/CyberEssentials.png",
+    skills: ["Network security", "Encryption", "Confidentiality", "Integrity", "Availability"],
+  },
+  {
+    title: "Endpoint Security",
+    issuer: "Cisco",
+    credentialType: "Cisco Networking Academy learning badge",
+    issued: "Jul 12, 2023",
+    image: "https://images.credly.com/images/0ca5f542-fb5e-4a22-9b7a-c1a1ce4c3db7/EndpointSecurity.png",
+    skills: ["Endpoint protection", "Linux basics", "Windows security", "Anti-malware protection", "Application security"],
+  },
+  {
+    title: "Cyber Threat Management",
+    issuer: "Cisco",
+    credentialType: "Cisco Networking Academy learning badge",
+    issued: "Jun 5, 2023",
+    image: "https://images.credly.com/images/5d5ac32b-d239-42b8-9665-8a921dc3ab47/image.png",
+    skills: ["Governance", "Risk assessment", "Vulnerability assessment", "Incident response", "Disaster recovery"],
+  },
+];
+
+export const certifications = [
   {
     title: "Cybersecurity Virtual Experience Program",
     org: "Mastercard (Forage)",
     detail:
-      "Conducted threat assessments and updated network configurations, reducing unauthorized-access risk.",
+      "Completed a job simulation involving threat assessment and network-security tasks.",
   },
   {
     title: "Developer & Technology Job Simulation",
     org: "Accenture (Forage)",
     detail:
-      "Applied SDLC/DevOps and Agile vs. Waterfall practices to improve team adaptability.",
+      "Completed a job simulation covering software development lifecycle and delivery practices.",
   },
 ];
 

@@ -3,16 +3,26 @@ import "./globals.css";
 import ClientBody from "./ClientBody";
 import Script from "next/script";
 import { ThemeProvider } from "@/components/theme";
+import { FloatingControls } from "@/components/site/FloatingControls";
+import { LanguageProvider } from "@/components/i18n/LanguageProvider";
+import siteUrl from "@/lib/site-url";
 
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl()),
   title: "Wanyoike Mark Edwards — AI, Automation & ICT Systems",
   description:
     "Software engineer and ICT systems professional in Nairobi, Kenya. Full-stack apps, LLM-integrated tools, workflow automation, infrastructure and enterprise systems.",
+  applicationName: "Wanyoike Mark Edwards Portfolio",
+  keywords: ["Wanyoike Mark Edwards", "software engineering", "AI automation", "ICT systems", "Nairobi", "FastAPI", "React", "IT support"],
+  alternates: { canonical: "/" },
+  robots: { index: true, follow: true },
+  twitter: { card: "summary_large_image", title: "Wanyoike Mark Edwards", description: "Software, AI automation and ICT systems." },
   openGraph: {
     title: "Wanyoike Mark Edwards",
     description:
       "AI and automation-focused software engineer with real enterprise-systems and infrastructure experience.",
     type: "website",
+    url: siteUrl(),
   },
 };
 
@@ -60,7 +70,10 @@ export default function RootLayout({
       </head>
       <body suppressHydrationWarning className="antialiased">
         <ThemeProvider>
-          <ClientBody>{children}</ClientBody>
+          <LanguageProvider>
+            <ClientBody>{children}</ClientBody>
+            <FloatingControls />
+          </LanguageProvider>
         </ThemeProvider>
       </body>
     </html>

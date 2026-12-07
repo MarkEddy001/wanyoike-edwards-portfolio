@@ -1,9 +1,12 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { Github, Linkedin, Mail } from "lucide-react";
 import { profile } from "@/lib/data";
 import { cn } from "@/lib/utils";
 import { Logo } from "./Logo";
+import { useLanguage } from "@/components/i18n/LanguageProvider";
+import type { MessageKey } from "@/components/i18n/LanguageProvider";
 
 type NavChild = { label: string; href: string; download?: boolean };
 type NavItem = { label: string; href: string; children?: NavChild[] };
@@ -14,7 +17,7 @@ const NAV: NavItem[] = [
     href: "#work",
     children: [
       { label: "Selected projects", href: "#work" },
-      { label: "Experience", href: "#experience" },
+      { label: "Experience", href: "/experience" },
       { label: "Timeline", href: "#timeline" },
     ],
   },
@@ -28,7 +31,9 @@ const NAV: NavItem[] = [
       { label: "Across the stack", href: "#stack" },
     ],
   },
+  { label: "Experience", href: "/experience" },
   { label: "Impact", href: "#impact" },
+  { label: "Research", href: "#research" },
   { label: "Credentials", href: "#foundation" },
   {
     label: "Resume",
@@ -41,14 +46,39 @@ const NAV: NavItem[] = [
 ];
 
 export function Navbar() {
+  const { t } = useLanguage();
+  const labelKeys: Record<string, MessageKey> = {
+    "Work":"nav.work","Capabilities":"nav.capabilities","Experience":"nav.experience","Impact":"nav.impact","Research":"nav.research","Credentials":"nav.credentials","Resume":"nav.resume",
+    "Selected projects":"nav.selectedProjects","Timeline":"nav.timeline","AI & automation":"nav.aiAutomation","Infrastructure":"nav.infrastructure","Enterprise systems":"nav.enterpriseSystems","Across the stack":"nav.acrossStack","AI & Software CV":"nav.aiSoftwareCv","ICT Support CV":"nav.ictSupportCv","Download CV":"nav.downloadCv"
+  };
+  const label = (value: string) => labelKeys[value] ? t(labelKeys[value]) : value;
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [activeHref, setActiveHref] = useState("");
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 48);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    const path = window.location.pathname;
+    if (path === "/experience") setActiveHref("/experience");
+    if (path !== "/") return;
+    const ids = NAV.map((item) => item.href).filter((href) => href.startsWith("#")).map((href) => href.slice(1));
+    const sections = ids.map((id) => document.getElementById(id)).filter(Boolean) as HTMLElement[];
+    if (!sections.length) return;
+    const observer = new IntersectionObserver((entries) => {
+      const visible = entries.filter((entry) => entry.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+      if (visible) setActiveHref("#" + visible.target.id);
+    }, { rootMargin: "-22% 0px -62% 0px", threshold: [0, .15, .35, .6] });
+    sections.forEach((section) => observer.observe(section));
+    const onHash = () => setActiveHref(window.location.hash);
+    window.addEventListener("hashchange", onHash);
+    if (window.location.hash) setActiveHref(window.location.hash);
+    return () => { observer.disconnect(); window.removeEventListener("hashchange", onHash); };
   }, []);
 
   useEffect(() => {
@@ -73,31 +103,32 @@ export function Navbar() {
       }}
     >
       <nav className="relative mx-auto flex h-[52px] items-center justify-between px-5">
-        <a href="#top" aria-label="Home" className="text-fg" onClick={() => setOpen(false)}>
+        <a href="#top" aria-label={t("nav.home")} className="text-fg" onClick={() => setOpen(false)}>
           <Logo />
         </a>
 
         {/* Desktop center links */}
         <ul className="absolute left-1/2 hidden -translate-x-1/2 items-center lg:flex">
           {NAV.map((item) => (
-            <li key={item.label} className="group relative">
+            <li key={label(item.label)} className="group relative">
               <a
                 href={item.href}
-                className="block rounded-full px-4 py-1.5 text-[14.5px] text-fg/90 transition-colors hover:text-fg"
+                aria-current={activeHref === item.href ? (item.href.startsWith("#") ? "location" : "page") : undefined}
+                className={"site-nav-link block rounded-full px-4 py-1.5 text-[14.5px] text-fg/90 " + (activeHref === item.href ? "font-semibold" : "")}
               >
-                {item.label}
+                {label(item.label)}
               </a>
               {item.children && (
                 <div className="invisible absolute left-1/2 top-full z-10 -translate-x-1/2 pt-2 opacity-0 transition-[opacity,visibility,transform] duration-200 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
                   <ul className="min-w-[190px] rounded-[6px] border border-line bg-elev p-1.5 shadow-[0_12px_32px_-12px_rgba(0,0,0,0.35)]">
                     {item.children.map((c) => (
-                      <li key={c.label}>
+                      <li key={label(c.label)}>
                         <a
                           href={c.href}
                           download={c.download ? "" : undefined}
                           className="block whitespace-nowrap rounded-[4px] px-3 py-[7px] text-[14px] text-muted transition-colors hover:bg-elev-2 hover:text-fg"
                         >
-                          {c.label}
+                          {label(c.label)}
                         </a>
                       </li>
                     ))}
@@ -110,27 +141,28 @@ export function Navbar() {
 
         {/* Right actions */}
         <div className="flex items-center gap-2">
-          <a
-            href={profile.github}
-            target="_blank"
-            rel="noreferrer"
-            className="hidden px-2 text-[14.5px] text-fg/90 transition-colors hover:text-fg sm:block"
-          >
-            GitHub
+          <a href={profile.github} target="_blank" rel="noreferrer" aria-label={t("nav.visitGithub")} title={t("nav.visitGithub")}
+            className="group grid h-10 w-10 place-items-center rounded-full border border-line text-fg/90 transition-all hover:-translate-y-0.5 hover:border-line-strong hover:bg-elev hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--teal)]">
+            <Github size={18} strokeWidth={2.1} className="transition-transform duration-300 group-hover:scale-110"/>
           </a>
-          <a href="#contact" className="pill-outline hidden sm:inline-flex">
-            Contact
+          <a href={profile.linkedin} target="_blank" rel="noreferrer" aria-label={t("nav.visitLinkedIn")} title={t("nav.visitLinkedIn")}
+            className="group grid h-10 w-10 place-items-center rounded-full border border-line text-fg/90 transition-all hover:-translate-y-0.5 hover:border-line-strong hover:bg-elev hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--teal)]">
+            <Linkedin size={18} className="transition-transform duration-300 group-hover:scale-110"/>
+          </a>
+          <a href="#contact" aria-label={t("nav.contactSection")} title={t("nav.contactSection")}
+            className="grid h-10 w-10 place-items-center rounded-full border border-line text-fg/90 transition-all hover:-translate-y-0.5 hover:border-line-strong hover:bg-elev hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--teal)]">
+            <Mail size={18}/>
           </a>
           <a
             href={profile.cvAi}
             download
             className="hidden items-center rounded-full bg-btn-bg px-[12px] py-[5px] text-[14px] text-btn-fg transition-opacity hover:opacity-90 sm:inline-flex"
           >
-            Download CV
+            {t("nav.downloadCv")}
           </a>
           <button
             type="button"
-            aria-label={open ? "Close menu" : "Open menu"}
+            aria-label={open ? t("nav.closeMenu") : t("nav.openMenu")}
             aria-expanded={open}
             onClick={() => setOpen((v) => !v)}
             className="relative grid h-9 w-9 place-items-center lg:hidden"
@@ -160,25 +192,25 @@ export function Navbar() {
       >
         <ul className="divide-y divide-line border-y border-line">
           {NAV.map((item) => (
-            <li key={item.label} className="py-3">
+            <li key={label(item.label)} className="py-3">
               <a
                 href={item.href}
                 onClick={() => setOpen(false)}
                 className="block text-[19px] text-fg"
               >
-                {item.label}
+                {label(item.label)}
               </a>
               {item.children && (
                 <ul className="mt-2 grid grid-cols-2 gap-x-4 gap-y-1.5">
                   {item.children.map((c) => (
-                    <li key={c.label}>
+                    <li key={label(c.label)}>
                       <a
                         href={c.href}
                         download={c.download ? "" : undefined}
                         onClick={() => setOpen(false)}
                         className="text-[15px] text-muted"
                       >
-                        {c.label}
+                        {label(c.label)}
                       </a>
                     </li>
                   ))}
@@ -193,23 +225,16 @@ export function Navbar() {
             download
             className="rounded-full bg-btn-bg py-3 text-center text-[16px] text-btn-fg"
           >
-            Download CV
+            {t("nav.downloadCv")}
           </a>
-          <a
-            href="#contact"
-            onClick={() => setOpen(false)}
-            className="rounded-full border border-line-strong py-3 text-center text-[16px] text-fg"
-          >
-            Contact
-          </a>
-          <a
-            href={profile.github}
-            target="_blank"
-            rel="noreferrer"
-            className="py-2 text-center text-[16px] text-muted"
-          >
-            GitHub &#8599;
-          </a>
+          <div className="flex items-center justify-center gap-3 pt-2">
+            <a href="#contact" onClick={() => setOpen(false)} aria-label={t("nav.contactSection")} title={t("nav.contactSection")}
+              className="grid h-11 w-11 place-items-center rounded-full border border-line text-fg transition-colors hover:bg-elev focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--teal)]"><Mail size={19}/></a>
+            <a href={profile.github} target="_blank" rel="noreferrer" onClick={() => setOpen(false)} aria-label={t("nav.visitGithub")} title={t("nav.visitGithub")}
+              className="grid h-11 w-11 place-items-center rounded-full border border-line text-fg transition-colors hover:bg-elev focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--teal)]"><Github size={19}/></a>
+            <a href={profile.linkedin} target="_blank" rel="noreferrer" onClick={() => setOpen(false)} aria-label={t("nav.visitLinkedIn")} title={t("nav.visitLinkedIn")}
+              className="grid h-11 w-11 place-items-center rounded-full border border-line text-fg transition-colors hover:bg-elev focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--teal)]"><Linkedin size={19}/></a>
+          </div>
         </div>
       </div>
     </header>
