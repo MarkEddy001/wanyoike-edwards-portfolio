@@ -15,6 +15,7 @@ import { LogoFlipShowcase } from "@/components/site/LogoFlipShowcase";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { useLanguage } from "@/components/i18n/LanguageProvider";
 import { getHomeDataCopy } from "@/components/i18n/home-data-content";
+import { getHomeUiCopy } from "@/components/i18n/home-ui-content";
 
 const sectionClass = "container-narrow";
 const mono = "font-mono text-[11px] uppercase tracking-[.12em] text-muted";
@@ -49,6 +50,8 @@ const networkEdges = networkNodes.flatMap((node, index) =>
 const skillNodeIndexes = [1, 7, 13, 19, 25, 31, 36, 41];
 
 function NetworkVisual() {
+  const { locale } = useLanguage();
+  const ui = getHomeUiCopy(locale);
   const [pointer, setPointer] = useState<{ x: number; y: number } | null>(null);
   const [selectedSkill, setSelectedSkill] = useState<string | null>(null);
   const activeNodes = networkNodes.map((node) => {
@@ -69,7 +72,7 @@ function NetworkVisual() {
   return (
     <div
       className="network-visual relative mx-auto aspect-square w-full max-w-[420px] overflow-hidden rounded-[8px] border border-line bg-[#020b0b] cursor-crosshair"
-      aria-label="Interactive circular skills network. Select a highlighted node or capability tag to explore skills."
+      aria-label={ui.networkAria}
       onPointerMove={(event) => {
         if (event.pointerType === "touch") return;
         const bounds = event.currentTarget.getBoundingClientRect();
@@ -80,11 +83,11 @@ function NetworkVisual() {
       <div className="absolute inset-0 network-orbit-glow" />
       <div className="absolute left-4 top-4 z-10 flex items-center gap-2">
         <span className="h-1.5 w-1.5 rounded-full bg-teal pulse-dot" />
-        <span className="font-mono text-[10px] uppercase tracking-[.12em] text-white/75">Capability network / interactive</span>
+        <span className="font-mono text-[10px] uppercase tracking-[.12em] text-white/75">{ui.networkInteractive}</span>
       </div>
       <div className="absolute right-4 top-4 z-10 text-right">
         <div className="font-display text-[28px] leading-none text-teal">08</div>
-        <div className="font-mono text-[9px] uppercase tracking-[.12em] text-white/65">Skill clusters</div>
+        <div className="font-mono text-[9px] uppercase tracking-[.12em] text-white/65">{ui.skillClusters}</div>
       </div>
       <svg viewBox="0 0 100 100" className="network-signal absolute inset-0 h-full w-full" preserveAspectRatio="xMidYMid meet" role="group" aria-label="Select a highlighted node to inspect its skills">
         {networkEdges.map(([from, to]) => <line key={`${from}-${to}`} x1={activeNodes[from].x} y1={activeNodes[from].y} x2={activeNodes[to].x} y2={activeNodes[to].y} className="network-line network-line-soft" />)}
@@ -118,11 +121,11 @@ function NetworkVisual() {
       <div className="absolute bottom-4 left-4 right-4 z-20 flex flex-wrap justify-center gap-2">
         {chips.map(([label, group]) => <button key={label} type="button" onClick={() => setSelectedSkill(group)} className={"rounded-[3px] border min-h-[36px] px-2.5 py-2 font-mono text-[9px] backdrop-blur-sm transition-colors " + (selectedSkill === group ? "border-teal bg-teal/20 text-white" : "border-white/20 bg-[#03100f]/85 text-white/80 hover:border-teal hover:text-white")}>{label}</button>)}
       </div>
-      <div className="absolute bottom-[58px] left-4 z-10 font-mono text-[8px] uppercase tracking-[.12em] text-white/60">Select a glowing node or tag</div>
+      <div className="absolute bottom-[58px] left-4 z-10 font-mono text-[8px] uppercase tracking-[.12em] text-white/60">{ui.nodeHint}</div>
       {selected && <div className="skill-detail absolute left-4 right-4 top-14 z-20 max-w-[340px] rounded-[4px] border border-teal/40 bg-[#03100f]/95 p-4 text-white shadow-2xl backdrop-blur-md sm:left-auto sm:right-5 sm:top-14">
         <div className="flex items-start justify-between gap-3">
-          <div><div className="font-mono text-[9px] uppercase tracking-[.14em] text-teal">Capability / selected</div><h3 className="mt-1 text-[15px] font-semibold">{selected.title}</h3></div>
-          <button type="button" onClick={() => setSelectedSkill(null)} aria-label="Close skill details" className="rounded border border-white/20 px-2 py-1 text-xs text-white/70 hover:border-teal hover:text-white">Close</button>
+          <div><div className="font-mono text-[9px] uppercase tracking-[.14em] text-teal">{ui.selectedCapability}</div><h3 className="mt-1 text-[15px] font-semibold">{selected.title}</h3></div>
+          <button type="button" onClick={() => setSelectedSkill(null)} aria-label={ui.close} className="rounded border border-white/20 px-2 py-1 text-xs text-white/70 hover:border-teal hover:text-white">{ui.close}</button>
         </div>
         <p className="mt-2 text-[11px] leading-5 text-white/70">{selected.detail}</p>
         <div className="mt-3 flex flex-wrap gap-1.5">{selected.items.map((item) => <span key={item} className="rounded-[3px] border border-white/15 bg-white/[.06] px-2 py-1 font-mono text-[9px] text-white/85">{item}</span>)}</div>
@@ -222,6 +225,8 @@ const technologyItems = [
 ];
 
 function TechConstellation() {
+  const { locale } = useLanguage();
+  const ui = getHomeUiCopy(locale);
   const [active, setActive] = useState(0);
   const [tilt, setTilt] = useState({ x: 0, y: 0 });
   const activeTech = technologyItems[active];
@@ -236,12 +241,12 @@ function TechConstellation() {
           setTilt({ x: Math.max(-8, Math.min(8, y * -14)), y: Math.max(-10, Math.min(10, x * 18)) });
         }}
         onPointerLeave={() => setTilt({ x: 0, y: 0 })}
-        aria-label="Interactive technology constellation. Select a technology to view its area of use.">
+        aria-label={ui.techAria}>
         <div className="tech-scene-grid" aria-hidden="true" />
         <div className="tech-orbit orbit-one" aria-hidden="true" />
         <div className="tech-orbit orbit-two" aria-hidden="true" />
         <div className="tech-core" style={{ transform: `translate(-50%, -50%) rotateX(${tilt.x}deg) rotateY(${tilt.y}deg)` }}>
-          <div className="tech-core-inner"><span className="font-mono text-[8px] uppercase tracking-[.18em] text-muted">Technology stack</span><span className="mt-2 font-display text-[25px] tracking-[-.05em] text-fg">Build / connect</span><span className="mt-1 font-mono text-[8px] uppercase tracking-wider text-muted">Select a node</span></div>
+          <div className="tech-core-inner"><span className="font-mono text-[8px] uppercase tracking-[.18em] text-muted">{ui.technologyStack}</span><span className="mt-2 font-display text-[25px] tracking-[-.05em] text-fg">{ui.buildConnect}</span><span className="mt-1 font-mono text-[8px] uppercase tracking-wider text-muted">{ui.selectNode}</span></div>
         </div>
         {technologyItems.map((tech, index) => {
           const angle = (index / technologyItems.length) * Math.PI * 2 - Math.PI / 2;
@@ -253,17 +258,19 @@ function TechConstellation() {
         })}
       </div>
       <div className="rounded-[5px] border border-line bg-elev/45 p-5 sm:p-6">
-        <div className={mono}>SELECTED TECHNOLOGY / {String(active + 1).padStart(2, "0")}</div>
+        <div className={mono}>{ui.selectedTechnology.toUpperCase()} / {String(active + 1).padStart(2, "0")}</div>
         <div className="mt-4 font-display text-[clamp(1.8rem,4vw,2.6rem)] tracking-[-.045em] text-fg">{activeTech.name}</div>
-        <p className="mt-2 text-[12px] leading-6 text-muted">{activeTech.group}. Explore how this technology fits into the software, automation and infrastructure work represented across the portfolio.</p>
-        <div className="mt-5 border-t border-line pt-4"><div className="font-mono text-[9px] uppercase tracking-wider text-muted">Related areas</div><div className="mt-2 flex flex-wrap gap-2">{["Projects", "Capabilities", "Technical workflows"].map((label) => <span key={label} className="rounded-[3px] border border-line px-2.5 py-1.5 font-mono text-[9px] text-muted">{label}</span>)}</div></div>
-        <p className="mt-5 text-[10px] leading-5 text-muted">Technology labels reflect tools and concepts represented in the listed projects and experience. Select a node using a mouse, touch or keyboard.</p>
+        <p className="mt-2 text-[12px] leading-6 text-muted">{activeTech.group}. {ui.techDescription}</p>
+        <div className="mt-5 border-t border-line pt-4"><div className="font-mono text-[9px] uppercase tracking-wider text-muted">{ui.relatedAreas}</div><div className="mt-2 flex flex-wrap gap-2">{[ui.relatedProjects, ui.relatedCapabilities, ui.relatedWorkflows].map((label) => <span key={label} className="rounded-[3px] border border-line px-2.5 py-1.5 font-mono text-[9px] text-muted">{label}</span>)}</div></div>
+        <p className="mt-5 text-[10px] leading-5 text-muted">{ui.techNotes}</p>
       </div>
     </div>
   );
 }
 
 function AgentPreview() {
+  const { locale } = useLanguage();
+  const ui = getHomeUiCopy(locale);
   const [mode, setMode] = useState<"software" | "support" | "network">("software");
   const [networkFocus, setNetworkFocus] = useState<"dns" | "dhcp" | "directory">("dns");
   const focusCopy = {
@@ -272,15 +279,15 @@ function AgentPreview() {
     directory: "Directory services centralise identity, authentication and access to managed resources.",
   };
   const tabs = [
-    ["software", "Software workflow"],
-    ["support", "IT support"],
-    ["network", "Network services"],
+    ["software", ui.tabSoftware],
+    ["support", ui.tabSupport],
+    ["network", ui.tabNetwork],
   ] as const;
   return (
     <div className="overflow-hidden rounded-[4px] border border-line bg-[#11110e] text-[#e8e7df] shadow-[0_18px_60px_-30px_rgba(0,0,0,.65)]">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 px-4 py-3">
         <div className="flex items-center gap-2"><span className="h-2 w-2 rounded-full bg-[#f36b42]" /><span className="h-2 w-2 rounded-full bg-[#d9b45b]" /><span className="h-2 w-2 rounded-full bg-[#65b98c]" /><span className="ml-2 font-mono text-[10px] text-white/55">mark / technical-lab</span></div>
-        <span className="font-mono text-[9px] text-[#70cdbb]">INTERACTIVE DEMO · SAMPLE DATA</span>
+        <span className="font-mono text-[9px] text-[#70cdbb]">{ui.demoStatus} · {ui.sampleData}</span>
       </div>
       <div className="flex flex-wrap gap-2 border-b border-white/10 px-4 py-3">
         {tabs.map(([id, label]) => <button key={id} type="button" aria-pressed={mode === id} onClick={() => setMode(id)} className={"min-h-[36px] rounded-[3px] border px-3 py-2 font-mono text-[9px] uppercase tracking-wider transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#70cdbb] " + (mode === id ? "border-[#70cdbb]/70 bg-[#70cdbb]/10 text-[#9be8d9]" : "border-white/10 text-white/55 hover:border-white/30 hover:text-white/85")}>{label}</button>)}
@@ -291,18 +298,18 @@ function AgentPreview() {
           {["src", "  automation", "  integrations", "  workflows", "docs", "  system-map.md", "tests", "  validation.spec.ts"].map((f, i) => <div key={f} className={"flex items-center gap-2 py-1.5 font-mono text-[11px] " + (i === 3 || i === 6 ? "text-[#70cdbb]" : "text-white/60")}><span className="text-white/25">{f.trim().startsWith(" ") ? "↳" : "▸"}</span>{f.trim()}</div>)}
           <div className="mt-5 rounded-[3px] border border-white/10 bg-white/[.035] p-3"><div className="mb-2 flex items-center gap-2 font-mono text-[10px] text-white/45"><Braces size={12}/> workflow.ts</div><div className="space-y-1 font-mono text-[10px] leading-relaxed sm:text-[11px]"><p><span className="text-[#c792ea]">async function</span> <span className="text-[#82aaff]">runWorkflow</span>() {"{"}</p><p className="pl-3 text-[#89ddff]">const context = await inspect();</p><p className="pl-3 text-[#89ddff]">const plan = map(context);</p><p className="pl-3 text-[#c3e88d]">return verify(plan);</p><p>{"}"}</p></div></div>
         </div>
-        <div className="p-4"><div className="mb-4 flex items-center gap-2 text-[11px] text-white/50"><Bot size={14}/> BUILD PLAN <span className="ml-auto rounded-full bg-[#70cdbb]/10 px-2 py-1 text-[9px] text-[#70cdbb]">IN PROGRESS</span></div><p className="mb-4 text-[13px] leading-relaxed text-white/80">Turn a loosely defined task into a repeatable, testable workflow.</p><div className="space-y-3">{[["01","Inspect the current system"],["02","Map the required workflow"],["03","Implement the smallest useful change"],["04","Test, verify and document"]].map(([n,label],i)=><div key={n} className="flex items-center gap-3 text-[11px]"><span className="font-mono text-white/30">{n}</span><span className={"grid h-4 w-4 place-items-center rounded-full border " + (i<2 ? "border-[#70cdbb] bg-[#70cdbb] text-[#11110e]" : "border-white/25 text-white/35")}>{i<2 ? <Check size={10}/> : <span className="h-1 w-1 rounded-full bg-current"/>}</span><span className="text-white/75">{label}</span></div>)}</div><div className="mt-6 border-t border-white/10 pt-3 font-mono text-[10px] text-white/40">4 stages · human-reviewed · documented</div></div>
+        <div className="p-4"><div className="mb-4 flex items-center gap-2 text-[11px] text-white/50"><Bot size={14}/> BUILD PLAN <span className="ml-auto rounded-full bg-[#70cdbb]/10 px-2 py-1 text-[9px] text-[#70cdbb]">{ui.inProgress}</span></div><p className="mb-4 text-[13px] leading-relaxed text-white/80">{ui.workflowIntro}</p><div className="space-y-3">{[["01",ui.stage1],["02",ui.stage2],["03",ui.stage3],["04",ui.stage4]].map(([n,label],i)=><div key={n} className="flex items-center gap-3 text-[11px]"><span className="font-mono text-white/30">{n}</span><span className={"grid h-4 w-4 place-items-center rounded-full border " + (i<2 ? "border-[#70cdbb] bg-[#70cdbb] text-[#11110e]" : "border-white/25 text-white/35")}>{i<2 ? <Check size={10}/> : <span className="h-1 w-1 rounded-full bg-current"/>}</span><span className="text-white/75">{label}</span></div>)}</div><div className="mt-6 border-t border-white/10 pt-3 font-mono text-[10px] text-white/40">{ui.stagesNote}</div></div>
       </div>}
       {mode === "support" && <div className="grid gap-5 p-4 md:grid-cols-[1fr_1fr]">
-        <div><div className="mb-3 flex items-center gap-2 text-[11px] text-white/50"><Terminal size={13}/> SERVICE DESK / SAMPLE TICKET</div><div className="rounded border border-white/10 bg-white/[.035] p-3"><div className="flex justify-between gap-3"><span className="font-mono text-[10px] text-[#70cdbb]">TICKET #IT-014</span><span className="font-mono text-[9px] text-white/40">SIMULATED</span></div><h3 className="mt-2 text-[13px] font-semibold">User cannot access an internal service</h3><p className="mt-2 text-[11px] leading-5 text-white/55">Example workflow for structured troubleshooting. No live company systems are connected.</p></div></div>
-        <div><div className="mb-3 text-[11px] text-white/50">RESOLUTION PATH</div><div className="space-y-2">{["Capture the issue and affected user","Check device, network and name resolution","Test access and isolate the failing layer","Apply approved fix or escalate","Confirm service restored and document"].map((step,i)=><div key={step} className="flex items-center gap-3 rounded border border-white/10 px-3 py-2"><span className="font-mono text-[9px] text-[#70cdbb]">0{i+1}</span><span className="text-[10px] text-white/75">{step}</span></div>)}</div></div>
+        <div><div className="mb-3 flex items-center gap-2 text-[11px] text-white/50"><Terminal size={13}/> SERVICE DESK / SAMPLE TICKET</div><div className="rounded border border-white/10 bg-white/[.035] p-3"><div className="flex justify-between gap-3"><span className="font-mono text-[10px] text-[#70cdbb]">TICKET #IT-014</span><span className="font-mono text-[9px] text-white/40">{ui.simulated}</span></div><h3 className="mt-2 text-[13px] font-semibold">{ui.ticketTitle}</h3><p className="mt-2 text-[11px] leading-5 text-white/55">{ui.ticketDescription}</p></div></div>
+        <div><div className="mb-3 text-[11px] text-white/50">{ui.resolutionPath}</div><div className="space-y-2">{[ui.support1,ui.support2,ui.support3,ui.support4,ui.support5].map((step,i)=><div key={step} className="flex items-center gap-3 rounded border border-white/10 px-3 py-2"><span className="font-mono text-[9px] text-[#70cdbb]">0{i+1}</span><span className="text-[10px] text-white/75">{step}</span></div>)}</div></div>
       </div>}
       {mode === "network" && <div className="p-4">
-        <div className="mb-4 text-[11px] text-white/50">SELECT A NETWORK SERVICE TO EXPLORE</div>
+        <div className="mb-4 text-[11px] text-white/50">{ui.networkSelect}</div>
         <div className="grid gap-2 sm:grid-cols-3">{[["dns","DNS","Name resolution"],["dhcp","DHCP","Address assignment"],["directory","Active Directory","Identity & access"]].map(([id,label,sub])=><button key={id} type="button" onClick={() => setNetworkFocus(id as typeof networkFocus)} className={"rounded border p-3 text-left transition-colors " + (networkFocus===id ? "border-[#70cdbb]/70 bg-[#70cdbb]/10" : "border-white/10 bg-white/[.025] hover:border-white/30")}><span className="block font-mono text-[11px] text-[#9be8d9]">{label}</span><span className="mt-1 block text-[10px] text-white/45">{sub}</span></button>)}</div>
-        <div className="mt-4 rounded border border-white/10 bg-white/[.035] p-4"><div className="font-mono text-[9px] uppercase tracking-wider text-[#70cdbb]">Service explanation</div><p className="mt-2 text-[12px] leading-6 text-white/75">{focusCopy[networkFocus]}</p><div className="mt-3 flex flex-wrap items-center gap-2 text-[9px] font-mono text-white/40"><span>CLIENT</span><span>→</span><span>{networkFocus==="dns" ? "DNS SERVER" : networkFocus==="dhcp" ? "DHCP SERVER" : "DIRECTORY SERVICE"}</span><span>→</span><span>NETWORK RESOURCE</span></div></div>
+        <div className="mt-4 rounded border border-white/10 bg-white/[.035] p-4"><div className="font-mono text-[9px] uppercase tracking-wider text-[#70cdbb]">{ui.serviceExplanation}</div><p className="mt-2 text-[12px] leading-6 text-white/75">{focusCopy[networkFocus]}</p><div className="mt-3 flex flex-wrap items-center gap-2 text-[9px] font-mono text-white/40"><span>CLIENT</span><span>→</span><span>{networkFocus==="dns" ? "DNS SERVER" : networkFocus==="dhcp" ? "DHCP SERVER" : "DIRECTORY SERVICE"}</span><span>→</span><span>NETWORK RESOURCE</span></div></div>
       </div>}
-      <div className="border-t border-white/10 px-4 py-3 font-mono text-[9px] text-white/35">Illustrative learning demos · sample scenarios · no production environment access</div>
+      <div className="border-t border-white/10 px-4 py-3 font-mono text-[9px] text-white/35">{ui.illustrativeFooter}</div>
     </div>
   );
 }
