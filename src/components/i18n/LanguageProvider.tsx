@@ -29,12 +29,14 @@ export type MessageKey = HomeContentKey
   | "error.notFoundTitle" | "error.notFoundDescription" | "error.backToPortfolio"
   | "experience.back" | "experience.contact" | "experience.eyebrow" | "experience.title" | "experience.intro" | "experience.professionalRoles" | "experience.independentProject" | "experience.technicalEnvironments" | "experience.responsibilitiesContext" | "experience.responsibilities" | "experience.systems" | "experience.workflowTitle" | "experience.workflowIntro" | "experience.infrastructureTitle" | "experience.infrastructureIntro" | "experience.selectedSystem" | "experience.conceptualSystem" | "experience.continuingWork" | "experience.sentinelCaseStudy" | "experience.backHome" | "experience.footer"
   | "nav.home" | "nav.visitGithub" | "nav.visitLinkedIn" | "nav.contactSection" | "nav.openMenu" | "nav.closeMenu"
+  | "experience.role.nssf.title" | "experience.role.nssf.summary" | "experience.role.pjd.title" | "experience.role.pjd.summary" | "experience.role.cmc.title" | "experience.role.cmc.summary" | "experience.role.independent.title" | "experience.role.independent.summary"
   | "footer.descriptor"
   | "home.tagline" | "section.projects" | "section.capabilities" | "section.impact" | "section.timeline" | "section.stack" | "section.experience" | "section.foundation" | "section.beyondCode" | "section.research";
 
 type CoreMessageKey = Exclude<MessageKey, HomeContentKey>;
 
 const en: Record<CoreMessageKey, string> = {
+
 
   "nav.work":"Work","nav.capabilities":"Capabilities","nav.experience":"Experience","nav.impact":"Impact","nav.research":"Research","nav.credentials":"Credentials","nav.resume":"Resume",
   "nav.selectedProjects":"Selected projects","nav.timeline":"Timeline","nav.aiAutomation":"AI & automation","nav.infrastructure":"Infrastructure","nav.enterpriseSystems":"Enterprise systems","nav.acrossStack":"Across the stack",
@@ -94,6 +96,14 @@ const en: Record<CoreMessageKey, string> = {
   "nav.contactSection": "Go to contact section",
   "nav.openMenu": "Open menu",
   "nav.closeMenu": "Close menu",
+  "experience.role.nssf.title": "IT Support Technician & Compliance Officer",
+  "experience.role.nssf.summary": "A role combining user-facing IT support, registration-data operations, compliance activities and exposure to enterprise infrastructure and disaster-recovery work.",
+  "experience.role.pjd.title": "ICT / SAP Assistant",
+  "experience.role.pjd.summary": "Enterprise application support focused on SAP workflows, user enablement, documentation and helping business teams work with integrated systems.",
+  "experience.role.cmc.title": "IT Support Technician",
+  "experience.role.cmc.summary": "End-user computing and business-application support in an operating business environment, helping staff access dependable hardware, software and network services.",
+  "experience.role.independent.title": "Freelance & Independent Technology Projects",
+  "experience.role.independent.summary": "Independent software engineering and AI-security development, including an offline-first defensive security operations prototype.",
 };
 
 const dictionaries: Partial<Record<Locale, Partial<Record<MessageKey, string>>>> = {
@@ -193,6 +203,7 @@ const extendedTranslations: Partial<Record<Locale, Partial<Record<MessageKey, st
   ar: {
 
 
+
     "home.tagline":"أحوّل التحديات التشغيلية المعقدة إلى برمجيات موثوقة وأتمتة ذكية وأنظمة مرنة، مع التركيز على الأشخاص الذين يعتمدون عليها.",
     "section.projects":"مشاريع صُممت لحل مشكلات واقعية","section.capabilities":"قدرات في تطوير البرمجيات والأنظمة المحيطة بها","section.impact":"الأدلة أهم من الأوصاف","section.timeline":"مسار مهني يجمع بين الدعم والأنظمة والبرمجيات","section.stack":"تزداد قيمة التقنية عندما تربط بين العناصر","section.experience":"خبرة تشمل الأشخاص والمنصات والبنية التحتية","section.foundation":"التعلّم والمؤهلات والاتجاه المهني","section.beyondCode":"مطور عملي وفضولي","section.research":"بحث يستند إلى مصادر أولية",
   
@@ -226,8 +237,17 @@ const extendedTranslations: Partial<Record<Locale, Partial<Record<MessageKey, st
     "nav.contactSection": "الانتقال إلى قسم التواصل",
     "nav.openMenu": "فتح القائمة",
     "nav.closeMenu": "إغلاق القائمة",
+    "experience.role.nssf.title": "فني دعم تقنية المعلومات ومسؤول الامتثال",
+    "experience.role.nssf.summary": "دور يجمع بين دعم المستخدمين وعمليات بيانات التسجيل وأنشطة الامتثال والتعرّف على البنية التحتية للمؤسسات وأعمال التعافي من الكوارث.",
+    "experience.role.pjd.title": "مساعد تقنية المعلومات / SAP",
+    "experience.role.pjd.summary": "دعم تطبيقات المؤسسات مع التركيز على إجراءات SAP وتمكين المستخدمين والتوثيق ومساعدة فرق الأعمال على استخدام الأنظمة المتكاملة.",
+    "experience.role.cmc.title": "فني دعم تقنية المعلومات",
+    "experience.role.cmc.summary": "دعم أجهزة المستخدمين وتطبيقات الأعمال في بيئة تشغيلية، لمساعدة الموظفين على الوصول إلى أجهزة وبرامج وخدمات شبكة موثوقة.",
+    "experience.role.independent.title": "مشاريع تقنية مستقلة وعمل حر",
+    "experience.role.independent.summary": "تطوير برمجيات مستقل وتطوير في أمن الذكاء الاصطناعي، بما في ذلك نموذج أولي لعمليات الأمن الدفاعي يعمل دون اتصال بالإنترنت.",
   },
   "zh-CN": {
+
 
 
     "home.tagline":"我将复杂的运营挑战转化为可靠的软件、智能自动化和稳健系统，并始终关注依赖这些系统的人。",
@@ -263,8 +283,17 @@ const extendedTranslations: Partial<Record<Locale, Partial<Record<MessageKey, st
     "nav.contactSection": "前往联系部分",
     "nav.openMenu": "打开菜单",
     "nav.closeMenu": "关闭菜单",
+    "experience.role.nssf.title": "IT 支持技术员与合规专员",
+    "experience.role.nssf.summary": "该职位结合了面向用户的 IT 支持、注册数据运营、合规工作，以及对企业基础设施和灾难恢复工作的接触。",
+    "experience.role.pjd.title": "ICT / SAP 助理",
+    "experience.role.pjd.summary": "企业应用支持工作，重点包括 SAP 流程、用户赋能、文档编写，以及帮助业务团队使用集成系统。",
+    "experience.role.cmc.title": "IT 支持技术员",
+    "experience.role.cmc.summary": "在实际业务环境中提供终端用户计算和业务应用支持，帮助员工稳定使用硬件、软件和网络服务。",
+    "experience.role.independent.title": "自由职业与独立技术项目",
+    "experience.role.independent.summary": "独立软件工程与 AI 安全开发，包括一个离线优先的防御性安全运营原型。",
   },
   ja: {
+
 
 
     "home.tagline":"複雑な業務課題を、信頼できるソフトウェア、インテリジェントな自動化、そして利用する人々を中心に考えた堅牢なシステムへと変えていきます。",
@@ -300,8 +329,17 @@ const extendedTranslations: Partial<Record<Locale, Partial<Record<MessageKey, st
     "nav.contactSection": "お問い合わせセクションへ移動",
     "nav.openMenu": "メニューを開く",
     "nav.closeMenu": "メニューを閉じる",
+    "experience.role.nssf.title": "ITサポート技術者・コンプライアンス担当",
+    "experience.role.nssf.summary": "ユーザー向けITサポート、登録データ業務、コンプライアンス活動に加え、企業インフラや災害復旧業務に触れる役割です。",
+    "experience.role.pjd.title": "ICT / SAPアシスタント",
+    "experience.role.pjd.summary": "SAPのワークフロー、ユーザー支援、ドキュメント作成、業務チームによる統合システムの活用を支援する企業アプリケーションサポートです。",
+    "experience.role.cmc.title": "ITサポート技術者",
+    "experience.role.cmc.summary": "業務環境でエンドユーザー向けコンピューティングと業務アプリケーションを支援し、信頼できるハードウェア、ソフトウェア、ネットワークサービスへのアクセスを支えます。",
+    "experience.role.independent.title": "フリーランス・独立した技術プロジェクト",
+    "experience.role.independent.summary": "オフライン優先の防御的セキュリティ運用プロトタイプを含む、独立したソフトウェアエンジニアリングとAIセキュリティ開発です。",
   },
   es: {
+
 
 
     "home.tagline":"Convierto desafíos operativos complejos en software fiable, automatización inteligente y sistemas resilientes, centrados en las personas que dependen de ellos.",
@@ -337,8 +375,17 @@ const extendedTranslations: Partial<Record<Locale, Partial<Record<MessageKey, st
     "nav.contactSection": "Ir a la sección de contacto",
     "nav.openMenu": "Abrir menú",
     "nav.closeMenu": "Cerrar menú",
+    "experience.role.nssf.title": "Técnico de soporte informático y responsable de cumplimiento",
+    "experience.role.nssf.summary": "Un puesto que combina soporte de TI a usuarios, operaciones de datos de registro, actividades de cumplimiento y exposición a infraestructura empresarial y recuperación ante desastres.",
+    "experience.role.pjd.title": "Asistente de TIC / SAP",
+    "experience.role.pjd.summary": "Soporte de aplicaciones empresariales centrado en flujos de trabajo SAP, capacitación de usuarios, documentación y apoyo a los equipos para trabajar con sistemas integrados.",
+    "experience.role.cmc.title": "Técnico de soporte informático",
+    "experience.role.cmc.summary": "Soporte de equipos de usuario y aplicaciones empresariales en un entorno operativo, ayudando al personal a acceder a hardware, software y servicios de red fiables.",
+    "experience.role.independent.title": "Proyectos tecnológicos independientes y trabajo autónomo",
+    "experience.role.independent.summary": "Desarrollo de software independiente y de seguridad de IA, incluido un prototipo de operaciones de seguridad defensiva diseñado para funcionar sin conexión.",
   },
   fr: {
+
 
 
     "home.tagline":"Je transforme des défis opérationnels complexes en logiciels fiables, automatisations intelligentes et systèmes résilients, conçus autour des personnes qui en dépendent.",
@@ -374,8 +421,17 @@ const extendedTranslations: Partial<Record<Locale, Partial<Record<MessageKey, st
     "nav.contactSection": "Accéder à la section contact",
     "nav.openMenu": "Ouvrir le menu",
     "nav.closeMenu": "Fermer le menu",
+    "experience.role.nssf.title": "Technicien support informatique et chargé de conformité",
+    "experience.role.nssf.summary": "Un poste associant le support informatique aux utilisateurs, les opérations sur les données d’inscription, les activités de conformité et une exposition aux infrastructures d’entreprise et à la reprise après sinistre.",
+    "experience.role.pjd.title": "Assistant TIC / SAP",
+    "experience.role.pjd.summary": "Support applicatif d’entreprise axé sur les processus SAP, l’accompagnement des utilisateurs, la documentation et l’aide aux équipes métier dans l’utilisation de systèmes intégrés.",
+    "experience.role.cmc.title": "Technicien support informatique",
+    "experience.role.cmc.summary": "Support des postes utilisateurs et des applications métier dans un environnement opérationnel, afin d’aider le personnel à accéder à du matériel, des logiciels et des services réseau fiables.",
+    "experience.role.independent.title": "Projets technologiques indépendants et missions freelance",
+    "experience.role.independent.summary": "Développement logiciel indépendant et travaux en sécurité de l’IA, notamment un prototype d’opérations de sécurité défensive conçu pour fonctionner hors ligne.",
   },
   pt: {
+
 
 
     "home.tagline":"Transformo desafios operacionais complexos em software confiável, automação inteligente e sistemas resilientes, pensados para as pessoas que dependem deles.",
@@ -411,8 +467,17 @@ const extendedTranslations: Partial<Record<Locale, Partial<Record<MessageKey, st
     "nav.contactSection": "Ir para a seção de contato",
     "nav.openMenu": "Abrir menu",
     "nav.closeMenu": "Fechar menu",
+    "experience.role.nssf.title": "Técnico de Suporte de TI e Responsável por Conformidade",
+    "experience.role.nssf.summary": "Uma função que combina suporte de TI aos usuários, operações de dados de cadastro, atividades de conformidade e contato com infraestrutura empresarial e recuperação de desastres.",
+    "experience.role.pjd.title": "Assistente de TIC / SAP",
+    "experience.role.pjd.summary": "Suporte a aplicações empresariais com foco em fluxos SAP, capacitação de usuários, documentação e apoio às equipes de negócio no uso de sistemas integrados.",
+    "experience.role.cmc.title": "Técnico de Suporte de TI",
+    "experience.role.cmc.summary": "Suporte a computadores de usuários e aplicações empresariais em um ambiente operacional, ajudando a equipe a acessar hardware, software e serviços de rede confiáveis.",
+    "experience.role.independent.title": "Projetos Tecnológicos Independentes e Freelance",
+    "experience.role.independent.summary": "Engenharia de software independente e desenvolvimento em segurança de IA, incluindo um protótipo de operações de segurança defensiva com prioridade para uso offline.",
   },
   ko: {
+
 
 
     "home.tagline":"복잡한 운영 과제를 신뢰할 수 있는 소프트웨어, 지능형 자동화, 그리고 이를 사용하는 사람을 중심으로 설계한 탄탄한 시스템으로 전환합니다.",
@@ -448,8 +513,17 @@ const extendedTranslations: Partial<Record<Locale, Partial<Record<MessageKey, st
     "nav.contactSection": "연락처 섹션으로 이동",
     "nav.openMenu": "메뉴 열기",
     "nav.closeMenu": "메뉴 닫기",
+    "experience.role.nssf.title": "IT 지원 기술자 및 규정 준수 담당자",
+    "experience.role.nssf.summary": "사용자 대상 IT 지원, 등록 데이터 운영, 규정 준수 활동과 기업 인프라 및 재해 복구 업무에 대한 경험을 결합한 역할입니다.",
+    "experience.role.pjd.title": "ICT / SAP 보조 담당자",
+    "experience.role.pjd.summary": "SAP 워크플로, 사용자 지원, 문서화 및 비즈니스 팀의 통합 시스템 활용을 돕는 엔터프라이즈 애플리케이션 지원 업무입니다.",
+    "experience.role.cmc.title": "IT 지원 기술자",
+    "experience.role.cmc.summary": "실제 업무 환경에서 최종 사용자 컴퓨팅과 비즈니스 애플리케이션을 지원하며 직원들이 안정적인 하드웨어, 소프트웨어 및 네트워크 서비스를 이용하도록 돕습니다.",
+    "experience.role.independent.title": "프리랜서 및 독립 기술 프로젝트",
+    "experience.role.independent.summary": "오프라인 우선 방어 보안 운영 프로토타입을 포함한 독립 소프트웨어 엔지니어링 및 AI 보안 개발입니다.",
   },
   de: {
+
 
 
     "home.tagline":"Ich verwandle komplexe betriebliche Herausforderungen in zuverlässige Software, intelligente Automatisierung und robuste Systeme – ausgerichtet auf die Menschen, die darauf angewiesen sind.",
@@ -485,8 +559,17 @@ const extendedTranslations: Partial<Record<Locale, Partial<Record<MessageKey, st
     "nav.contactSection": "Zum Kontaktbereich",
     "nav.openMenu": "Menü öffnen",
     "nav.closeMenu": "Menü schließen",
+    "experience.role.nssf.title": "IT-Supporttechniker und Compliance-Beauftragter",
+    "experience.role.nssf.summary": "Eine Tätigkeit, die IT-Support für Anwender, Registrierungsdatenprozesse und Compliance-Aufgaben verbindet und Einblicke in Unternehmensinfrastruktur und Notfallwiederherstellung bietet.",
+    "experience.role.pjd.title": "ICT- / SAP-Assistent",
+    "experience.role.pjd.summary": "Support für Unternehmensanwendungen mit Schwerpunkt auf SAP-Workflows, Benutzerunterstützung, Dokumentation und der Begleitung von Geschäftsteams bei integrierten Systemen.",
+    "experience.role.cmc.title": "IT-Supporttechniker",
+    "experience.role.cmc.summary": "Support für Endgeräte und Geschäftsanwendungen in einem laufenden Geschäftsumfeld, damit Mitarbeitende zuverlässig auf Hardware, Software und Netzwerkdienste zugreifen können.",
+    "experience.role.independent.title": "Freiberufliche und unabhängige Technologieprojekte",
+    "experience.role.independent.summary": "Unabhängige Softwareentwicklung und KI-Sicherheitsarbeit, einschließlich eines Offline-first-Prototyps für defensive Security Operations.",
   },
   hi: {
+
 
 
     "home.tagline":"मैं जटिल संचालन संबंधी चुनौतियों को भरोसेमंद सॉफ़्टवेयर, बुद्धिमान ऑटोमेशन और उन लोगों को ध्यान में रखकर बनाए गए मजबूत सिस्टम में बदलता हूँ जो उन पर निर्भर हैं।",
@@ -522,8 +605,17 @@ const extendedTranslations: Partial<Record<Locale, Partial<Record<MessageKey, st
     "nav.contactSection": "संपर्क अनुभाग पर जाएँ",
     "nav.openMenu": "मेनू खोलें",
     "nav.closeMenu": "मेनू बंद करें",
+    "experience.role.nssf.title": "IT सहायता तकनीशियन और अनुपालन अधिकारी",
+    "experience.role.nssf.summary": "इस भूमिका में उपयोगकर्ताओं को IT सहायता, पंजीकरण डेटा संचालन, अनुपालन गतिविधियाँ तथा एंटरप्राइज़ इन्फ्रास्ट्रक्चर और आपदा-पुनर्प्राप्ति कार्यों का अनुभव शामिल है।",
+    "experience.role.pjd.title": "ICT / SAP सहायक",
+    "experience.role.pjd.summary": "SAP वर्कफ़्लो, उपयोगकर्ता सहायता, दस्तावेज़ीकरण और व्यावसायिक टीमों को एकीकृत सिस्टम के साथ काम करने में मदद देने पर केंद्रित एंटरप्राइज़ एप्लिकेशन सहायता।",
+    "experience.role.cmc.title": "IT सहायता तकनीशियन",
+    "experience.role.cmc.summary": "कार्यशील व्यावसायिक वातावरण में अंतिम-उपयोगकर्ता कंप्यूटिंग और व्यावसायिक एप्लिकेशन सहायता, ताकि कर्मचारी भरोसेमंद हार्डवेयर, सॉफ़्टवेयर और नेटवर्क सेवाओं तक पहुँच सकें।",
+    "experience.role.independent.title": "फ्रीलांस और स्वतंत्र तकनीकी परियोजनाएँ",
+    "experience.role.independent.summary": "स्वतंत्र सॉफ़्टवेयर इंजीनियरिंग और AI सुरक्षा विकास, जिसमें ऑफ़लाइन-प्रथम रक्षात्मक सुरक्षा संचालन प्रोटोटाइप भी शामिल है।",
   },
   it: {
+
 
 
     "home.tagline":"Trasformo sfide operative complesse in software affidabile, automazione intelligente e sistemi resilienti, progettati attorno alle persone che ne dipendono.",
@@ -559,6 +651,14 @@ const extendedTranslations: Partial<Record<Locale, Partial<Record<MessageKey, st
     "nav.contactSection": "Vai alla sezione contatti",
     "nav.openMenu": "Apri menu",
     "nav.closeMenu": "Chiudi menu",
+    "experience.role.nssf.title": "Tecnico di supporto IT e responsabile della conformità",
+    "experience.role.nssf.summary": "Un ruolo che combina supporto IT agli utenti, operazioni sui dati di registrazione, attività di conformità ed esperienza con infrastrutture aziendali e ripristino di emergenza.",
+    "experience.role.pjd.title": "Assistente ICT / SAP",
+    "experience.role.pjd.summary": "Supporto alle applicazioni aziendali incentrato sui flussi SAP, sull’assistenza agli utenti, sulla documentazione e sul supporto ai team aziendali nell’uso di sistemi integrati.",
+    "experience.role.cmc.title": "Tecnico di supporto IT",
+    "experience.role.cmc.summary": "Supporto ai dispositivi degli utenti e alle applicazioni aziendali in un ambiente operativo, aiutando il personale ad accedere a hardware, software e servizi di rete affidabili.",
+    "experience.role.independent.title": "Progetti tecnologici indipendenti e freelance",
+    "experience.role.independent.summary": "Ingegneria software indipendente e sviluppo nell’ambito della sicurezza IA, incluso un prototipo di operazioni di sicurezza difensiva progettato per funzionare offline.",
   }
 };
 
