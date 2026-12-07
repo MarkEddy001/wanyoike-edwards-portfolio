@@ -3,6 +3,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import { useLanguage } from "@/components/i18n/LanguageProvider";
 import {
   ArrowLeft, ArrowUpRight, Check, Code2, Database,
   Headphones, Network, Server, ShieldCheck, Workflow,
@@ -103,27 +104,27 @@ export default function ExperiencePage() {
       <header className="border-b border-line">
         <div className="container-narrow flex items-center justify-between py-4">
           <Link href="/" className="inline-flex items-center gap-2 text-[12px] text-muted transition-colors hover:text-fg"><ArrowLeft size={14}/> Back to portfolio</Link>
-          <Link href="/#contact" className="inline-flex items-center gap-1 text-[12px] text-teal hover:text-fg">Contact <ArrowUpRight size={13}/></Link>
+          <Link href="/#contact" className="inline-flex items-center gap-1 text-[12px] text-teal hover:text-fg">{t("experience.contact")} <ArrowUpRight size={13}/></Link>
         </div>
       </header>
       <section className="container-narrow py-16 sm:py-24">
-        <p className="font-mono text-[10px] uppercase tracking-[.16em] text-teal">CAREER / EXPERIENCE / 2021—2026</p>
-        <h1 className="mt-4 max-w-[850px] font-display text-[clamp(2.8rem,7vw,5.8rem)] leading-[.96] tracking-[-.055em]">The work behind the systems.</h1>
-        <p className="mt-6 max-w-[700px] text-[15px] leading-7 text-muted">A closer look at my experience across enterprise IT support, registration operations, business applications, infrastructure and independent software development.</p>
+        <p className="font-mono text-[10px] uppercase tracking-[.16em] text-teal">{t("experience.eyebrow")}</p>
+        <h1 className="mt-4 max-w-[850px] font-display text-[clamp(2.8rem,7vw,5.8rem)] leading-[.96] tracking-[-.055em]">{t("experience.title")}</h1>
+        <p className="mt-6 max-w-[700px] text-[15px] leading-7 text-muted">{t("experience.intro")}</p>
         <div className="mt-9 grid gap-3 sm:grid-cols-3">
-          {[["03", "Professional roles"], ["01", "Independent project track"], ["04", "Technical environments"]].map(([n,label])=><div key={label} className="rounded border border-line bg-elev/50 p-4"><div className="font-display text-3xl text-teal">{n}</div><div className="mt-1 text-[11px] text-muted">{label}</div></div>)}
+          {[["03", "{t("experience.professionalRoles")}"], ["01", "{t("experience.independentProject")}"], ["04", "{t("experience.technicalEnvironments")}"]].map(([n,label])=><div key={label} className="rounded border border-line bg-elev/50 p-4"><div className="font-display text-3xl text-teal">{n}</div><div className="mt-1 text-[11px] text-muted">{label}</div></div>)}
         </div>
       </section>
       <section className="border-y border-line bg-elev/30">
         <div className="container-narrow py-14 sm:py-20">
-          <div className="mb-8"><p className="font-mono text-[10px] uppercase tracking-[.14em] text-muted">01 / PROFESSIONAL HISTORY</p><h2 className="mt-2 text-2xl font-semibold tracking-tight">Responsibilities, systems and context.</h2></div>
+          <div className="mb-8"><p className="font-mono text-[10px] uppercase tracking-[.14em] text-muted">01 / PROFESSIONAL HISTORY</p><h2 className="mt-2 text-2xl font-semibold tracking-tight">{t("experience.responsibilitiesContext")}</h2></div>
           <div className="space-y-4">
             {roles.map((role)=><article key={role.id} id={role.id} className="rounded border border-line bg-bg p-5 sm:p-7">
-              <div className="flex flex-wrap items-start justify-between gap-3"><div><p className="font-mono text-[9px] uppercase tracking-[.14em] text-teal">{role.number} / {role.period}</p><h3 className="mt-2 text-xl font-semibold">{role.title}</h3><p className="mt-1 text-[12px] text-muted">{role.organization} · {role.location}</p></div><span className="rounded border border-line px-2.5 py-1 font-mono text-[9px] text-muted">EXPERIENCE</span></div>
+              <div className="flex flex-wrap items-start justify-between gap-3"><div><p className="font-mono text-[9px] uppercase tracking-[.14em] text-teal">{role.number} / {role.period}</p><h3 className="mt-2 text-xl font-semibold">{role.title}</h3><p className="mt-1 text-[12px] text-muted">{role.organization} · {role.location}</p></div><span className="rounded border border-line px-2.5 py-1 font-mono text-[9px] text-muted">{t("experience.footer")}</span></div>
               <p className="mt-5 max-w-[780px] text-[13px] leading-7 text-muted">{role.summary}</p>
               <div className="mt-6 grid gap-6 lg:grid-cols-[1.3fr_.7fr]">
-                <div><h4 className="mb-3 flex items-center gap-2 text-[11px] font-semibold"><Workflow size={14} className="text-teal"/> Responsibilities and contributions</h4><ul className="space-y-3">{role.responsibilities.map((item)=><li key={item} className="flex gap-3 text-[12px] leading-6 text-muted"><span className="mt-[9px] h-1.5 w-1.5 shrink-0 rounded-full bg-teal"/>{item}</li>)}</ul></div>
-                <aside className="rounded border border-line bg-elev/50 p-4"><h4 className="mb-3 flex items-center gap-2 text-[11px] font-semibold"><Database size={14} className="text-teal"/> Systems and concepts</h4><div className="flex flex-wrap gap-1.5">{role.systems.map((item)=><span key={item} className="rounded border border-line bg-bg px-2 py-1 font-mono text-[9px] text-muted">{item}</span>)}</div><p className="mt-4 border-t border-line pt-3 text-[10px] leading-5 text-muted">{role.note}</p></aside>
+                <div><h4 className="mb-3 flex items-center gap-2 text-[11px] font-semibold"><Workflow size={14} className="text-teal"/> {t("experience.responsibilities")}</h4><ul className="space-y-3">{role.responsibilities.map((item)=><li key={item} className="flex gap-3 text-[12px] leading-6 text-muted"><span className="mt-[9px] h-1.5 w-1.5 shrink-0 rounded-full bg-teal"/>{item}</li>)}</ul></div>
+                <aside className="rounded border border-line bg-elev/50 p-4"><h4 className="mb-3 flex items-center gap-2 text-[11px] font-semibold"><Database size={14} className="text-teal"/> {t("experience.systems")}</h4><div className="flex flex-wrap gap-1.5">{role.systems.map((item)=><span key={item} className="rounded border border-line bg-bg px-2 py-1 font-mono text-[9px] text-muted">{item}</span>)}</div><p className="mt-4 border-t border-line pt-3 text-[10px] leading-5 text-muted">{role.note}</p></aside>
               </div>
             </article>)}
           </div>
@@ -131,8 +132,8 @@ export default function ExperiencePage() {
       </section>
       <section className="container-narrow py-14 sm:py-20">
         <p className="font-mono text-[10px] uppercase tracking-[.14em] text-muted">02 / INTERACTIVE TECHNICAL WALKTHROUGH</p>
-        <h2 className="mt-2 text-2xl font-semibold tracking-tight">How an IT support workflow moves.</h2>
-        <p className="mt-3 max-w-[680px] text-[13px] leading-6 text-muted">Explore a sample troubleshooting sequence. It demonstrates a structured method; it is not connected to an employer's live systems.</p>
+        <h2 className="mt-2 text-2xl font-semibold tracking-tight">{t("experience.workflowTitle")}</h2>
+        <p className="mt-3 max-w-[680px] text-[13px] leading-6 text-muted">{t("experience.workflowIntro")}</p>
         <div className="mt-7 grid gap-5 lg:grid-cols-[.8fr_1.2fr]">
           <div className="space-y-2">{supportStages.map(([number,title],index)=><button key={number} type="button" onClick={()=>setActiveStage(index)} className={"flex w-full items-center gap-3 rounded border p-3 text-left transition-colors "+(activeStage===index?"border-teal/60 bg-elev":"border-line bg-bg hover:border-line-strong")}><span className="font-mono text-[10px] text-teal">{number}</span><span className="text-[12px] font-medium">{title}</span><span className="ml-auto text-muted">{activeStage===index?"●":"○"}</span></button>)}</div>
           <div className="min-h-[210px] rounded border border-line bg-[#101b1a] p-5 text-[#e6f2ef]"><div className="flex items-center gap-2 font-mono text-[9px] uppercase tracking-wider text-[#79d7c4]"><Headphones size={13}/> Service desk / simulated case</div><h3 className="mt-5 text-xl font-semibold">{supportStages[activeStage][1]}</h3><p className="mt-3 max-w-[540px] text-[12px] leading-6 text-white/65">{supportStages[activeStage][2]}</p><div className="mt-7 flex items-center gap-2 border-t border-white/10 pt-4 font-mono text-[9px] text-white/40"><Check size={12} className="text-[#79d7c4]"/> Sample process step {activeStage+1} of {supportStages.length}</div></div>
@@ -141,20 +142,20 @@ export default function ExperiencePage() {
       <section className="border-y border-line bg-elev/30">
         <div className="container-narrow py-14 sm:py-20">
           <p className="font-mono text-[10px] uppercase tracking-[.14em] text-muted">03 / INFRASTRUCTURE EXPLAINER</p>
-          <h2 className="mt-2 text-2xl font-semibold tracking-tight">The services behind a working network.</h2>
-          <p className="mt-3 max-w-[680px] text-[13px] leading-6 text-muted">Select a component to see its role in a typical managed Windows and network environment.</p>
+          <h2 className="mt-2 text-2xl font-semibold tracking-tight">{t("experience.infrastructureTitle")}</h2>
+          <p className="mt-3 max-w-[680px] text-[13px] leading-6 text-muted">{t("experience.infrastructureIntro")}</p>
           <div className="mt-7 grid gap-5 lg:grid-cols-[.8fr_1.2fr]">
             <div className="grid grid-cols-2 gap-2">
               {([[ "dns", "DNS", Network],["dhcp","DHCP",Server],["directory","Active Directory",ShieldCheck],["virtualization","Hyper-V",Code2]] as const).map(([id,label,Icon])=><button key={id} type="button" onClick={()=>setActiveService(id)} className={"flex min-h-[92px] flex-col items-start justify-between rounded border p-3 text-left transition-all "+(activeService===id?"border-teal/60 bg-bg":"border-line bg-bg/60 hover:border-line-strong")}><Icon size={17} className="text-teal"/><span className="text-[11px] font-semibold">{label}</span></button>)}
             </div>
-            <div className="rounded border border-line bg-bg p-5"><p className="font-mono text-[9px] uppercase tracking-wider text-teal">Selected system</p><h3 className="mt-3 text-xl font-semibold">{serviceDetails[activeService][0]}</h3><p className="mt-3 text-[12px] leading-7 text-muted">{serviceDetails[activeService][1]}</p><div className="mt-6 flex items-center gap-2 border-t border-line pt-4 text-[10px] text-muted"><Network size={13} className="text-teal"/> Conceptual system explainer · not a live network</div></div>
+            <div className="rounded border border-line bg-bg p-5"><p className="font-mono text-[9px] uppercase tracking-wider text-teal">{t("experience.selectedSystem")}</p><h3 className="mt-3 text-xl font-semibold">{serviceDetails[activeService][0]}</h3><p className="mt-3 text-[12px] leading-7 text-muted">{serviceDetails[activeService][1]}</p><div className="mt-6 flex items-center gap-2 border-t border-line pt-4 text-[10px] text-muted"><Network size={13} className="text-teal"/> {t("experience.conceptualSystem")}</div></div>
           </div>
         </div>
       </section>
       <section className="container-narrow py-14 sm:py-20">
-        <div className="rounded border border-line bg-elev p-6 sm:p-8"><p className="font-mono text-[10px] uppercase tracking-wider text-teal">CONTINUING THE ENGINEERING WORK</p><h2 className="mt-3 text-2xl font-semibold">SentinelLab AI</h2><p className="mt-3 max-w-[700px] text-[13px] leading-6 text-muted">An independent defensive-security project in development, bringing together API engineering, policy-controlled access, event ingestion and offline alert replay.</p><Link href="/projects/sentinellab-ai" className="mt-5 inline-flex items-center gap-2 text-[12px] text-teal hover:text-fg">Explore the SentinelLab case study <ArrowUpRight size={14}/></Link></div>
+        <div className="rounded border border-line bg-elev p-6 sm:p-8"><p className="font-mono text-[10px] uppercase tracking-wider text-teal">{t("experience.continuingWork")}</p><h2 className="mt-3 text-2xl font-semibold">SentinelLab AI</h2><p className="mt-3 max-w-[700px] text-[13px] leading-6 text-muted">An independent defensive-security project in development, bringing together API engineering, policy-controlled access, event ingestion and offline alert replay.</p><Link href="/projects/sentinellab-ai" className="mt-5 inline-flex items-center gap-2 text-[12px] text-teal hover:text-fg">{t("experience.sentinelCaseStudy")} <ArrowUpRight size={14}/></Link></div>
       </section>
-      <footer className="border-t border-line py-6"><div className="container-narrow flex flex-wrap items-center justify-between gap-3 text-[10px] text-muted"><span>WANYOIKE MARK EDWARDS · EXPERIENCE</span><Link href="/#top" className="hover:text-fg">Back to home ↑</Link></div></footer>
+      <footer className="border-t border-line py-6"><div className="container-narrow flex flex-wrap items-center justify-between gap-3 text-[10px] text-muted"><span>WANYOIKE MARK EDWARDS · EXPERIENCE</span><Link href="/#top" className="hover:text-fg">{t("experience.backHome")} ↑</Link></div></footer>
     </main>
   );
 }
