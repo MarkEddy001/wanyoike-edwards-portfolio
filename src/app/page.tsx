@@ -124,7 +124,7 @@ function NetworkVisual() {
         <circle r="0.9" className="network-packet packet-secondary"><animateMotion dur="11s" begin="-5s" repeatCount="indefinite" path={route} /></circle>
       </svg>
       <div className="absolute bottom-4 left-4 right-4 z-20 flex flex-wrap justify-center gap-2">
-        {chips.map(([label, group]) => <button key={label} type="button" onClick={() => setSelectedSkill(group)} className={"rounded-[3px] border min-h-[36px] px-2.5 py-2 font-mono text-[9px] backdrop-blur-sm transition-colors " + (selectedSkill === group ? "border-teal bg-teal/20 text-white" : "border-white/20 bg-[#03100f]/85 text-white/80 hover:border-teal hover:text-white")}>{label}</button>)}
+        {chips.map(([label, group]) => <button key={label} type="button" aria-pressed={selectedSkill === group} aria-label={`${label} · ${localizedSkillGroups.find((item) => item.id === group)?.title ?? ui.selectedCapability}`} onClick={() => setSelectedSkill(group)} className={"rounded-[3px] border min-h-[36px] px-2.5 py-2 font-mono text-[9px] backdrop-blur-sm transition-colors " + (selectedSkill === group ? "border-teal bg-teal/20 text-white" : "border-white/20 bg-[#03100f]/85 text-white/80 hover:border-teal hover:text-white")}>{label}</button>)}
       </div>
       <div className="absolute bottom-[58px] left-4 z-10 font-mono text-[8px] uppercase tracking-[.12em] text-white/60">{ui.nodeHint}</div>
       {selected && <div className="skill-detail absolute left-4 right-4 top-14 z-20 max-w-[340px] rounded-[4px] border border-teal/40 bg-[#03100f]/95 p-4 text-white shadow-2xl backdrop-blur-md sm:left-auto sm:right-5 sm:top-14">
@@ -260,7 +260,7 @@ function TechConstellation() {
           const angle = (index / technologyItems.length) * Math.PI * 2 - Math.PI / 2;
           const x = 50 + Math.cos(angle) * 39;
           const y = 50 + Math.sin(angle) * 38;
-          return <button key={tech.name} type="button" onClick={() => setActive(index)} aria-pressed={active === index}
+          return <button key={tech.name} type="button" onClick={() => setActive(index)} aria-pressed={active === index} aria-label={`${tech.name} · ${ui.selectNode}`}
             className={"tech-orb absolute z-10 flex min-h-[34px] items-center justify-center rounded-full border px-3 font-mono text-[9px] shadow-sm transition-all duration-300 " + (active === index ? "tech-orb-active border-fg bg-bg text-fg" : "border-line-strong bg-bg/95 text-muted hover:-translate-y-1 hover:border-fg/50 hover:text-fg")}
             style={{ left: x + "%", top: y + "%", animationDelay: (index * -.31) + "s" }}>{tech.name}</button>;
         })}
@@ -315,7 +315,7 @@ function AgentPreview() {
       </div>}
       {mode === "network" && <div className="p-4">
         <div className="mb-4 text-[11px] text-white/50">{ui.networkSelect}</div>
-        <div className="grid gap-2 sm:grid-cols-3">{[["dns",extra.network[0][0],extra.network[0][1]],["dhcp",extra.network[1][0],extra.network[1][1]],["directory",extra.network[2][0],extra.network[2][1]]].map(([id,label,sub])=><button key={id} type="button" onClick={() => setNetworkFocus(id as typeof networkFocus)} className={"rounded border p-3 text-left transition-colors " + (networkFocus===id ? "border-[#70cdbb]/70 bg-[#70cdbb]/10" : "border-white/10 bg-white/[.025] hover:border-white/30")}><span className="block font-mono text-[11px] text-[#9be8d9]">{label}</span><span className="mt-1 block text-[10px] text-white/45">{sub}</span></button>)}</div>
+        <div className="grid gap-2 sm:grid-cols-3">{[["dns",extra.network[0][0],extra.network[0][1]],["dhcp",extra.network[1][0],extra.network[1][1]],["directory",extra.network[2][0],extra.network[2][1]]].map(([id,label,sub])=><button key={id} type="button" aria-pressed={networkFocus===id} aria-label={`${label}: ${sub}`} onClick={() => setNetworkFocus(id as typeof networkFocus)} className={"rounded border p-3 text-left transition-colors " + (networkFocus===id ? "border-[#70cdbb]/70 bg-[#70cdbb]/10" : "border-white/10 bg-white/[.025] hover:border-white/30")}><span className="block font-mono text-[11px] text-[#9be8d9]">{label}</span><span className="mt-1 block text-[10px] text-white/45">{sub}</span></button>)}</div>
         <div className="mt-4 rounded border border-white/10 bg-white/[.035] p-4"><div className="font-mono text-[9px] uppercase tracking-wider text-[#70cdbb]">{ui.serviceExplanation}</div><p className="mt-2 text-[12px] leading-6 text-white/75">{focusCopy[networkFocus]}</p><div className="mt-3 flex flex-wrap items-center gap-2 text-[9px] font-mono text-white/40"><span>{extra.networkFlow[0]}</span><span>→</span><span>{networkFocus==="dns" ? extra.networkFlow[1] : networkFocus==="dhcp" ? extra.networkFlow[2] : extra.networkFlow[3]}</span><span>→</span><span>{extra.networkFlow[4]}</span></div></div>
       </div>}
       <div className="border-t border-white/10 px-4 py-3 font-mono text-[9px] text-white/35">{ui.illustrativeFooter}</div>
@@ -461,14 +461,14 @@ export default function Home() {
         <div className={sectionClass}>
           <Reveal><SectionHeading eyebrow={layout.eyebrows[3]} title={t("section.timeline")} description={ui.timelineDescription} /></Reveal>
           <div className="mb-5 flex flex-wrap items-center gap-2">
-            {(["all","work","learning"] as const).map((f) => <button key={f} onClick={() => setTimelineFilter(f)} className={"rounded-full border px-3 py-1.5 font-mono text-[10px] uppercase tracking-wider transition-colors " + (timelineFilter === f ? "border-fg bg-fg text-bg" : "border-line text-muted hover:border-line-strong")}>{f === "all" ? t("timelineAll") : f === "work" ? t("timelineWork") : t("timelineLearning")}</button>)}
+            {(["all","work","learning"] as const).map((f) => <button key={f} type="button" aria-pressed={timelineFilter===f} onClick={() => setTimelineFilter(f)} className={"rounded-full border px-3 py-1.5 font-mono text-[10px] uppercase tracking-wider transition-colors " + (timelineFilter === f ? "border-fg bg-fg text-bg" : "border-line text-muted hover:border-line-strong")}>{f === "all" ? t("timelineAll") : f === "work" ? t("timelineWork") : t("timelineLearning")}</button>)}
           </div>
           <div className="rounded-[4px] border border-line bg-bg p-4 sm:p-6">
             <div className="mb-5 flex justify-between font-mono text-[9px] text-muted"><span>2021</span><span>2022</span><span>2023</span><span>2024</span><span>2025</span><span>2026</span></div>
             <div className="space-y-4">{filteredTimeline.map((item) => { const [, localizedShort] = dataCopy.timeline[item.id] ?? [item.role, item.short];
               const left = Math.max(0, ((item.start - 2021) / 5.95) * 100);
               const width = Math.max(item.end === item.start ? 1.5 : 2.5, ((item.end - item.start) / 5.95) * 100);
-              return <button key={item.id} onClick={() => setActiveTimeline(item.id)} className="group grid w-full grid-cols-[105px_1fr] items-center gap-3 text-left sm:grid-cols-[145px_1fr]">
+              return <button key={item.id} type="button" aria-pressed={activeTimeline===item.id} onClick={() => setActiveTimeline(item.id)} className="group grid w-full grid-cols-[105px_1fr] items-center gap-3 text-left sm:grid-cols-[145px_1fr]">
                 <span className={"truncate text-[10px] " + (activeTimeline === item.id ? "font-semibold text-fg" : "text-muted")}>{localizedShort}</span>
                 <span className="relative h-5 rounded-[2px] bg-elev-2"><span className={"absolute top-0 h-full rounded-[2px] transition-all " + (activeTimeline === item.id ? "bg-teal" : item.kind === "work" ? "bg-fg/45 group-hover:bg-fg/70" : "bg-accent/55 group-hover:bg-accent")} style={{left: left + "%", width: width + "%"}} /></span>
               </button>;
@@ -516,7 +516,7 @@ export default function Home() {
             <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
               {ciscoBadges.map((badge,i)=><Reveal key={badge.title} delay={i*35}>
                 <a href="https://www.credly.com/users/wanyoike-edwards" target="_blank" rel="noreferrer" className="group flex h-full gap-3 rounded-[5px] border border-line bg-bg p-4 transition-all duration-300 hover:-translate-y-1 hover:border-teal/50 hover:shadow-[0_12px_32px_rgba(20,184,166,.08)]">
-                  <img src={badge.image} alt={badge.title + " Cisco Credly badge"} loading="lazy" className="h-[76px] w-[76px] shrink-0 object-contain transition-transform duration-500 group-hover:rotate-[-4deg] group-hover:scale-105"/>
+                  <img src={badge.image} alt={badge.title + " · " + layout.credentialType} loading="lazy" className="h-[76px] w-[76px] shrink-0 object-contain transition-transform duration-500 group-hover:rotate-[-4deg] group-hover:scale-105"/>
                   <div className="min-w-0">
                     <h4 className="text-[12px] font-semibold leading-5">{badge.title}</h4>
                     <p className="mt-1 text-[10px] text-muted">{badge.issuer} · {layout.issuedLabel} {badge.issued}</p>
@@ -562,7 +562,7 @@ export default function Home() {
           <Reveal><SectionHeading eyebrow={layout.eyebrows[8]} title={t("section.research")} description={t("researchDescription")} /></Reveal>
           <div className="mb-5 flex flex-wrap items-center justify-between gap-3 border-y border-line py-3">
             <span className="font-mono text-[9px] uppercase tracking-[.14em] text-muted">{ui.researchFeed}</span>
-            <span className="inline-flex items-center gap-2 font-mono text-[9px] text-teal"><span className="h-1.5 w-1.5 rounded-full bg-teal"/> SOURCE-LINKED UPDATES</span>
+            <span className="inline-flex items-center gap-2 font-mono text-[9px] text-teal"><span className="h-1.5 w-1.5 rounded-full bg-teal"/> {ui.sourceLinkedUpdates}</span>
           </div>
           <div className="grid gap-3 md:grid-cols-2">
             {[
@@ -630,7 +630,7 @@ export default function Home() {
             <a href={"mailto:"+profile.email} aria-label={ui.sendEmail} title={ui.sendEmail} className="contact-social-icon"><Mail size={19}/></a>
             <a href={profile.linkedin} target="_blank" rel="noreferrer" aria-label={ui.visitLinkedIn} title={ui.visitLinkedIn} className="contact-social-icon"><Linkedin size={19}/></a>
             <a href={profile.github} target="_blank" rel="noreferrer" aria-label={ui.visitGitHub} title={ui.visitGitHub} className="contact-social-icon"><Github size={19}/></a>
-            <a href={"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(profile.location)} target="_blank" rel="noreferrer" aria-label={"Location: "+profile.location} title={profile.location} className="contact-social-icon"><MapPin size={19}/></a>
+            <a href={"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(profile.location)} target="_blank" rel="noreferrer" aria-label={layout.heroLocation} title={profile.location} className="contact-social-icon"><MapPin size={19}/></a>
           </div>
         </div>
       </section>
