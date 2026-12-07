@@ -103,7 +103,7 @@ export function Navbar() {
       }}
     >
       <nav className="relative mx-auto flex h-[52px] items-center justify-between px-5">
-        <a href="#top" aria-label={t("nav.work")} className="text-fg" onClick={() => setOpen(false)}>
+        <a href="#top" aria-label="Home" className="text-fg" onClick={() => setOpen(false)}>
           <Logo />
         </a>
 
@@ -141,11 +141,11 @@ export function Navbar() {
 
         {/* Right actions */}
         <div className="flex items-center gap-2">
-          <a href={profile.github} target="_blank" rel="noreferrer" aria-label={t("nav.work")} title="GitHub"
+          <a href={profile.github} target="_blank" rel="noreferrer" aria-label="Visit GitHub profile" title="GitHub"
             className="group grid h-10 w-10 place-items-center rounded-full border border-line text-fg/90 transition-all hover:-translate-y-0.5 hover:border-line-strong hover:bg-elev hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--teal)]">
             <Github size={18} strokeWidth={2.1} className="transition-transform duration-300 group-hover:scale-110"/>
           </a>
-          <a href={profile.linkedin} target="_blank" rel="noreferrer" aria-label={t("nav.work")} title="LinkedIn"
+          <a href={profile.linkedin} target="_blank" rel="noreferrer" aria-label="Visit LinkedIn profile" title="LinkedIn"
             className="group grid h-10 w-10 place-items-center rounded-full border border-line text-fg/90 transition-all hover:-translate-y-0.5 hover:border-line-strong hover:bg-elev hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--teal)]">
             <Linkedin size={18} className="transition-transform duration-300 group-hover:scale-110"/>
           </a>
