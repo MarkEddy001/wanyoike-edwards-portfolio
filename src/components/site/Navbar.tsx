@@ -103,7 +103,7 @@ export function Navbar() {
       }}
     >
       <nav className="relative mx-auto flex h-[52px] items-center justify-between px-5">
-        <a href="#top" aria-label="Home" className="text-fg" onClick={() => setOpen(false)}>
+        <a href="#top" aria-label={t("nav.work")} className="text-fg" onClick={() => setOpen(false)}>
           <Logo />
         </a>
 
@@ -116,7 +116,7 @@ export function Navbar() {
                 aria-current={activeHref === item.href ? (item.href.startsWith("#") ? "location" : "page") : undefined}
                 className={"site-nav-link block rounded-full px-4 py-1.5 text-[14.5px] text-fg/90 " + (activeHref === item.href ? "font-semibold" : "")}
               >
-                {item.label}
+                {label(item.label)}
               </a>
               {item.children && (
                 <div className="invisible absolute left-1/2 top-full z-10 -translate-x-1/2 pt-2 opacity-0 transition-[opacity,visibility,transform] duration-200 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
@@ -128,7 +128,7 @@ export function Navbar() {
                           download={c.download ? "" : undefined}
                           className="block whitespace-nowrap rounded-[4px] px-3 py-[7px] text-[14px] text-muted transition-colors hover:bg-elev-2 hover:text-fg"
                         >
-                          {c.label}
+                          {label(c.label)}
                         </a>
                       </li>
                     ))}
@@ -141,11 +141,11 @@ export function Navbar() {
 
         {/* Right actions */}
         <div className="flex items-center gap-2">
-          <a href={profile.github} target="_blank" rel="noreferrer" aria-label="Visit GitHub profile" title="GitHub"
+          <a href={profile.github} target="_blank" rel="noreferrer" aria-label={t("nav.work")} title="GitHub"
             className="group grid h-10 w-10 place-items-center rounded-full border border-line text-fg/90 transition-all hover:-translate-y-0.5 hover:border-line-strong hover:bg-elev hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--teal)]">
             <Github size={18} strokeWidth={2.1} className="transition-transform duration-300 group-hover:scale-110"/>
           </a>
-          <a href={profile.linkedin} target="_blank" rel="noreferrer" aria-label="Visit LinkedIn profile" title="LinkedIn"
+          <a href={profile.linkedin} target="_blank" rel="noreferrer" aria-label={t("nav.work")} title="LinkedIn"
             className="group grid h-10 w-10 place-items-center rounded-full border border-line text-fg/90 transition-all hover:-translate-y-0.5 hover:border-line-strong hover:bg-elev hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--teal)]">
             <Linkedin size={18} className="transition-transform duration-300 group-hover:scale-110"/>
           </a>
@@ -192,25 +192,25 @@ export function Navbar() {
       >
         <ul className="divide-y divide-line border-y border-line">
           {NAV.map((item) => (
-            <li key={item.label} className="py-3">
+            <li key={label(item.label)} className="py-3">
               <a
                 href={item.href}
                 onClick={() => setOpen(false)}
                 className="block text-[19px] text-fg"
               >
-                {item.label}
+                {label(item.label)}
               </a>
               {item.children && (
                 <ul className="mt-2 grid grid-cols-2 gap-x-4 gap-y-1.5">
                   {item.children.map((c) => (
-                    <li key={c.label}>
+                    <li key={label(c.label)}>
                       <a
                         href={c.href}
                         download={c.download ? "" : undefined}
                         onClick={() => setOpen(false)}
                         className="text-[15px] text-muted"
                       >
-                        {c.label}
+                        {label(c.label)}
                       </a>
                     </li>
                   ))}
