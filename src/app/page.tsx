@@ -393,7 +393,7 @@ export default function Home() {
       </section>
 
       <section id="work" className={sectionClass + " py-16 sm:py-20"}>
-        <Reveal><SectionHeading eyebrow="01 / SELECTED WORK" title={t("section.projects")} description="{t("projectsDescription")}" /></Reveal>
+        <Reveal><SectionHeading eyebrow="01 / SELECTED WORK" title={t("section.projects")} description={t("projectsDescription")} /></Reveal>
         <div className="grid gap-3">
           {projects.map((project, index) => <Reveal key={project.id} delay={index * 70}>
             <article className="group grid gap-5 rounded-[4px] border border-line bg-elev/55 p-4 transition-colors hover:bg-elev sm:grid-cols-[.78fr_1.22fr] sm:items-center sm:p-5">
@@ -409,7 +409,7 @@ export default function Home() {
                 <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2">
                   {project.href && <a className="link-accent text-[12px]" href={project.href} target={project.href.startsWith("/") ? undefined : "_blank"} rel={project.href.startsWith("/") ? undefined : "noreferrer"}>{project.hrefLabel || t("actionOpenProject")} <ArrowUpRight size={13}/></a>}
                   {project.demo && <a className="link-accent text-[12px]" href={project.demo} target="_blank" rel="noreferrer">{t("actionLiveDemo")} <ArrowUpRight size={13}/></a>}
-                  {project.repo && <a className="link-accent text-[12px]" href={project.repo} target="_blank" rel="noreferrer"><Github size={13}/> Source code <ArrowUpRight size={13}/></a>}
+                  {project.repo && <a className="link-accent text-[12px]" href={project.repo} target="_blank" rel="noreferrer"><Github size={13}/> {t("actionSourceCode")} <ArrowUpRight size={13}/></a>}
                   {project.presentation && <a className="link-accent text-[12px]" href={project.presentation} target="_blank" rel="noreferrer">{t("actionPresentation")} <ArrowUpRight size={13}/></a>}
                   {project.video && <a className="link-accent text-[12px]" href={project.video} target="_blank" rel="noreferrer">{t("actionDemoVideo")} <ArrowUpRight size={13}/></a>}
                 </div>
@@ -421,7 +421,7 @@ export default function Home() {
 
       <section id="capabilities" className="border-y border-line bg-elev/35 py-16 sm:py-20">
         <div className={sectionClass}>
-          <Reveal><SectionHeading eyebrow="02 / CAPABILITIES" title={t("section.capabilities")} description="{t("capabilitiesDescription")}" /></Reveal>
+          <Reveal><SectionHeading eyebrow="02 / CAPABILITIES" title={t("section.capabilities")} description={t("capabilitiesDescription")} /></Reveal>
           <div className="divide-y divide-line border-y border-line">
             {capabilities.map((item, i) => <Reveal key={i} delay={i * 35} className="grid gap-2 py-5 sm:grid-cols-[.65fr_1.35fr] sm:gap-8"><div className="flex items-start gap-3"><span className="font-mono text-[10px] text-teal">0{i+1}</span><h3 className="text-[14px] font-semibold">{item.title.join(" ")}</h3></div><p className="text-[13px] leading-6 text-muted">{item.body}</p></Reveal>)}
           </div>
@@ -543,7 +543,7 @@ export default function Home() {
 
       <section id="research" className="border-y border-line bg-elev/35 py-20 sm:py-24">
         <div className={sectionClass}>
-          <Reveal><SectionHeading eyebrow="08 / RESEARCH & INTELLIGENCE" title={t("section.research")} description="{t("researchDescription")}" /></Reveal>
+          <Reveal><SectionHeading eyebrow="08 / RESEARCH & INTELLIGENCE" title={t("section.research")} description={t("researchDescription")} /></Reveal>
           <div className="mb-5 flex flex-wrap items-center justify-between gap-3 border-y border-line py-3">
             <span className="font-mono text-[9px] uppercase tracking-[.14em] text-muted">Editorial feed / verified sources</span>
             <span className="inline-flex items-center gap-2 font-mono text-[9px] text-teal"><span className="h-1.5 w-1.5 rounded-full bg-teal"/> SOURCE-LINKED UPDATES</span>
