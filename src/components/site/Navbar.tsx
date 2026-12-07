@@ -103,7 +103,7 @@ export function Navbar() {
       }}
     >
       <nav className="relative mx-auto flex h-[52px] items-center justify-between px-5">
-        <a href="#top" aria-label="Home" className="text-fg" onClick={() => setOpen(false)}>
+        <a href="#top" aria-label={t("nav.home")} className="text-fg" onClick={() => setOpen(false)}>
           <Logo />
         </a>
 
@@ -141,15 +141,15 @@ export function Navbar() {
 
         {/* Right actions */}
         <div className="flex items-center gap-2">
-          <a href={profile.github} target="_blank" rel="noreferrer" aria-label="Visit GitHub profile" title="GitHub"
+          <a href={profile.github} target="_blank" rel="noreferrer" aria-label={t("nav.visitGithub")} title={t("nav.visitGithub")}
             className="group grid h-10 w-10 place-items-center rounded-full border border-line text-fg/90 transition-all hover:-translate-y-0.5 hover:border-line-strong hover:bg-elev hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--teal)]">
             <Github size={18} strokeWidth={2.1} className="transition-transform duration-300 group-hover:scale-110"/>
           </a>
-          <a href={profile.linkedin} target="_blank" rel="noreferrer" aria-label="Visit LinkedIn profile" title="LinkedIn"
+          <a href={profile.linkedin} target="_blank" rel="noreferrer" aria-label={t("nav.visitLinkedIn")} title={t("nav.visitLinkedIn")}
             className="group grid h-10 w-10 place-items-center rounded-full border border-line text-fg/90 transition-all hover:-translate-y-0.5 hover:border-line-strong hover:bg-elev hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--teal)]">
             <Linkedin size={18} className="transition-transform duration-300 group-hover:scale-110"/>
           </a>
-          <a href="#contact" aria-label="Go to contact section" title="Contact"
+          <a href="#contact" aria-label={t("nav.contactSection")} title={t("nav.contactSection")}
             className="grid h-10 w-10 place-items-center rounded-full border border-line text-fg/90 transition-all hover:-translate-y-0.5 hover:border-line-strong hover:bg-elev hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--teal)]">
             <Mail size={18}/>
           </a>
@@ -162,7 +162,7 @@ export function Navbar() {
           </a>
           <button
             type="button"
-            aria-label={open ? "Close menu" : "Open menu"}
+            aria-label={open ? t("nav.closeMenu") : t("nav.openMenu")}
             aria-expanded={open}
             onClick={() => setOpen((v) => !v)}
             className="relative grid h-9 w-9 place-items-center lg:hidden"
@@ -228,11 +228,11 @@ export function Navbar() {
             {t("nav.downloadCv")}
           </a>
           <div className="flex items-center justify-center gap-3 pt-2">
-            <a href="#contact" onClick={() => setOpen(false)} aria-label="Go to contact section" title="Contact"
+            <a href="#contact" onClick={() => setOpen(false)} aria-label={t("nav.contactSection")} title={t("nav.contactSection")}
               className="grid h-11 w-11 place-items-center rounded-full border border-line text-fg transition-colors hover:bg-elev focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--teal)]"><Mail size={19}/></a>
-            <a href={profile.github} target="_blank" rel="noreferrer" onClick={() => setOpen(false)} aria-label="Visit GitHub profile" title="GitHub"
+            <a href={profile.github} target="_blank" rel="noreferrer" onClick={() => setOpen(false)} aria-label={t("nav.visitGithub")} title={t("nav.visitGithub")}
               className="grid h-11 w-11 place-items-center rounded-full border border-line text-fg transition-colors hover:bg-elev focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--teal)]"><Github size={19}/></a>
-            <a href={profile.linkedin} target="_blank" rel="noreferrer" onClick={() => setOpen(false)} aria-label="Visit LinkedIn profile" title="LinkedIn"
+            <a href={profile.linkedin} target="_blank" rel="noreferrer" onClick={() => setOpen(false)} aria-label={t("nav.visitLinkedIn")} title={t("nav.visitLinkedIn")}
               className="grid h-11 w-11 place-items-center rounded-full border border-line text-fg transition-colors hover:bg-elev focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--teal)]"><Linkedin size={19}/></a>
           </div>
         </div>
