@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useState, type TransitionEvent } from "react";
+import { useLanguage } from "@/components/i18n/LanguageProvider";
+import { getHomeShowcaseCopy } from "@/components/i18n/home-showcase-content";
 import {
   ChevronLeft,
   ChevronRight,
@@ -92,6 +94,8 @@ const platformGroups = [
 ] as const;
 
 export function LogoFlipShowcase() {
+  const { locale } = useLanguage();
+  const copy = getHomeShowcaseCopy(locale);
   const [activeFace, setActiveFace] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
   const [motionAllowed, setMotionAllowed] = useState(false);
@@ -155,24 +159,24 @@ export function LogoFlipShowcase() {
       <div className="container-narrow">
         <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p className="font-mono text-[10px] uppercase tracking-[.14em] text-muted">TOOLS / TECHNOLOGY / PLATFORMS</p>
+            <p className="font-mono text-[10px] uppercase tracking-[.14em] text-muted">{copy.eyebrow}</p>
             <h2 id="platform-showcase-title" className="mt-2 font-display text-[clamp(1.55rem,4vw,2.25rem)] leading-tight tracking-[-.04em] text-fg">
-              Technologies behind the work.
+              {copy.title}
             </h2>
             <p className="mt-2 max-w-[590px] text-[12px] leading-6 text-muted">
-              Eighteen technologies across application development, infrastructure, systems and automation.
+              {copy.description}
             </p>
           </div>
           <div className="flex items-center justify-between gap-3 sm:justify-end">
             <span className="font-mono text-[9px] uppercase tracking-wider text-subtle">
-              {motionAllowed ? (isPaused ? "AUTO-FLIP PAUSED" : "AUTO-FLIPPING · 4.5 SEC / FACE") : "MANUAL FLIP"}
+              {motionAllowed ? (isPaused ? copy.autoPaused : copy.autoFlipping) : copy.manualFlip}
             </span>
             <button
               type="button"
               className="showcase-control"
               onClick={() => setIsPaused((paused) => !paused)}
-              aria-label={isPaused ? "Resume technology showcase flipping" : "Pause technology showcase flipping"}
-              title={isPaused ? "Resume flipping" : "Pause flipping"}
+              aria-label={isPaused ? copy.resume : copy.pause}
+              title={isPaused ? copy.resumeTitle : copy.pauseTitle}
               disabled={!motionAllowed}
             >
               {isPaused || !motionAllowed ? <Play size={14} /> : <Pause size={14} />}
@@ -182,10 +186,10 @@ export function LogoFlipShowcase() {
 
         <div className="mb-3 flex items-center justify-between gap-3">
           <div>
-            <p className="font-mono text-[9px] uppercase tracking-[.13em] text-muted">{activeGroup.label}</p>
+            <p className="font-mono text-[9px] uppercase tracking-[.13em] text-muted">{copy.groupLabels[activeFace] ?? activeGroup.label}</p>
             <span className="font-mono text-[9px] text-subtle">{activeGroup.range} / 18</span>
           </div>
-          <div className="flex items-center gap-1.5" aria-label={`Technology group ${activeFace + 1} of 3`}>
+          <div className="flex items-center gap-1.5" aria-label={`${copy.groupAria} ${activeFace + 1} of 3`}>
             {platformGroups.map((group, index) => (
               <span
                 key={group.label}
@@ -226,20 +230,20 @@ export function LogoFlipShowcase() {
 
         <div className="mt-4 flex items-center justify-between gap-3">
           <p className="text-[10px] leading-5 text-muted">
-            {motionAllowed ? "Each complete set flips as one panel. Pause or browse the groups at any time." : "Automatic flipping is off because reduced motion is enabled. Browse the groups manually."}
+            {motionAllowed ? copy.pauseHint : copy.reducedMotionHint}
           </p>
           <div className="flex shrink-0 items-center gap-1.5">
-            <button type="button" className="showcase-control" onClick={showPreviousFace} disabled={isFlipping} aria-label="Previous technology group" title="Previous group">
+            <button type="button" className="showcase-control" onClick={showPreviousFace} disabled={isFlipping} aria-label={copy.previous} title={copy.previous}>
               <ChevronLeft size={15} />
             </button>
-            <button type="button" className="showcase-control" onClick={showNextFace} disabled={isFlipping} aria-label="Next technology group" title="Next group">
+            <button type="button" className="showcase-control" onClick={showNextFace} disabled={isFlipping} aria-label={copy.next} title={copy.next}>
               <ChevronRight size={15} />
             </button>
           </div>
         </div>
 
         <p className="mt-3 text-[10px] leading-5 text-muted">
-          A selection of technologies represented across my projects, learning and professional experience—not a list of client endorsements or formal vendor partnerships.
+          {copy.disclaimer}
         </p>
       </div>
     </section>
