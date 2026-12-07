@@ -321,6 +321,7 @@ function SectionHeading({ eyebrow, title, description }: { eyebrow: string; titl
 export default function Home() {
   const { t, locale } = useLanguage();
   const dataCopy = getHomeDataCopy(locale);
+  const ui = getHomeUiCopy(locale);
   const [contactStatus, setContactStatus] = useState("");
   const [timelineFilter, setTimelineFilter] = useState<"all" | "work" | "learning">("all");
   const [activeTimeline, setActiveTimeline] = useState("nssf");
@@ -438,7 +439,7 @@ export default function Home() {
       </section>
 
       <section id="impact" className={sectionClass + " py-16 sm:py-20"}>
-        <Reveal><SectionHeading eyebrow="03 / SELECTED IMPACT" title={t("section.impact")} description="A few concrete outcomes and scale indicators drawn from the roles and projects documented in my CV." /></Reveal>
+        <Reveal><SectionHeading eyebrow="03 / SELECTED IMPACT" title={t("section.impact")} description={ui.impactDescription} /></Reveal>
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {impact.map((row, index) => <ImpactMetric key={row.label} row={{ ...row, label: dataCopy.impact[index]?.[0] ?? row.label, sub: dataCopy.impact[index]?.[1] ?? row.sub, resultNote: row.resultNote && locale !== "en" ? (locale === "zh-CN" ? "区域站点" : locale === "ja" ? "地域拠点" : locale === "ar" ? "موقع إقليمي" : locale === "es" ? "sede regional" : locale === "fr" ? "site régional" : locale === "pt" ? "local regional" : locale === "ko" ? "지역 거점" : locale === "de" ? "regionaler Standort" : locale === "hi" ? "क्षेत्रीय साइट" : "sede regionale") : row.resultNote }} />)}
         </div>
@@ -447,7 +448,7 @@ export default function Home() {
 
       <section id="timeline" className="border-y border-line bg-elev/35 py-16 sm:py-20">
         <div className={sectionClass}>
-          <Reveal><SectionHeading eyebrow="04 / CAREER TIMELINE" title={t("section.timeline")} description="Select a milestone to see the role or learning experience behind it." /></Reveal>
+          <Reveal><SectionHeading eyebrow="04 / CAREER TIMELINE" title={t("section.timeline")} description={ui.timelineDescription} /></Reveal>
           <div className="mb-5 flex flex-wrap items-center gap-2">
             {(["all","work","learning"] as const).map((f) => <button key={f} onClick={() => setTimelineFilter(f)} className={"rounded-full border px-3 py-1.5 font-mono text-[10px] uppercase tracking-wider transition-colors " + (timelineFilter === f ? "border-fg bg-fg text-bg" : "border-line text-muted hover:border-line-strong")}>{f === "all" ? t("timelineAll") : f === "work" ? t("timelineWork") : t("timelineLearning")}</button>)}
           </div>
@@ -470,7 +471,7 @@ export default function Home() {
       </section>
 
       <section id="stack" className={sectionClass + " py-16 sm:py-20"}>
-        <Reveal><SectionHeading eyebrow="05 / ACROSS THE STACK" title={t("section.stack")} description="I enjoy working between the layers: building interfaces, integrating services, supporting infrastructure and making systems usable." /></Reveal>
+        <Reveal><SectionHeading eyebrow="05 / ACROSS THE STACK" title={t("section.stack")} description={ui.stackDescription} /></Reveal>
         <TechConstellation />
         <div className="mt-6 grid gap-3 sm:grid-cols-2">
           {[
@@ -484,7 +485,7 @@ export default function Home() {
 
       <section id="experience" className="border-y border-line bg-elev/35 py-16 sm:py-20">
         <div className={sectionClass}>
-          <Reveal><SectionHeading eyebrow="06 / EXPERIENCE" title={t("section.experience")} description="From enterprise IT support and registration operations to SAP workflows and independent software development. Explore the responsibilities, systems and technical context behind each role." /></Reveal>
+          <Reveal><SectionHeading eyebrow="06 / EXPERIENCE" title={t("section.experience")} description={ui.experienceDescription} /></Reveal>
           <div className="grid gap-3 sm:grid-cols-2">
             {experience.map((role,i)=>{ const [localizedTitle, localizedBullet] = dataCopy.experience[role.id] ?? [role.title, role.bullets[0]]; return <Reveal key={role.id} delay={i*45}><article className="h-full rounded-[4px] border border-line bg-bg p-5 transition-all duration-300 hover:-translate-y-1 hover:border-teal/40"><div className="font-mono text-[9px] uppercase tracking-wider text-teal">{role.period}</div><h3 className="mt-2 text-[15px] font-semibold">{localizedTitle}</h3><p className="mt-1 text-[11px] text-muted">{role.org} · {role.place}</p><p className="mt-4 text-[11px] leading-5 text-muted">{localizedBullet}</p><span className="mt-4 inline-flex items-center gap-1 text-[10px] text-teal">{t("actionExploreRole")} <ArrowUpRight size={12}/></span></article></Reveal>; })}
           </div>
@@ -493,13 +494,13 @@ export default function Home() {
       </section>
 
       <section id="foundation" className={sectionClass + " py-16 sm:py-20"}>
-        <Reveal><SectionHeading eyebrow="07 / FOUNDATION" title={t("section.foundation")} description="Formal training and focused learning have supported a career that moves between software, infrastructure and service delivery." /></Reveal>
+        <Reveal><SectionHeading eyebrow="07 / FOUNDATION" title={t("section.foundation")} description={ui.foundationDescription} /></Reveal>
         <div className="grid gap-8 md:grid-cols-2">
-          <div><div className="mb-4 flex items-center gap-2"><GraduationCap size={16} className="text-teal"/><h3 className="text-[13px] font-semibold">Education</h3></div><div className="space-y-3">{education.map((e,i)=>{ const [title,detail] = dataCopy.education[i] ?? [e.title,e.detail]; return <div key={e.title} className="border-l border-line-strong pl-4"><div className={mono}>{e.date}</div><h4 className="mt-1 text-[13px] font-semibold">{title}</h4><p className="mt-1 text-[11px] text-muted">{e.org}</p><p className="mt-2 text-[11px] leading-5 text-muted">{detail}</p></div>; })}</div></div>
+          <div><div className="mb-4 flex items-center gap-2"><GraduationCap size={16} className="text-teal"/><h3 className="text-[13px] font-semibold">{ui.education}</h3></div><div className="space-y-3">{education.map((e,i)=>{ const [title,detail] = dataCopy.education[i] ?? [e.title,e.detail]; return <div key={e.title} className="border-l border-line-strong pl-4"><div className={mono}>{e.date}</div><h4 className="mt-1 text-[13px] font-semibold">{title}</h4><p className="mt-1 text-[11px] text-muted">{e.org}</p><p className="mt-2 text-[11px] leading-5 text-muted">{detail}</p></div>; })}</div></div>
           <div className="md:col-span-2">
             <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-              <div className="flex items-center gap-2"><ShieldCheck size={16} className="text-teal"/><h3 className="text-[13px] font-semibold">Cisco cybersecurity badges</h3><span className="font-mono text-[9px] text-muted">05 CREDENTIALS</span></div>
-              <a href="https://www.credly.com/users/wanyoike-edwards" target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 font-mono text-[9px] uppercase tracking-wider text-teal hover:text-fg">View Credly profile <ArrowUpRight size={12}/></a>
+              <div className="flex items-center gap-2"><ShieldCheck size={16} className="text-teal"/><h3 className="text-[13px] font-semibold">{ui.ciscoBadges}</h3><span className="font-mono text-[9px] text-muted">05 CREDENTIALS</span></div>
+              <a href="https://www.credly.com/users/wanyoike-edwards" target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 font-mono text-[9px] uppercase tracking-wider text-teal hover:text-fg">{ui.viewCredly} <ArrowUpRight size={12}/></a>
             </div>
             <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
               {ciscoBadges.map((badge,i)=><Reveal key={badge.title} delay={i*35}>
@@ -516,19 +517,19 @@ export default function Home() {
               </Reveal>)}
             </div>
             <div className="mt-7 border-t border-line pt-5">
-              <h3 className="mb-3 text-[12px] font-semibold">Additional programmes</h3>
+              <h3 className="mb-3 text-[12px] font-semibold">{ui.additionalProgrammes}</h3>
               <div className="grid gap-3 sm:grid-cols-2">
                 {certifications.map((c,i)=>{ const [title,detail] = dataCopy.certifications[i] ?? [c.title,c.detail]; return <div key={c.title} className="rounded-[4px] border border-line bg-bg p-4"><h4 className="text-[12px] font-semibold">{title}</h4><p className="mt-1 text-[10px] text-muted">{c.org}</p><p className="mt-2 text-[11px] leading-5 text-muted">{detail}</p></div>; })}
               </div>
             </div>
           </div>
         </div>
-        <div className="mt-10 border-t border-line pt-6"><div className={mono}>AREAS I WANT TO BUILD IN</div><div className="mt-3 flex flex-wrap gap-2">{interests.map((x,i)=><span key={x} className="rounded-full border border-line px-3 py-1.5 text-[11px] text-muted">{dataCopy.interests[i] ?? x}</span>)}</div></div>
+        <div className="mt-10 border-t border-line pt-6"><div className={mono}>{ui.areasToBuild}</div><div className="mt-3 flex flex-wrap gap-2">{interests.map((x,i)=><span key={x} className="rounded-full border border-line px-3 py-1.5 text-[11px] text-muted">{dataCopy.interests[i] ?? x}</span>)}</div></div>
       </section>
 
       <section className="border-y border-line bg-elev/35 py-16 sm:py-20">
         <div className={sectionClass}>
-          <Reveal><SectionHeading eyebrow="08 / BEYOND THE CODE" title={t("section.beyondCode")} description="The questions and technologies I keep exploring beyond day-to-day delivery—from intelligent systems to cryptography and decentralized software." /></Reveal>
+          <Reveal><SectionHeading eyebrow="08 / BEYOND THE CODE" title={t("section.beyondCode")} description={ui.beyondCodeDescription} /></Reveal>
           <div className="mb-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {[
               {icon:Bot,title:"AI, AGI & intelligent agents",desc:"Reasoning systems, agent workflows, model evaluation, human oversight and the open research questions around general intelligence.",tags:["LLMs","AI agents","Evaluation"]},
@@ -554,7 +555,7 @@ export default function Home() {
         <div className={sectionClass}>
           <Reveal><SectionHeading eyebrow="08 / RESEARCH & INTELLIGENCE" title={t("section.research")} description={t("researchDescription")} /></Reveal>
           <div className="mb-5 flex flex-wrap items-center justify-between gap-3 border-y border-line py-3">
-            <span className="font-mono text-[9px] uppercase tracking-[.14em] text-muted">Editorial feed / verified sources</span>
+            <span className="font-mono text-[9px] uppercase tracking-[.14em] text-muted">{ui.researchFeed}</span>
             <span className="inline-flex items-center gap-2 font-mono text-[9px] text-teal"><span className="h-1.5 w-1.5 rounded-full bg-teal"/> SOURCE-LINKED UPDATES</span>
           </div>
           <div className="grid gap-3 md:grid-cols-2">
@@ -600,7 +601,7 @@ export default function Home() {
             <aside className={"contact-companion flex min-h-[260px] flex-col items-center justify-center rounded-[5px] border border-line bg-bg px-5 py-7 text-center " + (contactFocused ? "is-focused " : "") + (contactMessage.trim() ? "has-message" : "")} aria-live="polite">
               <div className="contact-art relative flex h-[190px] w-full max-w-[290px] items-center justify-center">
                 <div className="contact-art-halo" aria-hidden="true"/>
-                <svg viewBox="0 0 280 190" role="img" aria-label="An illustrated envelope and paper plane representing a message being sent" className="relative z-10 h-full w-full overflow-visible">
+                <svg viewBox="0 0 280 190" role="img" aria-label={ui.contactArtAlt} className="relative z-10 h-full w-full overflow-visible">
                   <path className="contact-flight-path" d="M28 42 C76 4 198 4 244 56 C273 90 234 146 185 145" fill="none" stroke="currentColor" strokeWidth="1.2" strokeDasharray="3 6" opacity=".35"/>
                   <g className="contact-plane"><path d="M198 39 L254 18 L233 72 L220 52 Z" fill="var(--bg-elev-2)" stroke="var(--fg-muted)" strokeWidth="1.4" strokeLinejoin="round"/><path d="M220 52 L254 18" fill="none" stroke="var(--fg-muted)" strokeWidth="1.2"/><path d="M220 52 L218 66 L229 58" fill="none" stroke="var(--fg-muted)" strokeWidth="1.2" strokeLinejoin="round"/></g>
                   <g className="contact-envelope">
@@ -619,10 +620,10 @@ export default function Home() {
               <p className="mt-2 max-w-[270px] text-[13px] leading-6 text-muted">{contactMessage.trim() ? t("contactPreviewAdd") : t("contactPreviewSmall")}</p>
             </aside>
           </div>
-          <div className="mt-8 flex flex-wrap items-center gap-1.5 border-t border-line pt-5 sm:gap-2" aria-label="Contact and profile links">
-            <a href={"mailto:"+profile.email} aria-label="Send email" title="Email" className="contact-social-icon"><Mail size={19}/></a>
-            <a href={profile.linkedin} target="_blank" rel="noreferrer" aria-label="Visit LinkedIn profile" title="LinkedIn" className="contact-social-icon"><Linkedin size={19}/></a>
-            <a href={profile.github} target="_blank" rel="noreferrer" aria-label="Visit GitHub profile" title="GitHub" className="contact-social-icon"><Github size={19}/></a>
+          <div className="mt-8 flex flex-wrap items-center gap-1.5 border-t border-line pt-5 sm:gap-2" aria-label={ui.contactLinks}>
+            <a href={"mailto:"+profile.email} aria-label={ui.sendEmail} title={ui.sendEmail} className="contact-social-icon"><Mail size={19}/></a>
+            <a href={profile.linkedin} target="_blank" rel="noreferrer" aria-label={ui.visitLinkedIn} title={ui.visitLinkedIn} className="contact-social-icon"><Linkedin size={19}/></a>
+            <a href={profile.github} target="_blank" rel="noreferrer" aria-label={ui.visitGitHub} title={ui.visitGitHub} className="contact-social-icon"><Github size={19}/></a>
             <a href={"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(profile.location)} target="_blank" rel="noreferrer" aria-label={"Location: "+profile.location} title={profile.location} className="contact-social-icon"><MapPin size={19}/></a>
           </div>
         </div>
