@@ -7,7 +7,7 @@ export const supportedLanguages = [
   { code: "en", label: "English", native: "English" },
   { code: "zh-CN", label: "Simplified Chinese", native: "简体中文" },
   { code: "ja", label: "Japanese", native: "日本語" },
-  { code: "zh-TW", label: "Traditional Chinese", native: "繁體中文" },
+  { code: "ar", label: "Arabic", native: "العربية" },
   { code: "es", label: "Spanish", native: "Español" },
   { code: "fr", label: "French", native: "Français" },
   { code: "pt", label: "Portuguese", native: "Português" },
@@ -59,14 +59,18 @@ const dictionaries: Partial<Record<Locale, Partial<Record<MessageKey, string>>>>
     "contact.yourName":"お名前","contact.email":"メールアドレス","contact.message":"メッセージ","contact.prepare":"メッセージを準備","contact.mailHint":"メールアプリで送信内容を開きます。",
     "footer.descriptor":"ソフトウェア · システム · 自動化"
   },
-  "zh-TW": {
-    "nav.work":"作品","nav.capabilities":"專業能力","nav.experience":"工作經歷","nav.impact":"成果","nav.research":"研究","nav.credentials":"資歷","nav.resume":"履歷",
-    "nav.selectedProjects":"精選專案","nav.timeline":"經歷時間軸","nav.aiAutomation":"人工智慧與自動化","nav.infrastructure":"基礎架構","nav.enterpriseSystems":"企業系統","nav.acrossStack":"全端技術",
-    "nav.aiSoftwareCv":"人工智慧與軟體履歷","nav.ictSupportCv":"資訊通信技術支援履歷","nav.downloadCv":"下載履歷",
-    "controls.language":"選擇語言","controls.backToTop":"回到頂端","controls.goToBottom":"前往底部",
-    "home.startConversation":"開始交流","home.exploreExperience":"查看工作經歷","home.haveSystem":"有需要改善的系統嗎？",
-    "contact.yourName":"您的姓名","contact.email":"電子郵件地址","contact.message":"您的訊息","contact.prepare":"準備訊息","contact.mailHint":"將在您的電子郵件應用程式中開啟已填寫的訊息。",
-    "footer.descriptor":"軟體 · 系統 · 自動化"
+  ar: {
+    "nav.work":"المشاريع","nav.capabilities":"المهارات","nav.experience":"الخبرة","nav.impact":"الإنجازات","nav.research":"البحث","nav.credentials":"المؤهلات","nav.resume":"السيرة الذاتية",
+    "nav.selectedProjects":"مشاريع مختارة","nav.timeline":"المسار المهني","nav.aiAutomation":"الذكاء الاصطناعي والأتمتة","nav.infrastructure":"البنية التحتية","nav.enterpriseSystems":"أنظمة المؤسسات","nav.acrossStack":"عبر التقنيات",
+    "nav.aiSoftwareCv":"السيرة الذاتية للذكاء الاصطناعي والبرمجيات","nav.ictSupportCv":"السيرة الذاتية لدعم تقنية المعلومات","nav.downloadCv":"تنزيل السيرة الذاتية",
+    "controls.language":"اختر اللغة","controls.backToTop":"العودة إلى الأعلى","controls.goToBottom":"الانتقال إلى الأسفل",
+    "home.startConversation":"ابدأ محادثة","home.exploreExperience":"استكشف الخبرة","home.haveSystem":"هل لديك نظام يحتاج إلى تحسين؟",
+    "contact.yourName":"اسمك","contact.email":"البريد الإلكتروني","contact.message":"رسالتك","contact.prepare":"إعداد الرسالة","contact.mailHint":"يفتح تطبيق البريد الإلكتروني مع رسالة جاهزة للإرسال.",
+    "footer.descriptor":"البرمجيات · الأنظمة · الأتمتة"
+  },
+  ar: {
+    "home.tagline":"أحوّل التحديات التشغيلية المعقدة إلى برمجيات موثوقة وأتمتة ذكية وأنظمة مرنة، مع التركيز على الأشخاص الذين يعتمدون عليها.",
+    "section.projects":"مشاريع صُممت لحل مشكلات واقعية","section.capabilities":"قدرات في تطوير البرمجيات والأنظمة المحيطة بها","section.impact":"الأدلة أهم من الأوصاف","section.timeline":"مسار مهني يجمع بين الدعم والأنظمة والبرمجيات","section.stack":"تزداد قيمة التقنية عندما تربط بين العناصر","section.experience":"خبرة تشمل الأشخاص والمنصات والبنية التحتية","section.foundation":"التعلّم والمؤهلات والاتجاه المهني","section.beyondCode":"مطور عملي وفضولي","section.research":"بحث يستند إلى مصادر أولية"
   },
   es: {
     "nav.work":"Proyectos","nav.capabilities":"Competencias","nav.experience":"Experiencia","nav.impact":"Resultados","nav.research":"Investigación","nav.credentials":"Credenciales","nav.resume":"Currículum",
@@ -142,10 +146,6 @@ const extendedTranslations: Partial<Record<Locale, Partial<Record<MessageKey, st
     "home.tagline":"複雑な業務課題を、信頼できるソフトウェア、インテリジェントな自動化、そして利用する人々を中心に考えた堅牢なシステムへと変えていきます。",
     "section.projects":"実際の課題を解決するためのプロジェクト","section.capabilities":"ソフトウェアと周辺システムを支えるスキル","section.impact":"形容詞ではなく成果で示す","section.timeline":"サポート、システム、ソフトウェアを横断する歩み","section.stack":"技術はつながることで価値を生む","section.experience":"人・プラットフォーム・インフラにまたがる経験","section.foundation":"学習、資格、これからの方向性","section.beyondCode":"実践的で好奇心旺盛な開発者","section.research":"一次情報に基づくリサーチ"
   },
-  "zh-TW": {
-    "home.tagline":"我將複雜的營運挑戰轉化為可靠的軟體、智慧自動化與穩健系統，並以依賴這些系統的人為核心。",
-    "section.projects":"為解決實際問題而打造的專案","section.capabilities":"面向軟體及周邊系統的能力","section.impact":"以成果而非形容詞說話","section.timeline":"從支援、系統到軟體的職涯路徑","section.stack":"技術在連結中發揮價值","section.experience":"跨越人員、平台與基礎架構的經驗","section.foundation":"學習、資歷與發展方向","section.beyondCode":"務實且充滿好奇心的建構者","section.research":"以第一手來源為基礎的研究"
-  },
   es: {
     "home.tagline":"Convierto desafíos operativos complejos en software fiable, automatización inteligente y sistemas resilientes, centrados en las personas que dependen de ellos.",
     "section.projects":"Proyectos creados para resolver problemas reales","section.capabilities":"Capacidades para el software y los sistemas que lo rodean","section.impact":"Resultados por encima de los adjetivos","section.timeline":"Un recorrido entre soporte, sistemas y software","section.stack":"La tecnología aporta valor cuando conecta","section.experience":"Experiencia con personas, plataformas e infraestructura","section.foundation":"Aprendizaje, credenciales y dirección","section.beyondCode":"Un creador práctico y curioso","section.research":"Investigación basada en fuentes primarias"
@@ -194,6 +194,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     document.documentElement.lang = locale;
+    document.documentElement.dir = locale === "ar" ? "rtl" : "ltr";
     window.localStorage.setItem("portfolio-locale", locale);
   }, [locale]);
 
