@@ -3,6 +3,12 @@ import { readFileSync } from "node:fs";
 const read = (path) => readFileSync(new URL(path, import.meta.url), "utf8");
 const provider = read("../src/components/i18n/LanguageProvider.tsx");
 const home = read("../src/components/i18n/home-content.ts");
+const homeData = read("../src/components/i18n/home-data-content.ts");
+const homeUi = read("../src/components/i18n/home-ui-content.ts");
+const homeExtra = read("../src/components/i18n/home-extra-content.ts");
+const homeLayout = read("../src/components/i18n/home-layout-content.ts");
+const homeShowcase = read("../src/components/i18n/home-showcase-content.ts");
+const homeControls = read("../src/components/i18n/home-controls-content.ts");
 
 function objectEnd(source, open) {
   let depth = 0;
@@ -47,6 +53,14 @@ const englishCore = keysOf(objectAfter(provider, "const en: Record<CoreMessageKe
 const dictionaries = objectAfter(provider, "const dictionaries:");
 const extended = objectAfter(provider, "const extendedTranslations:");
 const homeTranslations = objectAfter(home, "export const homeContentTranslations");
+const homepageModules = [
+  ["home data", homeData],
+  ["home interface", homeUi],
+  ["home extra content", homeExtra],
+  ["home layout", homeLayout],
+  ["technology showcase", homeShowcase],
+  ["floating controls", homeControls],
+];
 const englishHome = keysOf(localeObject(homeTranslations, "en") ?? "");
 
 const failures = [];
@@ -59,8 +73,14 @@ for (const locale of languages) {
   const missingCore = [...englishCore].filter((key) => !coreKeys.has(key));
   const localeHome = keysOf(localeObject(homeTranslations, locale) ?? "");
   const missingHome = [...englishHome].filter((key) => !localeHome.has(key));
-  if (missingCore.length || missingHome.length) {
-    failures.push({ locale, missingCore, missingHome });
+  const missingHomepage = homepageModules.flatMap(([name, source]) => {
+    const english = keysOf(objectAfter(source, "const en:"));
+    const translated = keysOf(localeObject(objectAfter(source, "const translations:"), locale) ?? "");
+    const missing = [...english].filter((key) => !translated.has(key));
+    return missing.length ? [{ module: name, missing }] : [];
+  });
+  if (missingCore.length || missingHome.length || missingHomepage.length) {
+    failures.push({ locale, missingCore, missingHome, missingHomepage });
   }
 }
 
@@ -72,4 +92,4 @@ if (failures.length) {
   console.error(JSON.stringify(failures, null, 2));
   process.exit(1);
 }
-console.log("Translation dictionaries are complete: " + languages.length + " locales, " + englishCore.size + " core keys and " + englishHome.size + " home-content keys.");
+console.log("Translation dictionaries are complete: " + languages.length + " locales, " + englishCore.size + " core keys, " + englishHome.size + " shared home keys and " + homepageModules.length + " complete homepage content modules.");
