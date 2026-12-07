@@ -29,7 +29,9 @@ export type MessageKey = HomeContentKey |
   | "footer.descriptor"
   | "home.tagline" | "section.projects" | "section.capabilities" | "section.impact" | "section.timeline" | "section.stack" | "section.experience" | "section.foundation" | "section.beyondCode" | "section.research";
 
-const en: Record<MessageKey, string> = {
+type CoreMessageKey = Exclude<MessageKey, HomeContentKey>;
+
+const en: Record<CoreMessageKey, string> = {
   "nav.work":"Work","nav.capabilities":"Capabilities","nav.experience":"Experience","nav.impact":"Impact","nav.research":"Research","nav.credentials":"Credentials","nav.resume":"Resume",
   "nav.selectedProjects":"Selected projects","nav.timeline":"Timeline","nav.aiAutomation":"AI & automation","nav.infrastructure":"Infrastructure","nav.enterpriseSystems":"Enterprise systems","nav.acrossStack":"Across the stack",
   "nav.aiSoftwareCv":"AI & Software CV","nav.ictSupportCv":"ICT Support CV","nav.downloadCv":"Download CV",
@@ -180,7 +182,7 @@ const extendedTranslations: Partial<Record<Locale, Partial<Record<MessageKey, st
 const context = createContext<{ locale: Locale; setLocale: (locale: Locale) => void; t: (key: MessageKey) => string }>({
   locale: "en",
   setLocale: () => undefined,
-  t: (key) => en[key],
+  t: (key) => homeContentTranslations.en?.[key as HomeContentKey] ?? en[key as CoreMessageKey],
 });
 
 export function LanguageProvider({ children }: { children: ReactNode }) {
@@ -202,7 +204,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   const value = useMemo(() => ({
     locale,
     setLocale: (next: Locale) => setLocaleState(next),
-    t: (key: MessageKey) => homeContentTranslations[locale]?.[key as HomeContentKey] ?? extendedTranslations[locale]?.[key] ?? dictionaries[locale]?.[key] ?? en[key],
+    t: (key: MessageKey) => homeContentTranslations[locale]?.[key as HomeContentKey] ?? extendedTranslations[locale]?.[key as CoreMessageKey] ?? dictionaries[locale]?.[key as CoreMessageKey] ?? homeContentTranslations.en?.[key as HomeContentKey] ?? en[key as CoreMessageKey],
   }), [locale]);
 
   return <context.Provider value={value}>{children}</context.Provider>;
