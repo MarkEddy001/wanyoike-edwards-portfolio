@@ -11,6 +11,20 @@ export type HomeContentKey =
   | "researchDescription" | "researchEditorialNote";
 
 export const homeContentTranslations: Partial<Record<Locale, Partial<Record<HomeContentKey, string>>>> = {
+  en: {
+    methodEyebrow:"A working method", methodTitle:"From a messy problem to a working system.", methodDescription:"A visual concept for how I approach technical work: understand the existing environment, make a plan, implement carefully, then verify and document. This is a portfolio illustration, not a live agent session.",
+    projectsDescription:"A portfolio of independent builds and explorations across cultural AI, health information, application security, Web3, defensive security and energy-efficiency systems.",
+    capabilitiesDescription:"A practical mix of engineering, infrastructure and operational experience—connecting the application layer to the people and processes that depend on it.",
+    impactNote:"Figures reflect the experience and project details supplied in the CVs; they are not independently audited benchmarks. Select any metric to replay its count-up animation.",
+    timelineAll:"All milestones", timelineWork:"Work", timelineLearning:"Learning",
+    contactIntro:"Tell me what you’re working on, what feels difficult and what a useful outcome would look like. I’m interested in thoughtful work across software, AI, automation and systems.",
+    contactNamePlaceholder:"How should I address you?", contactMessagePlaceholder:"A little context about what you have in mind...",
+    contactSending:"Sending your message…", contactSent:"Your message has been sent. Thank you.", contactFallback:"Direct delivery is unavailable. Opening your email app.",
+    contactPreviewTitle:"A message is taking shape.", contactPreviewDesc:"Add any final details, then prepare your message.", contactPreviewFollowing:"I’m following along.", contactPreviewStart:"A good conversation starts here.", contactPreviewAdd:"Add any final details, then prepare your message.", contactPreviewSmall:"A small note is enough to get the conversation moving.",
+    actionOpenProject:"Open project", actionLiveDemo:"Live demo", actionSourceCode:"Source code", actionPresentation:"Presentation", actionDemoVideo:"Demo video", actionExploreRole:"Explore role details", actionViewExperience:"View detailed professional experience", actionReadSource:"Read original source",
+    researchDescription:"A curated research desk covering intelligent systems, AI evaluation and cryptographic resilience. Each update links to its original publisher and carries its publication date.",
+    researchEditorialNote:"Editorial note: summaries are written for this portfolio; original findings, publication dates and claims belong to the linked publishers. This page is a curated feed, not an autonomous live research agent."
+  },
   "zh-CN": {
     methodEyebrow:"工作方法", methodTitle:"从复杂问题到可运行的系统。", methodDescription:"这是我处理技术工作的示意流程：了解现有环境、制定计划、谨慎实施，然后验证并记录。这是作品集中的示意图，并非正在运行的智能体会话。",
     projectsDescription:"展示我在文化人工智能、健康信息、应用安全、Web3、防御性安全和能源效率系统方面的独立开发与探索。",
