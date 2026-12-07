@@ -28,12 +28,14 @@ export type MessageKey = HomeContentKey
   | "contact.yourName" | "contact.email" | "contact.message" | "contact.prepare" | "contact.mailHint"
   | "error.notFoundTitle" | "error.notFoundDescription" | "error.backToPortfolio"
   | "experience.back" | "experience.contact" | "experience.eyebrow" | "experience.title" | "experience.intro" | "experience.professionalRoles" | "experience.independentProject" | "experience.technicalEnvironments" | "experience.responsibilitiesContext" | "experience.responsibilities" | "experience.systems" | "experience.workflowTitle" | "experience.workflowIntro" | "experience.infrastructureTitle" | "experience.infrastructureIntro" | "experience.selectedSystem" | "experience.conceptualSystem" | "experience.continuingWork" | "experience.sentinelCaseStudy" | "experience.backHome" | "experience.footer"
+  | "nav.home" | "nav.visitGithub" | "nav.visitLinkedIn" | "nav.contactSection" | "nav.openMenu" | "nav.closeMenu"
   | "footer.descriptor"
   | "home.tagline" | "section.projects" | "section.capabilities" | "section.impact" | "section.timeline" | "section.stack" | "section.experience" | "section.foundation" | "section.beyondCode" | "section.research";
 
 type CoreMessageKey = Exclude<MessageKey, HomeContentKey>;
 
 const en: Record<CoreMessageKey, string> = {
+
   "nav.work":"Work","nav.capabilities":"Capabilities","nav.experience":"Experience","nav.impact":"Impact","nav.research":"Research","nav.credentials":"Credentials","nav.resume":"Resume",
   "nav.selectedProjects":"Selected projects","nav.timeline":"Timeline","nav.aiAutomation":"AI & automation","nav.infrastructure":"Infrastructure","nav.enterpriseSystems":"Enterprise systems","nav.acrossStack":"Across the stack",
   "nav.aiSoftwareCv":"AI & Software CV","nav.ictSupportCv":"ICT Support CV","nav.downloadCv":"Download CV",
@@ -86,6 +88,12 @@ const en: Record<CoreMessageKey, string> = {
   "experience.backHome": "Back to home",
 
   "experience.footer": "Experience",
+  "nav.home": "Home",
+  "nav.visitGithub": "Visit GitHub profile",
+  "nav.visitLinkedIn": "Visit LinkedIn profile",
+  "nav.contactSection": "Go to contact section",
+  "nav.openMenu": "Open menu",
+  "nav.closeMenu": "Close menu",
 };
 
 const dictionaries: Partial<Record<Locale, Partial<Record<MessageKey, string>>>> = {
@@ -184,6 +192,7 @@ const dictionaries: Partial<Record<Locale, Partial<Record<MessageKey, string>>>>
 const extendedTranslations: Partial<Record<Locale, Partial<Record<MessageKey, string>>>> = {
   ar: {
 
+
     "home.tagline":"أحوّل التحديات التشغيلية المعقدة إلى برمجيات موثوقة وأتمتة ذكية وأنظمة مرنة، مع التركيز على الأشخاص الذين يعتمدون عليها.",
     "section.projects":"مشاريع صُممت لحل مشكلات واقعية","section.capabilities":"قدرات في تطوير البرمجيات والأنظمة المحيطة بها","section.impact":"الأدلة أهم من الأوصاف","section.timeline":"مسار مهني يجمع بين الدعم والأنظمة والبرمجيات","section.stack":"تزداد قيمة التقنية عندما تربط بين العناصر","section.experience":"خبرة تشمل الأشخاص والمنصات والبنية التحتية","section.foundation":"التعلّم والمؤهلات والاتجاه المهني","section.beyondCode":"مطور عملي وفضولي","section.research":"بحث يستند إلى مصادر أولية",
   
@@ -210,9 +219,16 @@ const extendedTranslations: Partial<Record<Locale, Partial<Record<MessageKey, st
     "experience.continuingWork": "العمل الهندسي المستمر",
     "experience.sentinelCaseStudy": "استكشف دراسة حالة SentinelLab",
     "experience.backHome": "العودة إلى الصفحة الرئيسية",
-    "experience.footer": "الخبرة"
+    "experience.footer": "الخبرة",
+    "nav.home": "الرئيسية",
+    "nav.visitGithub": "زيارة ملف GitHub",
+    "nav.visitLinkedIn": "زيارة ملف LinkedIn",
+    "nav.contactSection": "الانتقال إلى قسم التواصل",
+    "nav.openMenu": "فتح القائمة",
+    "nav.closeMenu": "إغلاق القائمة",
   },
   "zh-CN": {
+
 
     "home.tagline":"我将复杂的运营挑战转化为可靠的软件、智能自动化和稳健系统，并始终关注依赖这些系统的人。",
     "section.projects":"为解决真实问题而打造的项目","section.capabilities":"面向软件及其周边系统的能力","section.impact":"用成果说话","section.timeline":"从技术支持、系统到软件的职业路径","section.stack":"技术的价值在于连接","section.experience":"跨越人员、平台与基础设施的经验","section.foundation":"学习、资历与发展方向","section.beyondCode":"务实而充满好奇的创造者","section.research":"以一手资料为依据的研究",
@@ -240,9 +256,16 @@ const extendedTranslations: Partial<Record<Locale, Partial<Record<MessageKey, st
     "experience.continuingWork": "持续进行的工程工作",
     "experience.sentinelCaseStudy": "查看 SentinelLab 案例研究",
     "experience.backHome": "返回首页",
-    "experience.footer": "工作经历"
+    "experience.footer": "工作经历",
+    "nav.home": "首页",
+    "nav.visitGithub": "访问 GitHub 个人资料",
+    "nav.visitLinkedIn": "访问 LinkedIn 个人资料",
+    "nav.contactSection": "前往联系部分",
+    "nav.openMenu": "打开菜单",
+    "nav.closeMenu": "关闭菜单",
   },
   ja: {
+
 
     "home.tagline":"複雑な業務課題を、信頼できるソフトウェア、インテリジェントな自動化、そして利用する人々を中心に考えた堅牢なシステムへと変えていきます。",
     "section.projects":"実際の課題を解決するためのプロジェクト","section.capabilities":"ソフトウェアと周辺システムを支えるスキル","section.impact":"形容詞ではなく成果で示す","section.timeline":"サポート、システム、ソフトウェアを横断する歩み","section.stack":"技術はつながることで価値を生む","section.experience":"人・プラットフォーム・インフラにまたがる経験","section.foundation":"学習、資格、これからの方向性","section.beyondCode":"実践的で好奇心旺盛な開発者","section.research":"一次情報に基づくリサーチ",
@@ -270,9 +293,16 @@ const extendedTranslations: Partial<Record<Locale, Partial<Record<MessageKey, st
     "experience.continuingWork": "エンジニアリングの継続的な取り組み",
     "experience.sentinelCaseStudy": "SentinelLabのケーススタディを見る",
     "experience.backHome": "ホームに戻る",
-    "experience.footer": "職務経験"
+    "experience.footer": "職務経験",
+    "nav.home": "ホーム",
+    "nav.visitGithub": "GitHubプロフィールを見る",
+    "nav.visitLinkedIn": "LinkedInプロフィールを見る",
+    "nav.contactSection": "お問い合わせセクションへ移動",
+    "nav.openMenu": "メニューを開く",
+    "nav.closeMenu": "メニューを閉じる",
   },
   es: {
+
 
     "home.tagline":"Convierto desafíos operativos complejos en software fiable, automatización inteligente y sistemas resilientes, centrados en las personas que dependen de ellos.",
     "section.projects":"Proyectos creados para resolver problemas reales","section.capabilities":"Capacidades para el software y los sistemas que lo rodean","section.impact":"Resultados por encima de los adjetivos","section.timeline":"Un recorrido entre soporte, sistemas y software","section.stack":"La tecnología aporta valor cuando conecta","section.experience":"Experiencia con personas, plataformas e infraestructura","section.foundation":"Aprendizaje, credenciales y dirección","section.beyondCode":"Un creador práctico y curioso","section.research":"Investigación basada en fuentes primarias",
@@ -300,9 +330,16 @@ const extendedTranslations: Partial<Record<Locale, Partial<Record<MessageKey, st
     "experience.continuingWork": "Trabajo de ingeniería en curso",
     "experience.sentinelCaseStudy": "Explorar el caso de estudio de SentinelLab",
     "experience.backHome": "Volver al inicio",
-    "experience.footer": "Experiencia"
+    "experience.footer": "Experiencia",
+    "nav.home": "Inicio",
+    "nav.visitGithub": "Visitar el perfil de GitHub",
+    "nav.visitLinkedIn": "Visitar el perfil de LinkedIn",
+    "nav.contactSection": "Ir a la sección de contacto",
+    "nav.openMenu": "Abrir menú",
+    "nav.closeMenu": "Cerrar menú",
   },
   fr: {
+
 
     "home.tagline":"Je transforme des défis opérationnels complexes en logiciels fiables, automatisations intelligentes et systèmes résilients, conçus autour des personnes qui en dépendent.",
     "section.projects":"Des projets conçus pour résoudre de vrais problèmes","section.capabilities":"Des compétences au service du logiciel et des systèmes associés","section.impact":"Des résultats plutôt que des adjectifs","section.timeline":"Un parcours entre support, systèmes et logiciel","section.stack":"La technologie est utile lorsqu’elle relie","section.experience":"Une expérience au croisement des personnes, plateformes et infrastructures","section.foundation":"Apprentissage, qualifications et orientation","section.beyondCode":"Un créateur pragmatique et curieux","section.research":"Une recherche fondée sur des sources primaires",
@@ -330,9 +367,16 @@ const extendedTranslations: Partial<Record<Locale, Partial<Record<MessageKey, st
     "experience.continuingWork": "Poursuite du travail d’ingénierie",
     "experience.sentinelCaseStudy": "Voir l’étude de cas SentinelLab",
     "experience.backHome": "Retour à l’accueil",
-    "experience.footer": "Expérience"
+    "experience.footer": "Expérience",
+    "nav.home": "Accueil",
+    "nav.visitGithub": "Voir le profil GitHub",
+    "nav.visitLinkedIn": "Voir le profil LinkedIn",
+    "nav.contactSection": "Accéder à la section contact",
+    "nav.openMenu": "Ouvrir le menu",
+    "nav.closeMenu": "Fermer le menu",
   },
   pt: {
+
 
     "home.tagline":"Transformo desafios operacionais complexos em software confiável, automação inteligente e sistemas resilientes, pensados para as pessoas que dependem deles.",
     "section.projects":"Projetos criados para resolver problemas reais","section.capabilities":"Competências para software e os sistemas ao seu redor","section.impact":"Resultados acima de adjetivos","section.timeline":"Uma trajetória entre suporte, sistemas e software","section.stack":"A tecnologia é útil quando conecta","section.experience":"Experiência com pessoas, plataformas e infraestrutura","section.foundation":"Aprendizagem, credenciais e direção","section.beyondCode":"Um criador prático e curioso","section.research":"Pesquisa fundamentada em fontes primárias",
@@ -360,9 +404,16 @@ const extendedTranslations: Partial<Record<Locale, Partial<Record<MessageKey, st
     "experience.continuingWork": "Continuidade do trabalho de engenharia",
     "experience.sentinelCaseStudy": "Explorar o estudo de caso do SentinelLab",
     "experience.backHome": "Voltar ao início",
-    "experience.footer": "Experiência"
+    "experience.footer": "Experiência",
+    "nav.home": "Início",
+    "nav.visitGithub": "Visitar perfil do GitHub",
+    "nav.visitLinkedIn": "Visitar perfil do LinkedIn",
+    "nav.contactSection": "Ir para a seção de contato",
+    "nav.openMenu": "Abrir menu",
+    "nav.closeMenu": "Fechar menu",
   },
   ko: {
+
 
     "home.tagline":"복잡한 운영 과제를 신뢰할 수 있는 소프트웨어, 지능형 자동화, 그리고 이를 사용하는 사람을 중심으로 설계한 탄탄한 시스템으로 전환합니다.",
     "section.projects":"실제 문제 해결을 위해 만든 프로젝트","section.capabilities":"소프트웨어와 주변 시스템을 위한 역량","section.impact":"수식어보다 성과로 증명","section.timeline":"지원, 시스템, 소프트웨어를 잇는 여정","section.stack":"기술은 연결될 때 가치가 있습니다","section.experience":"사람, 플랫폼, 인프라 전반의 경험","section.foundation":"학습, 자격, 성장 방향","section.beyondCode":"실용적이고 호기심 많은 빌더","section.research":"1차 자료에 기반한 리서치",
@@ -390,9 +441,16 @@ const extendedTranslations: Partial<Record<Locale, Partial<Record<MessageKey, st
     "experience.continuingWork": "지속적인 엔지니어링 작업",
     "experience.sentinelCaseStudy": "SentinelLab 사례 연구 보기",
     "experience.backHome": "홈으로 돌아가기",
-    "experience.footer": "경력"
+    "experience.footer": "경력",
+    "nav.home": "홈",
+    "nav.visitGithub": "GitHub 프로필 방문",
+    "nav.visitLinkedIn": "LinkedIn 프로필 방문",
+    "nav.contactSection": "연락처 섹션으로 이동",
+    "nav.openMenu": "메뉴 열기",
+    "nav.closeMenu": "메뉴 닫기",
   },
   de: {
+
 
     "home.tagline":"Ich verwandle komplexe betriebliche Herausforderungen in zuverlässige Software, intelligente Automatisierung und robuste Systeme – ausgerichtet auf die Menschen, die darauf angewiesen sind.",
     "section.projects":"Projekte zur Lösung realer Probleme","section.capabilities":"Kompetenzen für Software und die Systeme dahinter","section.impact":"Belege statt bloßer Schlagwörter","section.timeline":"Ein Weg durch Support, Systeme und Software","section.stack":"Technologie ist wertvoll, wenn sie verbindet","section.experience":"Erfahrung mit Menschen, Plattformen und Infrastruktur","section.foundation":"Lernen, Qualifikationen und Ausrichtung","section.beyondCode":"Ein praxisorientierter, neugieriger Entwickler","section.research":"Forschung auf Basis von Primärquellen",
@@ -420,9 +478,16 @@ const extendedTranslations: Partial<Record<Locale, Partial<Record<MessageKey, st
     "experience.continuingWork": "Laufende Entwicklungsarbeit",
     "experience.sentinelCaseStudy": "SentinelLab-Fallstudie ansehen",
     "experience.backHome": "Zurück zur Startseite",
-    "experience.footer": "Erfahrung"
+    "experience.footer": "Erfahrung",
+    "nav.home": "Startseite",
+    "nav.visitGithub": "GitHub-Profil besuchen",
+    "nav.visitLinkedIn": "LinkedIn-Profil besuchen",
+    "nav.contactSection": "Zum Kontaktbereich",
+    "nav.openMenu": "Menü öffnen",
+    "nav.closeMenu": "Menü schließen",
   },
   hi: {
+
 
     "home.tagline":"मैं जटिल संचालन संबंधी चुनौतियों को भरोसेमंद सॉफ़्टवेयर, बुद्धिमान ऑटोमेशन और उन लोगों को ध्यान में रखकर बनाए गए मजबूत सिस्टम में बदलता हूँ जो उन पर निर्भर हैं।",
     "section.projects":"वास्तविक समस्याएँ हल करने के लिए बनाए गए प्रोजेक्ट","section.capabilities":"सॉफ़्टवेयर और उससे जुड़े सिस्टम की क्षमताएँ","section.impact":"विशेषण नहीं, ठोस परिणाम","section.timeline":"सपोर्ट, सिस्टम और सॉफ़्टवेयर की यात्रा","section.stack":"तकनीक तब उपयोगी है जब वह जोड़ती है","section.experience":"लोगों, प्लेटफ़ॉर्म और इन्फ्रास्ट्रक्चर का अनुभव","section.foundation":"सीखना, योग्यताएँ और दिशा","section.beyondCode":"व्यावहारिक और जिज्ञासु निर्माता","section.research":"प्राथमिक स्रोतों पर आधारित शोध",
@@ -450,9 +515,16 @@ const extendedTranslations: Partial<Record<Locale, Partial<Record<MessageKey, st
     "experience.continuingWork": "इंजीनियरिंग का निरंतर काम",
     "experience.sentinelCaseStudy": "SentinelLab केस स्टडी देखें",
     "experience.backHome": "होम पर वापस जाएँ",
-    "experience.footer": "अनुभव"
+    "experience.footer": "अनुभव",
+    "nav.home": "होम",
+    "nav.visitGithub": "GitHub प्रोफ़ाइल देखें",
+    "nav.visitLinkedIn": "LinkedIn प्रोफ़ाइल देखें",
+    "nav.contactSection": "संपर्क अनुभाग पर जाएँ",
+    "nav.openMenu": "मेनू खोलें",
+    "nav.closeMenu": "मेनू बंद करें",
   },
   it: {
+
 
     "home.tagline":"Trasformo sfide operative complesse in software affidabile, automazione intelligente e sistemi resilienti, progettati attorno alle persone che ne dipendono.",
     "section.projects":"Progetti creati per risolvere problemi reali","section.capabilities":"Competenze per il software e i sistemi che lo supportano","section.impact":"I risultati contano più degli aggettivi","section.timeline":"Un percorso tra supporto, sistemi e software","section.stack":"La tecnologia è utile quando mette in connessione","section.experience":"Esperienza tra persone, piattaforme e infrastrutture","section.foundation":"Apprendimento, credenziali e direzione","section.beyondCode":"Un creatore pratico e curioso","section.research":"Ricerca basata su fonti primarie",
@@ -480,7 +552,13 @@ const extendedTranslations: Partial<Record<Locale, Partial<Record<MessageKey, st
     "experience.continuingWork": "Il lavoro di ingegneria continua",
     "experience.sentinelCaseStudy": "Esplora il caso studio SentinelLab",
     "experience.backHome": "Torna alla home",
-    "experience.footer": "Esperienza"
+    "experience.footer": "Esperienza",
+    "nav.home": "Home",
+    "nav.visitGithub": "Visita il profilo GitHub",
+    "nav.visitLinkedIn": "Visita il profilo LinkedIn",
+    "nav.contactSection": "Vai alla sezione contatti",
+    "nav.openMenu": "Apri menu",
+    "nav.closeMenu": "Chiudi menu",
   }
 };
 
