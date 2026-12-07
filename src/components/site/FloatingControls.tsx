@@ -5,9 +5,11 @@ import { ArrowDown, ArrowUp } from "lucide-react";
 import { ThemeSwitcher } from "@/components/theme";
 import { LanguageSwitcher } from "@/components/site/LanguageSwitcher";
 import { useLanguage } from "@/components/i18n/LanguageProvider";
+import { getHomeControlsCopy } from "@/components/i18n/home-controls-content";
 
 export function FloatingControls() {
-  const { t } = useLanguage();
+  const { t, locale } = useLanguage();
+  const copy = getHomeControlsCopy(locale);
   const [showTop, setShowTop] = useState(false);
   const [showBottom, setShowBottom] = useState(true);
 
@@ -27,7 +29,7 @@ export function FloatingControls() {
   }, []);
 
   return (
-    <aside className="floating-site-controls fixed bottom-4 right-4 z-[70] flex flex-row items-center gap-1 rounded-full p-1.5 sm:bottom-5 sm:right-5" aria-label="Quick page controls">
+    <aside className="floating-site-controls fixed bottom-4 right-4 z-[70] flex flex-row items-center gap-1 rounded-full p-1.5 sm:bottom-5 sm:right-5" aria-label={copy.quickControls}>
       <LanguageSwitcher />
       <ThemeSwitcher className="!bg-transparent !p-0" />
       <div className="flex items-center gap-1">
