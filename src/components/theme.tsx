@@ -9,6 +9,8 @@ import {
   useState,
 } from "react";
 import { cn } from "@/lib/utils";
+import { useLanguage } from "@/components/i18n/LanguageProvider";
+import { getHomeControlsCopy } from "@/components/i18n/home-controls-content";
 
 export type ThemeMode = "system" | "light" | "dark";
 
@@ -89,10 +91,17 @@ const options: { value: ThemeMode; label: string; Icon: typeof Sun }[] = [
 
 export function ThemeSwitcher({ className }: { className?: string }) {
   const { mode, setMode } = useTheme();
+  const { locale } = useLanguage();
+  const copy = getHomeControlsCopy(locale);
+  const options: { value: ThemeMode; label: string; Icon: typeof Sun }[] = [
+    { value: "system", label: copy.systemTheme, Icon: Monitor },
+    { value: "light", label: copy.lightTheme, Icon: Sun },
+    { value: "dark", label: copy.darkTheme, Icon: Moon },
+  ];
   return (
     <div
       role="radiogroup"
-      aria-label="Theme"
+      aria-label={copy.theme}
       className={cn(
         "inline-flex items-center gap-0.5",
         className,
