@@ -113,7 +113,7 @@ export default function ExperiencePage() {
         <h1 className="mt-4 max-w-[850px] font-display text-[clamp(2.8rem,7vw,5.8rem)] leading-[.96] tracking-[-.055em]">{t("experience.title")}</h1>
         <p className="mt-6 max-w-[700px] text-[15px] leading-7 text-muted">{t("experience.intro")}</p>
         <div className="mt-9 grid gap-3 sm:grid-cols-3">
-          {[["03", "{t("experience.professionalRoles")}"], ["01", "{t("experience.independentProject")}"], ["04", "{t("experience.technicalEnvironments")}"]].map(([n,label])=><div key={label} className="rounded border border-line bg-elev/50 p-4"><div className="font-display text-3xl text-teal">{n}</div><div className="mt-1 text-[11px] text-muted">{label}</div></div>)}
+          {[["03", t("experience.professionalRoles")], ["01", t("experience.independentProject")], ["04", t("experience.technicalEnvironments")]].map(([n,label])=><div key={label} className="rounded border border-line bg-elev/50 p-4"><div className="font-display text-3xl text-teal">{n}</div><div className="mt-1 text-[11px] text-muted">{label}</div></div>)}
         </div>
       </section>
       <section className="border-y border-line bg-elev/30">
