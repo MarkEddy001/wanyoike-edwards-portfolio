@@ -43,7 +43,7 @@ const en: Record<CoreMessageKey, string> = {
   "error.notFoundTitle":"Not found.","error.notFoundDescription":"This page may have moved, or the address may be incorrect. Head back to the portfolio and continue exploring.","error.backToPortfolio":"Back to portfolio",
   "footer.descriptor":"SOFTWARE · SYSTEMS · AUTOMATION",
   "home.tagline":"I turn complex operational challenges into reliable software, intelligent automation and resilient systems—built around the people who depend on them.",
-  "section.projects":"Projects built to solve real problems.","section.capabilities":"Built for software and the systems around it.","section.impact":"Evidence over adjectives.","section.timeline":"A path across support, systems and software.","section.stack":"Technology is useful when it connects.","section.experience":"Experience across people, platforms and infrastructure.","section.foundation":"Learning, credentials and direction.","section.beyondCode":"A practical, curious builder.","section.research":"Research, grounded in primary sources."
+  "section.projects":"Projects built to solve real problems.","section.capabilities":"Built for software and the systems around it.","section.impact":"Evidence over adjectives.","section.timeline":"A path across support, systems and software.","section.stack":"Technology is useful when it connects.","section.experience":"Experience across people, platforms and infrastructure.","section.foundation":"Learning, credentials and direction.","section.beyondCode":"A practical, curious builder.","section.research":"Research, grounded in primary sources.",
 
   "experience.back": "Back to portfolio",
 
