@@ -158,7 +158,7 @@ export function Navbar() {
             download
             className="hidden items-center rounded-full bg-btn-bg px-[12px] py-[5px] text-[14px] text-btn-fg transition-opacity hover:opacity-90 sm:inline-flex"
           >
-            Download CV
+            {t("nav.downloadCv")}
           </a>
           <button
             type="button"
@@ -225,7 +225,7 @@ export function Navbar() {
             download
             className="rounded-full bg-btn-bg py-3 text-center text-[16px] text-btn-fg"
           >
-            Download CV
+            {t("nav.downloadCv")}
           </a>
           <div className="flex items-center justify-center gap-3 pt-2">
             <a href="#contact" onClick={() => setOpen(false)} aria-label="Go to contact section" title="Contact"
