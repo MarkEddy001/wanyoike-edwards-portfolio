@@ -182,12 +182,12 @@ function ImpactMetric({ row }: { row: (typeof impact)[number] }) {
       const progress = Math.min(1, (now - start) / duration);
       const eased = 1 - Math.pow(1 - progress, 4);
       const value = Math.round(target * eased);
-      setDisplay(prefix + value.toLocaleString("en-US") + suffix);
+      setDisplay(prefix + new Intl.NumberFormat(locale).format(value) + suffix);
       if (progress < 1) frame.current = requestAnimationFrame(tick);
       else frame.current = null;
     };
     frame.current = requestAnimationFrame(tick);
-  }, [row.result]);
+  }, [row.result, locale]);
   useEffect(() => {
     const element = document.getElementById("impact");
     if (!element || started.current) return;
@@ -446,7 +446,7 @@ export default function Home() {
           </div>
           <div className="rounded-[4px] border border-line bg-bg p-4 sm:p-6">
             <div className="mb-5 flex justify-between font-mono text-[9px] text-muted"><span>2021</span><span>2022</span><span>2023</span><span>2024</span><span>2025</span><span>2026</span></div>
-            <div className="space-y-4">{filteredTimeline.map((item) => { const [localizedRole, localizedShort] = dataCopy.timeline[item.id] ?? [item.role, item.short];
+            <div className="space-y-4">{filteredTimeline.map((item) => { const [, localizedShort] = dataCopy.timeline[item.id] ?? [item.role, item.short];
               const left = Math.max(0, ((item.start - 2021) / 5.95) * 100);
               const width = Math.max(item.end === item.start ? 1.5 : 2.5, ((item.end - item.start) / 5.95) * 100);
               return <button key={item.id} onClick={() => setActiveTimeline(item.id)} className="group grid w-full grid-cols-[105px_1fr] items-center gap-3 text-left sm:grid-cols-[145px_1fr]">
