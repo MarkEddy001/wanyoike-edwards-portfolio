@@ -83,11 +83,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
 
 export const useTheme = () => useContext(Ctx);
 
-const options: { value: ThemeMode; label: string; Icon: typeof Sun }[] = [
-  { value: "system", label: "System theme", Icon: Monitor },
-  { value: "light", label: "Light theme", Icon: Sun },
-  { value: "dark", label: "Dark theme", Icon: Moon },
-];
+
 
 export function ThemeSwitcher({ className }: { className?: string }) {
   const { mode, setMode } = useTheme();
