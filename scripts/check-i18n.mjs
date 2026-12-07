@@ -45,7 +45,7 @@ function localeObject(source, locale) {
 }
 
 function keysOf(object) {
-  return new Set([...object.matchAll(/(?:^|,|\n)\s*["\']?([A-Za-z][A-Za-z0-9.]*)["\']?\s*:/g)].map((match) => match[1]));
+  return new Set([...object.matchAll(/(?:^|[,{]|\n)\s*["\']?([A-Za-z][A-Za-z0-9.]*)["\']?\s*:/g)].map((match) => match[1]));
 }
 
 const languages = [...provider.matchAll(/\{ code: "([^"]+)"/g)].map((match) => match[1]);
