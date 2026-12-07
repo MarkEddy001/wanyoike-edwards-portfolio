@@ -9,7 +9,7 @@ type ExperienceCopy = {
   services: Record<"dns" | "dhcp" | "directory" | "virtualization", ServiceCopy>;
   labels: {
     professionalHistory: string; walkthrough: string; infrastructure: string;
-    simulatedCase: string; sampleStep: string; of: string; footer: string;
+    simulatedCase: string; sampleStep: string; of: string; footer: string; independent: string; remote: string; present: string;
     sentinelDescription: string; infrastructureIntro: string;
   };
 };
@@ -18,7 +18,7 @@ const en: ExperienceCopy = {
   labels: {
     professionalHistory: "PROFESSIONAL HISTORY", walkthrough: "INTERACTIVE TECHNICAL WALKTHROUGH",
     infrastructure: "INFRASTRUCTURE EXPLAINER", simulatedCase: "Service desk / simulated case",
-    sampleStep: "Sample process step", of: "of", footer: "EXPERIENCE",
+    sampleStep: "Sample process step", of: "of", footer: "EXPERIENCE", independent: "Independent development", remote: "Remote", present: "Present",
     sentinelDescription: "An independent defensive-security project in development, bringing together API engineering, policy-controlled access, event ingestion and offline alert replay.",
     infrastructureIntro: "Choose a component to understand its role in a managed Windows and network environment.",
   },
@@ -82,7 +82,7 @@ const en: ExperienceCopy = {
 const zhCN: ExperienceCopy = {
   labels: {
     professionalHistory: "职业经历", walkthrough: "交互式技术流程演示", infrastructure: "基础设施说明",
-    simulatedCase: "服务台 / 模拟案例", sampleStep: "示例流程步骤", of: "/", footer: "工作经历",
+    simulatedCase: "服务台 / 模拟案例", sampleStep: "示例流程步骤", of: "/", footer: "工作经历", independent: "独立开发", remote: "远程", present: "至今",
     sentinelDescription: "正在开发的独立防御性安全项目，涵盖 API 工程、策略控制访问、事件接收和离线告警回放。",
     infrastructureIntro: "选择一个组件，了解它在受管理的 Windows 和网络环境中的作用。",
   },
@@ -146,7 +146,7 @@ const zhCN: ExperienceCopy = {
 const ja: ExperienceCopy = {
   labels: {
     professionalHistory: "職務経歴", walkthrough: "インタラクティブな技術解説", infrastructure: "インフラストラクチャの解説",
-    simulatedCase: "サービスデスク / 模擬ケース", sampleStep: "サンプル手順", of: "/", footer: "職務経験",
+    simulatedCase: "サービスデスク / 模擬ケース", sampleStep: "サンプル手順", of: "/", footer: "職務経験", independent: "独立開発", remote: "リモート", present: "現在",
     sentinelDescription: "APIエンジニアリング、ポリシー制御アクセス、イベント取り込み、オフラインのアラート再生を扱う開発中の独立した防御セキュリティプロジェクトです。",
     infrastructureIntro: "コンポーネントを選択すると、管理されたWindowsおよびネットワーク環境での役割を確認できます。",
   },
@@ -210,7 +210,7 @@ const ja: ExperienceCopy = {
 const es: ExperienceCopy = {
   labels: {
     professionalHistory: "EXPERIENCIA PROFESIONAL", walkthrough: "RECORRIDO TÉCNICO INTERACTIVO", infrastructure: "EXPLICACIÓN DE INFRAESTRUCTURA",
-    simulatedCase: "Mesa de ayuda / caso simulado", sampleStep: "Paso de proceso de ejemplo", of: "de", footer: "EXPERIENCIA",
+    simulatedCase: "Mesa de ayuda / caso simulado", sampleStep: "Paso de proceso de ejemplo", of: "de", footer: "EXPERIENCIA", independent: "Desarrollo independiente", remote: "Remoto", present: "Actualidad",
     sentinelDescription: "Proyecto independiente de seguridad defensiva en desarrollo que reúne ingeniería de API, acceso controlado por políticas, ingestión de eventos y reproducción de alertas sin conexión.",
     infrastructureIntro: "Selecciona un componente para conocer su función en un entorno administrado de Windows y redes.",
   },
@@ -274,7 +274,7 @@ const es: ExperienceCopy = {
 const fr: ExperienceCopy = {
   labels: {
     professionalHistory: "PARCOURS PROFESSIONNEL", walkthrough: "PARCOURS TECHNIQUE INTERACTIF", infrastructure: "EXPLICATION DE L’INFRASTRUCTURE",
-    simulatedCase: "Centre de services / cas simulé", sampleStep: "Étape de processus exemple", of: "sur", footer: "EXPÉRIENCE",
+    simulatedCase: "Centre de services / cas simulé", sampleStep: "Étape de processus exemple", of: "sur", footer: "EXPÉRIENCE", independent: "Développement indépendant", remote: "À distance", present: "Présent",
     sentinelDescription: "Projet indépendant de sécurité défensive en cours de développement, réunissant ingénierie d’API, accès contrôlé par politiques, ingestion d’événements et rejeu d’alertes hors ligne.",
     infrastructureIntro: "Sélectionnez un composant pour comprendre son rôle dans un environnement Windows et réseau administré.",
   },
@@ -338,7 +338,7 @@ const fr: ExperienceCopy = {
 const pt: ExperienceCopy = {
   labels: {
     professionalHistory: "HISTÓRICO PROFISSIONAL", walkthrough: "GUIA TÉCNICO INTERATIVO", infrastructure: "EXPLICAÇÃO DA INFRAESTRUTURA",
-    simulatedCase: "Central de serviços / caso simulado", sampleStep: "Etapa de processo de exemplo", of: "de", footer: "EXPERIÊNCIA",
+    simulatedCase: "Central de serviços / caso simulado", sampleStep: "Etapa de processo de exemplo", of: "de", footer: "EXPERIÊNCIA", independent: "Desenvolvimento independente", remote: "Remoto", present: "Presente",
     sentinelDescription: "Projeto independente de segurança defensiva em desenvolvimento, reunindo engenharia de API, acesso controlado por políticas, ingestão de eventos e reprodução de alertas offline.",
     infrastructureIntro: "Selecione um componente para entender seu papel em um ambiente Windows e de rede gerenciado.",
   },
@@ -402,7 +402,7 @@ const pt: ExperienceCopy = {
 const ko: ExperienceCopy = {
   labels: {
     professionalHistory: "경력", walkthrough: "대화형 기술 안내", infrastructure: "인프라 설명",
-    simulatedCase: "서비스 데스크 / 시뮬레이션 사례", sampleStep: "예시 절차 단계", of: "/", footer: "경력",
+    simulatedCase: "서비스 데스크 / 시뮬레이션 사례", sampleStep: "예시 절차 단계", of: "/", footer: "경력", independent: "독립 개발", remote: "원격", present: "현재",
     sentinelDescription: "API 엔지니어링, 정책 기반 접근 제어, 이벤트 수집 및 오프라인 경고 재생을 다루는 개발 중인 독립 방어 보안 프로젝트입니다.",
     infrastructureIntro: "관리형 Windows 및 네트워크 환경에서 각 구성 요소의 역할을 확인하려면 선택하세요.",
   },
@@ -466,7 +466,7 @@ const ko: ExperienceCopy = {
 const de: ExperienceCopy = {
   labels: {
     professionalHistory: "BERUFSERFAHRUNG", walkthrough: "INTERAKTIVER TECHNISCHER ABLAUF", infrastructure: "INFRASTRUKTUR ERKLÄRT",
-    simulatedCase: "Service Desk / simulierter Fall", sampleStep: "Beispiel-Prozessschritt", of: "von", footer: "BERUFSERFAHRUNG",
+    simulatedCase: "Service Desk / simulierter Fall", sampleStep: "Beispiel-Prozessschritt", of: "von", footer: "BERUFSERFAHRUNG", independent: "Unabhängige Entwicklung", remote: "Remote", present: "Heute",
     sentinelDescription: "Eigenständiges Projekt für defensive Sicherheitsabläufe in Entwicklung, das API-Engineering, richtliniengesteuerten Zugriff, Ereignisaufnahme und Offline-Wiedergabe von Warnmeldungen verbindet.",
     infrastructureIntro: "Wählen Sie eine Komponente, um ihre Rolle in einer verwalteten Windows- und Netzwerkumgebung kennenzulernen.",
   },
@@ -530,7 +530,7 @@ const de: ExperienceCopy = {
 const hi: ExperienceCopy = {
   labels: {
     professionalHistory: "पेशेवर अनुभव", walkthrough: "इंटरैक्टिव तकनीकी परिचय", infrastructure: "इन्फ्रास्ट्रक्चर की व्याख्या",
-    simulatedCase: "सर्विस डेस्क / अनुकरणीय मामला", sampleStep: "नमूना प्रक्रिया चरण", of: "में से", footer: "अनुभव",
+    simulatedCase: "सर्विस डेस्क / अनुकरणीय मामला", sampleStep: "नमूना प्रक्रिया चरण", of: "में से", footer: "अनुभव", independent: "स्वतंत्र विकास", remote: "रिमोट", present: "वर्तमान",
     sentinelDescription: "विकासाधीन स्वतंत्र रक्षात्मक-सुरक्षा परियोजना, जिसमें API इंजीनियरिंग, नीति-नियंत्रित पहुँच, इवेंट इनजेशन और ऑफ़लाइन अलर्ट रीप्ले शामिल हैं।",
     infrastructureIntro: "प्रबंधित Windows और नेटवर्क वातावरण में किसी घटक की भूमिका जानने के लिए उसे चुनें।",
   },
@@ -594,7 +594,7 @@ const hi: ExperienceCopy = {
 const it: ExperienceCopy = {
   labels: {
     professionalHistory: "ESPERIENZA PROFESSIONALE", walkthrough: "GUIDA TECNICA INTERATTIVA", infrastructure: "SPIEGAZIONE DELL’INFRASTRUTTURA",
-    simulatedCase: "Service desk / caso simulato", sampleStep: "Fase di processo di esempio", of: "di", footer: "ESPERIENZA",
+    simulatedCase: "Service desk / caso simulato", sampleStep: "Fase di processo di esempio", of: "di", footer: "ESPERIENZA", independent: "Sviluppo indipendente", remote: "Da remoto", present: "Presente",
     sentinelDescription: "Progetto indipendente di sicurezza difensiva in sviluppo, che riunisce ingegneria API, accesso controllato da policy, acquisizione di eventi e riproduzione offline degli avvisi.",
     infrastructureIntro: "Seleziona un componente per comprenderne il ruolo in un ambiente Windows e di rete gestito.",
   },
@@ -658,7 +658,7 @@ const it: ExperienceCopy = {
 const ar: ExperienceCopy = {
   labels: {
     professionalHistory: "الخبرة المهنية", walkthrough: "شرح تقني تفاعلي", infrastructure: "شرح البنية التحتية",
-    simulatedCase: "مكتب الخدمة / حالة محاكاة", sampleStep: "خطوة عملية نموذجية", of: "من", footer: "الخبرة",
+    simulatedCase: "مكتب الخدمة / حالة محاكاة", sampleStep: "خطوة عملية نموذجية", of: "من", footer: "الخبرة", independent: "تطوير مستقل", remote: "عن بُعد", present: "حتى الآن",
     sentinelDescription: "مشروع مستقل قيد التطوير للأمن الدفاعي، يجمع بين هندسة API والوصول الخاضع للسياسات واستقبال الأحداث وإعادة تشغيل التنبيهات دون اتصال.",
     infrastructureIntro: "اختر مكوّناً لفهم دوره في بيئة Windows وشبكات مُدارة.",
   },
