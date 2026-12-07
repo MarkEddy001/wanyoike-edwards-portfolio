@@ -4,6 +4,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { useLanguage } from "@/components/i18n/LanguageProvider";
+import type { MessageKey } from "@/components/i18n/LanguageProvider";
 import {
   ArrowLeft, ArrowUpRight, Check, Code2, Database,
   Headphones, Network, Server, ShieldCheck, Workflow,
@@ -80,6 +81,13 @@ const roles = [
   },
 ];
 
+const roleMessageKeys: Record<string, { title: MessageKey; summary: MessageKey }> = {
+  nssf: { title: "experience.role.nssf.title", summary: "experience.role.nssf.summary" },
+  pjd: { title: "experience.role.pjd.title", summary: "experience.role.pjd.summary" },
+  cmc: { title: "experience.role.cmc.title", summary: "experience.role.cmc.summary" },
+  independent: { title: "experience.role.independent.title", summary: "experience.role.independent.summary" },
+};
+
 const supportStages = [
   ["01", "Capture the issue", "Record the user, device, symptoms, affected service and business impact before changing anything."],
   ["02", "Check the endpoint", "Review power, connectivity, operating-system state, user session and recent changes."],
@@ -121,8 +129,8 @@ export default function ExperiencePage() {
           <div className="mb-8"><p className="font-mono text-[10px] uppercase tracking-[.14em] text-muted">01 / PROFESSIONAL HISTORY</p><h2 className="mt-2 text-2xl font-semibold tracking-tight">{t("experience.responsibilitiesContext")}</h2></div>
           <div className="space-y-4">
             {roles.map((role)=><article key={role.id} id={role.id} className="rounded border border-line bg-bg p-5 sm:p-7">
-              <div className="flex flex-wrap items-start justify-between gap-3"><div><p className="font-mono text-[9px] uppercase tracking-[.14em] text-teal">{role.number} / {role.period}</p><h3 className="mt-2 text-xl font-semibold">{role.title}</h3><p className="mt-1 text-[12px] text-muted">{role.organization} · {role.location}</p></div><span className="rounded border border-line px-2.5 py-1 font-mono text-[9px] text-muted">{t("experience.footer")}</span></div>
-              <p className="mt-5 max-w-[780px] text-[13px] leading-7 text-muted">{role.summary}</p>
+              <div className="flex flex-wrap items-start justify-between gap-3"><div><p className="font-mono text-[9px] uppercase tracking-[.14em] text-teal">{role.number} / {role.period}</p><h3 className="mt-2 text-xl font-semibold">{t(roleMessageKeys[role.id].title)}</h3><p className="mt-1 text-[12px] text-muted">{role.organization} · {role.location}</p></div><span className="rounded border border-line px-2.5 py-1 font-mono text-[9px] text-muted">{t("experience.footer")}</span></div>
+              <p className="mt-5 max-w-[780px] text-[13px] leading-7 text-muted">{t(roleMessageKeys[role.id].summary)}</p>
               <div className="mt-6 grid gap-6 lg:grid-cols-[1.3fr_.7fr]">
                 <div><h4 className="mb-3 flex items-center gap-2 text-[11px] font-semibold"><Workflow size={14} className="text-teal"/> {t("experience.responsibilities")}</h4><ul className="space-y-3">{role.responsibilities.map((item)=><li key={item} className="flex gap-3 text-[12px] leading-6 text-muted"><span className="mt-[9px] h-1.5 w-1.5 shrink-0 rounded-full bg-teal"/>{item}</li>)}</ul></div>
                 <aside className="rounded border border-line bg-elev/50 p-4"><h4 className="mb-3 flex items-center gap-2 text-[11px] font-semibold"><Database size={14} className="text-teal"/> {t("experience.systems")}</h4><div className="flex flex-wrap gap-1.5">{role.systems.map((item)=><span key={item} className="rounded border border-line bg-bg px-2 py-1 font-mono text-[9px] text-muted">{item}</span>)}</div><p className="mt-4 border-t border-line pt-3 text-[10px] leading-5 text-muted">{role.note}</p></aside>
