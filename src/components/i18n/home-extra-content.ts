@@ -230,6 +230,24 @@ researchTags:["CRITTOGRAFIA","VALUTAZIONE IA","IA NEL LAVORO","MIGRAZIONE POST-Q
 }
 };
 
+const researchSources: Partial<Record<Locale,string[]>> = {
+  "zh-CN": ["NIST · 后量子安全","OPENAI · 安全与对齐","OPENAI · 经济研究","NIST · NISTIR 8547"],
+  ja: ["NIST · 耐量子セキュリティ","OPENAI · 安全性とアラインメント","OPENAI · 経済研究","NIST · NISTIR 8547"],
+  ar: ["NIST · أمن ما بعد الكم","OPENAI · السلامة والتوافق","OPENAI · أبحاث اقتصادية","NIST · NISTIR 8547"],
+  es: ["NIST · SEGURIDAD POSCUÁNTICA","OPENAI · SEGURIDAD Y ALINEACIÓN","OPENAI · INVESTIGACIÓN ECONÓMICA","NIST · NISTIR 8547"],
+  fr: ["NIST · SÉCURITÉ POST-QUANTIQUE","OPENAI · SÉCURITÉ ET ALIGNEMENT","OPENAI · RECHERCHE ÉCONOMIQUE","NIST · NISTIR 8547"],
+  pt: ["NIST · SEGURANÇA PÓS-QUÂNTICA","OPENAI · SEGURANÇA E ALINHAMENTO","OPENAI · INVESTIGAÇÃO ECONÓMICA","NIST · NISTIR 8547"],
+  ko: ["NIST · 양자 내성 보안","OPENAI · 안전성 및 정렬","OPENAI · 경제 연구","NIST · NISTIR 8547"],
+  de: ["NIST · POST-QUANTEN-SICHERHEIT","OPENAI · SICHERHEIT UND ALIGNMENT","OPENAI · WIRTSCHAFTSFORSCHUNG","NIST · NISTIR 8547"],
+  hi: ["NIST · पोस्ट-क्वांटम सुरक्षा","OPENAI · सुरक्षा और अलाइनमेंट","OPENAI · आर्थिक शोध","NIST · NISTIR 8547"],
+  it: ["NIST · SICUREZZA POST-QUANTISTICA","OPENAI · SICUREZZA E ALLINEAMENTO","OPENAI · RICERCA ECONOMICA","NIST · NISTIR 8547"]
+};
+
+export function getHomeResearchSource(locale: Locale, index: number): string {
+  const english = ["NIST · POST-QUANTUM SECURITY","OPENAI · SAFETY & ALIGNMENT","OPENAI · ECONOMIC RESEARCH","NIST · NISTIR 8547"];
+  return researchSources[locale]?.[index] ?? english[index] ?? "";
+}
+
 export function getHomeExtraCopy(locale: Locale): ExtraCopy {
   return translations[locale] ?? en;
 }
