@@ -68,10 +68,6 @@ const dictionaries: Partial<Record<Locale, Partial<Record<MessageKey, string>>>>
     "contact.yourName":"اسمك","contact.email":"البريد الإلكتروني","contact.message":"رسالتك","contact.prepare":"إعداد الرسالة","contact.mailHint":"يفتح تطبيق البريد الإلكتروني مع رسالة جاهزة للإرسال.",
     "footer.descriptor":"البرمجيات · الأنظمة · الأتمتة"
   },
-  ar: {
-    "home.tagline":"أحوّل التحديات التشغيلية المعقدة إلى برمجيات موثوقة وأتمتة ذكية وأنظمة مرنة، مع التركيز على الأشخاص الذين يعتمدون عليها.",
-    "section.projects":"مشاريع صُممت لحل مشكلات واقعية","section.capabilities":"قدرات في تطوير البرمجيات والأنظمة المحيطة بها","section.impact":"الأدلة أهم من الأوصاف","section.timeline":"مسار مهني يجمع بين الدعم والأنظمة والبرمجيات","section.stack":"تزداد قيمة التقنية عندما تربط بين العناصر","section.experience":"خبرة تشمل الأشخاص والمنصات والبنية التحتية","section.foundation":"التعلّم والمؤهلات والاتجاه المهني","section.beyondCode":"مطور عملي وفضولي","section.research":"بحث يستند إلى مصادر أولية"
-  },
   es: {
     "nav.work":"Proyectos","nav.capabilities":"Competencias","nav.experience":"Experiencia","nav.impact":"Resultados","nav.research":"Investigación","nav.credentials":"Credenciales","nav.resume":"Currículum",
     "nav.selectedProjects":"Proyectos destacados","nav.timeline":"Trayectoria","nav.aiAutomation":"IA y automatización","nav.infrastructure":"Infraestructura","nav.enterpriseSystems":"Sistemas empresariales","nav.acrossStack":"Tecnologías integrales",
@@ -138,6 +134,10 @@ const dictionaries: Partial<Record<Locale, Partial<Record<MessageKey, string>>>>
 };
 
 const extendedTranslations: Partial<Record<Locale, Partial<Record<MessageKey, string>>>> = {
+  ar: {
+    "home.tagline":"أحوّل التحديات التشغيلية المعقدة إلى برمجيات موثوقة وأتمتة ذكية وأنظمة مرنة، مع التركيز على الأشخاص الذين يعتمدون عليها.",
+    "section.projects":"مشاريع صُممت لحل مشكلات واقعية","section.capabilities":"قدرات في تطوير البرمجيات والأنظمة المحيطة بها","section.impact":"الأدلة أهم من الأوصاف","section.timeline":"مسار مهني يجمع بين الدعم والأنظمة والبرمجيات","section.stack":"تزداد قيمة التقنية عندما تربط بين العناصر","section.experience":"خبرة تشمل الأشخاص والمنصات والبنية التحتية","section.foundation":"التعلّم والمؤهلات والاتجاه المهني","section.beyondCode":"مطور عملي وفضولي","section.research":"بحث يستند إلى مصادر أولية"
+  },
   "zh-CN": {
     "home.tagline":"我将复杂的运营挑战转化为可靠的软件、智能自动化和稳健系统，并始终关注依赖这些系统的人。",
     "section.projects":"为解决真实问题而打造的项目","section.capabilities":"面向软件及其周边系统的能力","section.impact":"用成果说话","section.timeline":"从技术支持、系统到软件的职业路径","section.stack":"技术的价值在于连接","section.experience":"跨越人员、平台与基础设施的经验","section.foundation":"学习、资历与发展方向","section.beyondCode":"务实而充满好奇的创造者","section.research":"以一手资料为依据的研究"
