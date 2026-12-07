@@ -189,7 +189,7 @@ export function LogoFlipShowcase() {
             <p className="font-mono text-[9px] uppercase tracking-[.13em] text-muted">{copy.groupLabels[activeFace] ?? activeGroup.label}</p>
             <span className="font-mono text-[9px] text-subtle">{activeGroup.range} / 18</span>
           </div>
-          <div className="flex items-center gap-1.5" aria-label={`${copy.groupAria} ${activeFace + 1} of 3`}>
+          <div className="flex items-center gap-1.5" aria-label={`${copy.groupAria} ${activeFace + 1} / 3`}>
             {platformGroups.map((group, index) => (
               <span
                 key={group.label}
