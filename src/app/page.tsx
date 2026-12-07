@@ -18,6 +18,7 @@ import { getHomeDataCopy } from "@/components/i18n/home-data-content";
 import { getHomeUiCopy } from "@/components/i18n/home-ui-content";
 import { getHomeExtraCopy } from "@/components/i18n/home-extra-content";
 import { getHomeLayoutCopy } from "@/components/i18n/home-layout-content";
+import { getHomeControlsCopy } from "@/components/i18n/home-controls-content";
 
 const sectionClass = "container-narrow";
 const mono = "font-mono text-[11px] uppercase tracking-[.12em] text-muted";
@@ -173,6 +174,7 @@ function RotatingName() {
 
 function ImpactMetric({ row }: { row: (typeof impact)[number] }) {
   const { locale } = useLanguage();
+  const controls = getHomeControlsCopy(locale);
   const [display, setDisplay] = useState(row.result);
   const frame = useRef<number | null>(null);
   const started = useRef(false);
@@ -210,8 +212,8 @@ function ImpactMetric({ row }: { row: (typeof impact)[number] }) {
     return () => observer.disconnect();
   }, [runCount]);
   useEffect(() => () => { if (frame.current !== null) cancelAnimationFrame(frame.current); }, []);
-  return <button type="button" onClick={runCount} className="impact-card group text-left" aria-label={`Replay count-up for ${row.label}: ${row.result}`}>
-    <div className="flex items-start justify-between gap-3"><span className="font-mono text-[9px] uppercase tracking-[.13em] text-muted">{row.org} · {row.period}</span><span className="text-[10px] text-teal opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">Replay ↻</span></div>
+  return <button type="button" onClick={runCount} className="impact-card group text-left" aria-label={`${controls.replayCount} ${row.label}: ${row.result}`}>
+    <div className="flex items-start justify-between gap-3"><span className="font-mono text-[9px] uppercase tracking-[.13em] text-muted">{row.org} · {row.period}</span><span className="text-[10px] text-teal opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">{controls.replay}</span></div>
     <div className="mt-5 font-display text-[clamp(2rem,5vw,3rem)] leading-none tracking-[-.04em] text-fg tabular-nums">{display}</div>
     <h3 className="mt-3 text-[13px] font-semibold">{row.label}</h3>
     <p className="mt-1 text-[11px] leading-5 text-muted">{row.sub}</p>
@@ -308,7 +310,7 @@ function AgentPreview() {
         <div className="p-4"><div className="mb-4 flex items-center gap-2 text-[11px] text-white/50"><Bot size={14}/> BUILD PLAN <span className="ml-auto rounded-full bg-[#70cdbb]/10 px-2 py-1 text-[9px] text-[#70cdbb]">{ui.inProgress}</span></div><p className="mb-4 text-[13px] leading-relaxed text-white/80">{ui.workflowIntro}</p><div className="space-y-3">{[["01",ui.stage1],["02",ui.stage2],["03",ui.stage3],["04",ui.stage4]].map(([n,label],i)=><div key={n} className="flex items-center gap-3 text-[11px]"><span className="font-mono text-white/30">{n}</span><span className={"grid h-4 w-4 place-items-center rounded-full border " + (i<2 ? "border-[#70cdbb] bg-[#70cdbb] text-[#11110e]" : "border-white/25 text-white/35")}>{i<2 ? <Check size={10}/> : <span className="h-1 w-1 rounded-full bg-current"/>}</span><span className="text-white/75">{label}</span></div>)}</div><div className="mt-6 border-t border-white/10 pt-3 font-mono text-[10px] text-white/40">{ui.stagesNote}</div></div>
       </div>}
       {mode === "support" && <div className="grid gap-5 p-4 md:grid-cols-[1fr_1fr]">
-        <div><div className="mb-3 flex items-center gap-2 text-[11px] text-white/50"><Terminal size={13}/> SERVICE DESK / SAMPLE TICKET</div><div className="rounded border border-white/10 bg-white/[.035] p-3"><div className="flex justify-between gap-3"><span className="font-mono text-[10px] text-[#70cdbb]">TICKET #IT-014</span><span className="font-mono text-[9px] text-white/40">{ui.simulated}</span></div><h3 className="mt-2 text-[13px] font-semibold">{ui.ticketTitle}</h3><p className="mt-2 text-[11px] leading-5 text-white/55">{ui.ticketDescription}</p></div></div>
+        <div><div className="mb-3 flex items-center gap-2 text-[11px] text-white/50"><Terminal size={13}/> {ui.serviceDesk}</div><div className="rounded border border-white/10 bg-white/[.035] p-3"><div className="flex justify-between gap-3"><span className="font-mono text-[10px] text-[#70cdbb]">TICKET #IT-014</span><span className="font-mono text-[9px] text-white/40">{ui.simulated}</span></div><h3 className="mt-2 text-[13px] font-semibold">{ui.ticketTitle}</h3><p className="mt-2 text-[11px] leading-5 text-white/55">{ui.ticketDescription}</p></div></div>
         <div><div className="mb-3 text-[11px] text-white/50">{ui.resolutionPath}</div><div className="space-y-2">{[ui.support1,ui.support2,ui.support3,ui.support4,ui.support5].map((step,i)=><div key={step} className="flex items-center gap-3 rounded border border-white/10 px-3 py-2"><span className="font-mono text-[9px] text-[#70cdbb]">0{i+1}</span><span className="text-[10px] text-white/75">{step}</span></div>)}</div></div>
       </div>}
       {mode === "network" && <div className="p-4">
@@ -473,7 +475,7 @@ export default function Home() {
             })}</div>
             <div className="mt-6 border-t border-line pt-4 sm:flex sm:items-start sm:justify-between">
               <div><div className={mono}>{selectedTimeline.kind === "work" ? layout.timelineWorkType : layout.timelineLearningType}</div><h3 className="mt-1 text-[15px] font-semibold">{dataCopy.timeline[selectedTimeline.id]?.[0] ?? selectedTimeline.role}</h3><p className="mt-1 text-[12px] text-muted">{selectedTimeline.org}</p></div>
-              <div className="mt-3 text-left sm:mt-0 sm:text-right"><div className="font-mono text-[11px] text-teal">{selectedTimeline.startLabel} — {selectedTimeline.endLabel}</div><div className="mt-1 text-[10px] text-muted">{selectedTimeline.duration}</div></div>
+              <div className="mt-3 text-left sm:mt-0 sm:text-right"><div className="font-mono text-[11px] text-teal">{selectedTimeline.startLabel} — {selectedTimeline.endLabel}</div><div className="mt-1 text-[10px] text-muted">{selectedTimeline.duration === "Graduated" ? controls.graduated : selectedTimeline.duration === "Ongoing" ? controls.ongoing : selectedTimeline.duration.replace("mo", controls.monthAbbr).replace("yr", controls.yearAbbr)}</div></div>
             </div>
           </div>
         </div>
@@ -620,7 +622,7 @@ export default function Home() {
                   <path className="contact-spark spark-three" d="M75 37 l4 8 8 4 -8 4 -4 8 -4 -8 -8 -4 8 -4z" fill="var(--teal)" opacity=".75"/>
                 </svg>
               </div>
-              <p className="font-display text-[21px] tracking-[-.03em] text-fg">{contactMessage.trim() ? "A message is taking shape." : contactFocused ? "I'm following along." : "A good conversation starts here."}</p>
+              <p className="font-display text-[21px] tracking-[-.03em] text-fg">{contactMessage.trim() ? ui.contactVisualMessage : contactFocused ? ui.contactVisualFocused : ui.contactVisualStart}</p>
               <p className="mt-2 max-w-[270px] text-[13px] leading-6 text-muted">{contactMessage.trim() ? t("contactPreviewAdd") : t("contactPreviewSmall")}</p>
             </aside>
           </div>
