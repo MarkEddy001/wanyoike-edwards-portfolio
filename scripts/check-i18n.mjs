@@ -16,7 +16,7 @@ function objectEnd(source, open) {
       else if (char === quote) quote = null;
       continue;
     }
-    if (char === "\"" || char === "'" || char === "`") quote = char;
+    if (char === '"' || char === "'" || char === "\`") quote = char;
     else if (char === "{") depth += 1;
     else if (char === "}" && --depth === 0) return index;
   }
@@ -25,24 +25,24 @@ function objectEnd(source, open) {
 
 function objectAfter(source, marker) {
   const markerIndex = source.indexOf(marker);
-  if (markerIndex < 0) throw new Error(`Missing translation object: ${marker}`);
+  if (markerIndex < 0) throw new Error("Missing translation object: " + marker);
   const open = source.indexOf("{", markerIndex);
   return source.slice(open, objectEnd(source, open) + 1);
 }
 
 function localeObject(source, locale) {
-  const key = locale === "zh-CN" ? "\"zh-CN\"" : locale;
-  const match = new RegExp(`(?:^|\\n)\\s*${key}\\s*:\\s*\\{`).exec(source);
+  const key = locale === "zh-CN" ? '"zh-CN"' : locale;
+  const match = new RegExp('(?:^|\\n)\\s*' + key + '\\s*:\\s*\\{').exec(source);
   if (!match) return null;
   const open = source.indexOf("{", match.index + match[0].length - 1);
   return source.slice(open, objectEnd(source, open) + 1);
 }
 
 function keysOf(object) {
-  return new Set([...object.matchAll(/(?:^|[,\\n])\\s*"([^"]+)"\\s*:/g)].map((match) => match[1]));
+  return new Set([...object.matchAll(/["']?([A-Za-z][A-Za-z0-9.]*)["']?\\s*:/g)].map((match) => match[1]));
 }
 
-const languages = [...provider.matchAll(/code:\\s*"([^"]+)"/g)].map((match) => match[1]);
+const languages = [...provider.matchAll(/\\{ code: "([^"]+)"/g)].map((match) => match[1]);
 const englishCore = keysOf(objectAfter(provider, "const en: Record<CoreMessageKey, string> ="));
 const dictionaries = objectAfter(provider, "const dictionaries:");
 const extended = objectAfter(provider, "const extendedTranslations:");
@@ -72,4 +72,4 @@ if (failures.length) {
   console.error(JSON.stringify(failures, null, 2));
   process.exit(1);
 }
-console.log(`Translation dictionaries are complete: ${languages.length} locales, ${englishCore.size} core keys and ${englishHome.size} home-content keys.`);
+console.log("Translation dictionaries are complete: " + languages.length + " locales, " + englishCore.size + " core keys and " + englishHome.size + " home-content keys.");
