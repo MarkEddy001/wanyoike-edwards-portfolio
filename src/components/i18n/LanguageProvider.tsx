@@ -2,6 +2,7 @@
 
 import { createContext, useContext, useEffect, useMemo, useState } from "react";
 import type { ReactNode } from "react";
+import { homeContentTranslations, type HomeContentKey } from "./home-content";
 
 export const supportedLanguages = [
   { code: "en", label: "English", native: "English" },
@@ -18,7 +19,7 @@ export const supportedLanguages = [
 ] as const;
 
 export type Locale = (typeof supportedLanguages)[number]["code"];
-export type MessageKey =
+export type MessageKey = HomeContentKey |
   | "nav.work" | "nav.capabilities" | "nav.experience" | "nav.impact" | "nav.research" | "nav.credentials" | "nav.resume"
   | "nav.selectedProjects" | "nav.timeline" | "nav.aiAutomation" | "nav.infrastructure" | "nav.enterpriseSystems" | "nav.acrossStack"
   | "nav.aiSoftwareCv" | "nav.ictSupportCv" | "nav.downloadCv"
@@ -201,7 +202,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   const value = useMemo(() => ({
     locale,
     setLocale: (next: Locale) => setLocaleState(next),
-    t: (key: MessageKey) => extendedTranslations[locale]?.[key] ?? dictionaries[locale]?.[key] ?? en[key],
+    t: (key: MessageKey) => homeContentTranslations[locale]?.[key as HomeContentKey] ?? extendedTranslations[locale]?.[key] ?? dictionaries[locale]?.[key] ?? en[key],
   }), [locale]);
 
   return <context.Provider value={value}>{children}</context.Provider>;
