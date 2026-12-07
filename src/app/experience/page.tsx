@@ -12,74 +12,10 @@ import {
 } from "lucide-react";
 
 const roles = [
-  {
-    id: "nssf",
-    number: "01",
-    title: "IT Support Technician & Compliance Officer",
-    organization: "National Social Security Fund (NSSF)",
-    location: "Ukunda, Diani, Kwale",
-    period: "Jul 2025 – Jul 2026",
-    summary: "A role combining user-facing IT support, registration-data operations, compliance activities and exposure to enterprise infrastructure and disaster-recovery work.",
-    responsibilities: [
-      "Processed, maintained and reconciled more than 3,000 client registration records, with attention to completeness, accuracy and traceability.",
-      "Supported compliance reviews and operational record checks against internal procedures, governance requirements and applicable data-protection practices.",
-      "Participated in work associated with the Mombasa regional backup data centre, gaining exposure to DNS and DHCP services, Active Directory and domain controllers, Hyper-V virtualisation and disaster-recovery planning.",
-      "Supported network reliability activities connecting the regional environment with head-office services, including basic connectivity checks and troubleshooting.",
-      "Reviewed departmental workflows, identified repetitive administrative steps and contributed to process improvements and more consistent handling of registration information.",
-    ],
-    systems: ["Registration records", "DNS", "DHCP", "Active Directory", "Hyper-V", "Backup & recovery", "Compliance workflows"],
-    note: "The data-centre description reflects participation and exposure. It does not claim sole ownership of the infrastructure or production administration of every listed platform.",
-  },
-  {
-    id: "pjd",
-    number: "02",
-    title: "ICT / SAP Assistant",
-    organization: "P.J Dave Flowers Ltd",
-    location: "Kenya",
-    period: "Sep 2022 – Dec 2022",
-    summary: "Enterprise application support focused on SAP workflows, user enablement, documentation and helping business teams work with integrated systems.",
-    responsibilities: [
-      "Assisted with SAP implementation and module-related workflows, helping teams coordinate business information across enterprise processes.",
-      "Supported users with SAP guidance, basic troubleshooting and documentation to improve familiarity with system workflows.",
-      "Helped investigate application and user issues, escalating technical faults and supporting continuity of day-to-day operations.",
-      "Worked around business-process information and the importance of consistent data moving between departments.",
-    ],
-    systems: ["SAP workflows", "Enterprise applications", "User support", "Documentation", "Data consistency"],
-    note: "The role is described in the context of the 2022 work performed. Current SAP Activate practices are not presented as tools used during that role.",
-  },
-  {
-    id: "cmc",
-    number: "03",
-    title: "IT Support Technician",
-    organization: "CMC Motors Ltd",
-    location: "Nairobi",
-    period: "Nov 2021 – May 2022",
-    summary: "End-user computing and business-application support in an operating business environment, helping staff access dependable hardware, software and network services.",
-    responsibilities: [
-      "Installed and configured operating systems and company software, supporting a user environment of more than 100 people.",
-      "Assisted with network-device configuration and resolved user login and connectivity issues, escalating faults where specialist access was required.",
-      "Supported ERP and CRM application setup and user adoption, alongside hardware and software guidance for day-to-day users.",
-      "Helped users troubleshoot common workstation, application and access issues and communicated practical steps for restoring normal work.",
-    ],
-    systems: ["Windows / operating systems", "Workstations", "Switches & routers", "ERP", "CRM", "User support"],
-    note: "The scope describes support and assistance, not unrestricted network or server administration.",
-  },
-  {
-    id: "independent",
-    number: "04",
-    title: "Freelance & Independent Technology Projects",
-    organization: "Independent development",
-    location: "Remote",
-    period: "2026 – Present",
-    summary: "Independent software engineering and AI-security development, including an offline-first defensive security operations prototype.",
-    responsibilities: [
-      "Developing SentinelLab AI, a defensive security operations prototype focused on asset visibility, controlled access, event ingestion and security findings.",
-      "Building and testing Python / FastAPI services, authentication controls, policy checks, SQLite-backed records and replayable Wazuh alert fixtures.",
-      "Documenting architecture, scope boundaries, test evidence and the distinction between simulated lab activity and production integrations.",
-    ],
-    systems: ["Python", "FastAPI", "SQLite", "API authentication", "Policy controls", "Wazuh alert replay"],
-    note: "SentinelLab AI is an independent project in development, not a completed commercial security platform.",
-  },
+  { id: "nssf", number: "01", organization: "National Social Security Fund (NSSF)", location: "Ukunda, Diani, Kwale", period: "Jul 2025 – Jul 2026" },
+  { id: "pjd", number: "02", organization: "P.J Dave Flowers Ltd", location: "Kenya", period: "Sep 2022 – Dec 2022" },
+  { id: "cmc", number: "03", organization: "CMC Motors Ltd", location: "Nairobi", period: "Nov 2021 – May 2022" },
+  { id: "independent", number: "04", organization: "Independent development", location: "Remote", period: "2026 – Present" },
 ];
 
 const roleMessageKeys: Record<string, { title: MessageKey; summary: MessageKey }> = {
