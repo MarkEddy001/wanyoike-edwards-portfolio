@@ -541,12 +541,7 @@ export default function Home() {
             ].map((item,i)=><Reveal key={item.title} delay={i*35}><article className="h-full rounded-[4px] border border-line bg-bg p-5 transition-all duration-300 hover:-translate-y-1 hover:border-teal/50 hover:shadow-[0_14px_36px_-28px_var(--teal)]"><div className="flex items-center justify-between"><item.icon size={18} className="text-teal"/><span className="font-mono text-[9px] text-muted">0{i+1} / 06</span></div><h3 className="mt-5 text-[14px] font-semibold">{item.title}</h3><p className="mt-2 min-h-[76px] text-[11px] leading-6 text-muted">{item.desc}</p><div className="mt-4 flex flex-wrap gap-1.5">{item.tags.map(tag=><span key={tag} className="rounded border border-line px-2 py-1 font-mono text-[8px] text-muted">{tag}</span>)}</div></article></Reveal>)}
           </div>
           <Accordion type="single" collapsible className="border-t border-line">
-            {[
-              ["Who is Wanyoike Mark Edwards?","A Nairobi-based software and ICT systems professional with experience across IT support, enterprise systems, compliance and full-stack software projects."],
-              ["What kind of work is Mark interested in?","Software engineering, AI-enabled workflow automation, ICT systems, technical support, enterprise applications and technology projects with practical social impact."],
-              ["Can I request references?","Professional references are available on request. Referees’ personal contact details are intentionally not published on this public portfolio."],
-              ["Which CV should I download?","The AI & Software CV focuses on software, automation and engineering work. The ICT Support CV focuses on infrastructure, end-user support and enterprise systems."],
-            ].map(([q,a],i)=><AccordionItem key={q} value={"item-"+i} className="border-line"><AccordionTrigger className="text-left text-[13px] hover:no-underline">{q}</AccordionTrigger><AccordionContent className="max-w-[650px] text-[12px] leading-6 text-muted">{a}</AccordionContent></AccordionItem>)}
+            {[[ui.faq1q,ui.faq1a],[ui.faq2q,ui.faq2a],[ui.faq3q,ui.faq3a],[ui.faq4q,ui.faq4a]].map(([q,a],i)=><AccordionItem key={q} value={"item-"+i} className="border-line"><AccordionTrigger className="text-left text-[13px] hover:no-underline">{q}</AccordionTrigger><AccordionContent className="max-w-[650px] text-[12px] leading-6 text-muted">{a}</AccordionContent></AccordionItem>)}
           </Accordion>
         </div>
       </section>
