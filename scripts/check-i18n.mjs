@@ -61,9 +61,10 @@ const homepageModules = [
   ["home layout", homeLayout],
   ["technology showcase", homeShowcase],
   ["floating controls", homeControls],
-  ["experience page", experienceContent],
+
 ];
 const englishHome = keysOf(localeObject(homeTranslations, "en") ?? "");
+const englishExperience = keysOf(objectAfter(experienceContent, "const en:"));
 
 const failures = [];
 for (const locale of languages) {
@@ -75,14 +76,17 @@ for (const locale of languages) {
   const missingCore = [...englishCore].filter((key) => !coreKeys.has(key));
   const localeHome = keysOf(localeObject(homeTranslations, locale) ?? "");
   const missingHome = [...englishHome].filter((key) => !localeHome.has(key));
+  const experienceMarker = locale === "zh-CN" ? "const zhCN:" : locale === "pt" ? "const pt:" : "const " + locale + ":";
+  const localeExperience = keysOf(objectAfter(experienceContent, experienceMarker));
+  const missingExperience = [...englishExperience].filter((key) => !localeExperience.has(key));
   const missingHomepage = homepageModules.flatMap(([name, source]) => {
     const english = keysOf(objectAfter(source, "const en:"));
     const translated = keysOf(localeObject(objectAfter(source, "const translations:"), locale) ?? "");
     const missing = [...english].filter((key) => !translated.has(key));
     return missing.length ? [{ module: name, missing }] : [];
   });
-  if (missingCore.length || missingHome.length || missingHomepage.length) {
-    failures.push({ locale, missingCore, missingHome, missingHomepage });
+  if (missingCore.length || missingHome.length || missingHomepage.length || missingExperience.length) {
+    failures.push({ locale, missingCore, missingHome, missingHomepage, missingExperience });
   }
 }
 
@@ -94,4 +98,4 @@ if (failures.length) {
   console.error(JSON.stringify(failures, null, 2));
   process.exit(1);
 }
-console.log("Translation dictionaries are complete: " + languages.length + " locales, " + englishCore.size + " core keys, " + englishHome.size + " shared home keys and " + homepageModules.length + " complete homepage content modules.");
+console.log("Translation dictionaries are complete: " + languages.length + " locales, " + englishCore.size + " core keys, " + englishHome.size + " shared home keys and " + homepageModules.length + " complete homepage content modules and the experience page.");
