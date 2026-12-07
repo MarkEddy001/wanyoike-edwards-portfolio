@@ -21,7 +21,7 @@ export function AnnouncementBar() {
         <span className="announcement-marquee">
           <span className={`announcement-marquee-track ${isPaused ? "is-paused" : ""}`}>
             <span className="announcement-marquee-copy">{ui.announcementMarquee}</span>
-            <span className="announcement-marquee-copy" aria-hidden="true">{announcement}</span>
+            <span className="announcement-marquee-copy" aria-hidden="true">{ui.announcementMarquee}</span>
           </span>
         </span>
         <button
