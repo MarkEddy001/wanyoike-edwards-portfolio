@@ -96,6 +96,7 @@ const serviceDetails = {
 } as const;
 
 export default function ExperiencePage() {
+  const { t } = useLanguage();
   const [activeStage, setActiveStage] = useState(0);
   const [activeService, setActiveService] = useState<keyof typeof serviceDetails>("dns");
 
