@@ -333,6 +333,7 @@ export default function Home() {
   const ui = getHomeUiCopy(locale);
   const extra = getHomeExtraCopy(locale);
   const layout = getHomeLayoutCopy(locale);
+  const controls = getHomeControlsCopy(locale);
   const [contactStatus, setContactStatus] = useState("");
   const [timelineFilter, setTimelineFilter] = useState<"all" | "work" | "learning">("all");
   const [activeTimeline, setActiveTimeline] = useState("nssf");
