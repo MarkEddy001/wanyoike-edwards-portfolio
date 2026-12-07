@@ -325,7 +325,7 @@ export default function Home() {
     const form = event.currentTarget;
     const website = (new FormData(form).get("website") ?? "").toString();
     if (website) return;
-    setContactStatus("Sending your message…");
+    setContactStatus(t("contactSending"));
     try {
       const response = await fetch("/api/contact", {
         method: "POST",
@@ -333,17 +333,17 @@ export default function Home() {
         body: JSON.stringify({ name: contactName.trim(), email: contactEmail.trim(), message: contactMessage.trim(), website }),
       });
       if (response.ok) {
-        setContactStatus("Your message has been sent. Thank you.");
+        setContactStatus(t("contactSent"));
         setContactName("");
         setContactEmail("");
         setContactMessage("");
         form.reset();
         return;
       }
-      if (response.status === 503) setContactStatus("Direct delivery is not configured yet. Opening your email app instead.");
+      if (response.status === 503) setContactStatus(t("contactFallback"));
       else throw new Error("Message delivery is temporarily unavailable.");
     } catch {
-      setContactStatus("Direct delivery is unavailable. Opening your email app instead.");
+      setContactStatus(t("contactFallback"));
     }
     const subject = `Portfolio enquiry from ${contactName.trim()}`;
     const body = `Name: ${contactName.trim()}\nEmail: ${contactEmail.trim()}\n\n${contactMessage.trim()}`;
@@ -386,14 +386,14 @@ export default function Home() {
 
       <section className="border-y border-line bg-elev/45 py-16 sm:py-20">
         <div className={sectionClass}>
-          <div className="mb-6 flex items-end justify-between gap-4"><div><span className={mono}>A WORKING METHOD</span><h2 className="mt-2 font-display text-[clamp(1.8rem,5vw,3rem)] leading-tight tracking-[-.04em]">From a messy problem<br/>to a working system.</h2></div><span className="hidden font-mono text-[10px] text-muted sm:block">FIG. 01 / PROCESS</span></div>
+          <div className="mb-6 flex items-end justify-between gap-4"><div><span className={mono}>{t("methodEyebrow")}</span><h2 className="mt-2 font-display text-[clamp(1.8rem,5vw,3rem)] leading-tight tracking-[-.04em]">{t("methodTitle")}</h2></div><span className="hidden font-mono text-[10px] text-muted sm:block">FIG. 01 / PROCESS</span></div>
           <AgentPreview />
-          <p className="mt-4 max-w-[650px] text-[12px] leading-6 text-muted">A visual concept for how I approach technical work: understand the existing environment, make a plan, implement carefully, then verify and document. This is a portfolio illustration, not a live agent session.</p>
+          <p className="mt-4 max-w-[650px] text-[12px] leading-6 text-muted">{t("methodDescription")}</p>
         </div>
       </section>
 
       <section id="work" className={sectionClass + " py-16 sm:py-20"}>
-        <Reveal><SectionHeading eyebrow="01 / SELECTED WORK" title={t("section.projects")} description="A portfolio of independent builds and explorations across cultural AI, health information, application security, Web3, defensive security and energy-efficiency systems." /></Reveal>
+        <Reveal><SectionHeading eyebrow="01 / SELECTED WORK" title={t("section.projects")} description="{t("projectsDescription")}" /></Reveal>
         <div className="grid gap-3">
           {projects.map((project, index) => <Reveal key={project.id} delay={index * 70}>
             <article className="group grid gap-5 rounded-[4px] border border-line bg-elev/55 p-4 transition-colors hover:bg-elev sm:grid-cols-[.78fr_1.22fr] sm:items-center sm:p-5">
@@ -407,11 +407,11 @@ export default function Home() {
                 <div className={mono}>{project.label}</div><h3 className="mt-2 text-[17px] font-semibold tracking-tight">{project.title}</h3><p className="mt-2 text-[13px] leading-6 text-muted">{project.summary}</p>
                 <div className="mt-4 flex flex-wrap gap-1.5">{project.stack.map((tech) => <span key={tech} className="rounded-[3px] border border-line px-2 py-1 font-mono text-[9px] text-muted">{tech}</span>)}</div>
                 <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2">
-                  {project.href && <a className="link-accent text-[12px]" href={project.href} target={project.href.startsWith("/") ? undefined : "_blank"} rel={project.href.startsWith("/") ? undefined : "noreferrer"}>{project.hrefLabel || "Open project"} <ArrowUpRight size={13}/></a>}
-                  {project.demo && <a className="link-accent text-[12px]" href={project.demo} target="_blank" rel="noreferrer">Live demo <ArrowUpRight size={13}/></a>}
+                  {project.href && <a className="link-accent text-[12px]" href={project.href} target={project.href.startsWith("/") ? undefined : "_blank"} rel={project.href.startsWith("/") ? undefined : "noreferrer"}>{project.hrefLabel || t("actionOpenProject")} <ArrowUpRight size={13}/></a>}
+                  {project.demo && <a className="link-accent text-[12px]" href={project.demo} target="_blank" rel="noreferrer">{t("actionLiveDemo")} <ArrowUpRight size={13}/></a>}
                   {project.repo && <a className="link-accent text-[12px]" href={project.repo} target="_blank" rel="noreferrer"><Github size={13}/> Source code <ArrowUpRight size={13}/></a>}
-                  {project.presentation && <a className="link-accent text-[12px]" href={project.presentation} target="_blank" rel="noreferrer">Presentation <ArrowUpRight size={13}/></a>}
-                  {project.video && <a className="link-accent text-[12px]" href={project.video} target="_blank" rel="noreferrer">Demo video <ArrowUpRight size={13}/></a>}
+                  {project.presentation && <a className="link-accent text-[12px]" href={project.presentation} target="_blank" rel="noreferrer">{t("actionPresentation")} <ArrowUpRight size={13}/></a>}
+                  {project.video && <a className="link-accent text-[12px]" href={project.video} target="_blank" rel="noreferrer">{t("actionDemoVideo")} <ArrowUpRight size={13}/></a>}
                 </div>
               </div>
             </article>
@@ -421,7 +421,7 @@ export default function Home() {
 
       <section id="capabilities" className="border-y border-line bg-elev/35 py-16 sm:py-20">
         <div className={sectionClass}>
-          <Reveal><SectionHeading eyebrow="02 / CAPABILITIES" title={t("section.capabilities")} description="A practical mix of engineering, infrastructure and operational experience—connecting the application layer to the people and processes that depend on it." /></Reveal>
+          <Reveal><SectionHeading eyebrow="02 / CAPABILITIES" title={t("section.capabilities")} description="{t("capabilitiesDescription")}" /></Reveal>
           <div className="divide-y divide-line border-y border-line">
             {capabilities.map((item, i) => <Reveal key={i} delay={i * 35} className="grid gap-2 py-5 sm:grid-cols-[.65fr_1.35fr] sm:gap-8"><div className="flex items-start gap-3"><span className="font-mono text-[10px] text-teal">0{i+1}</span><h3 className="text-[14px] font-semibold">{item.title.join(" ")}</h3></div><p className="text-[13px] leading-6 text-muted">{item.body}</p></Reveal>)}
           </div>
@@ -433,14 +433,14 @@ export default function Home() {
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {impact.map((row) => <ImpactMetric key={row.label} row={row} />)}
         </div>
-        <p className="mt-4 text-[10px] leading-5 text-muted">Figures reflect the experience and project details supplied in the CVs; they are not independently audited benchmarks. Select any metric to replay its count-up animation.</p>
+        <p className="mt-4 text-[10px] leading-5 text-muted">{t("impactNote")}</p>
       </section>
 
       <section id="timeline" className="border-y border-line bg-elev/35 py-16 sm:py-20">
         <div className={sectionClass}>
           <Reveal><SectionHeading eyebrow="04 / CAREER TIMELINE" title={t("section.timeline")} description="Select a milestone to see the role or learning experience behind it." /></Reveal>
           <div className="mb-5 flex flex-wrap items-center gap-2">
-            {(["all","work","learning"] as const).map((f) => <button key={f} onClick={() => setTimelineFilter(f)} className={"rounded-full border px-3 py-1.5 font-mono text-[10px] uppercase tracking-wider transition-colors " + (timelineFilter === f ? "border-fg bg-fg text-bg" : "border-line text-muted hover:border-line-strong")}>{f === "all" ? "All milestones" : f}</button>)}
+            {(["all","work","learning"] as const).map((f) => <button key={f} onClick={() => setTimelineFilter(f)} className={"rounded-full border px-3 py-1.5 font-mono text-[10px] uppercase tracking-wider transition-colors " + (timelineFilter === f ? "border-fg bg-fg text-bg" : "border-line text-muted hover:border-line-strong")}>{f === "all" ? t("timelineAll") : f === "work" ? t("timelineWork") : t("timelineLearning")}</button>)}
           </div>
           <div className="rounded-[4px] border border-line bg-bg p-4 sm:p-6">
             <div className="mb-5 flex justify-between font-mono text-[9px] text-muted"><span>2021</span><span>2022</span><span>2023</span><span>2024</span><span>2025</span><span>2026</span></div>
@@ -477,9 +477,9 @@ export default function Home() {
         <div className={sectionClass}>
           <Reveal><SectionHeading eyebrow="06 / EXPERIENCE" title={t("section.experience")} description="From enterprise IT support and registration operations to SAP workflows and independent software development. Explore the responsibilities, systems and technical context behind each role." /></Reveal>
           <div className="grid gap-3 sm:grid-cols-2">
-            {experience.map((role,i)=><Reveal key={role.id} delay={i*45}><article className="h-full rounded-[4px] border border-line bg-bg p-5 transition-all duration-300 hover:-translate-y-1 hover:border-teal/40"><div className="font-mono text-[9px] uppercase tracking-wider text-teal">{role.period}</div><h3 className="mt-2 text-[15px] font-semibold">{role.title}</h3><p className="mt-1 text-[11px] text-muted">{role.org} · {role.place}</p><p className="mt-4 text-[11px] leading-5 text-muted">{role.bullets[0]}</p><span className="mt-4 inline-flex items-center gap-1 text-[10px] text-teal">Explore role details <ArrowUpRight size={12}/></span></article></Reveal>)}
+            {experience.map((role,i)=><Reveal key={role.id} delay={i*45}><article className="h-full rounded-[4px] border border-line bg-bg p-5 transition-all duration-300 hover:-translate-y-1 hover:border-teal/40"><div className="font-mono text-[9px] uppercase tracking-wider text-teal">{role.period}</div><h3 className="mt-2 text-[15px] font-semibold">{role.title}</h3><p className="mt-1 text-[11px] text-muted">{role.org} · {role.place}</p><p className="mt-4 text-[11px] leading-5 text-muted">{role.bullets[0]}</p><span className="mt-4 inline-flex items-center gap-1 text-[10px] text-teal">{t("actionExploreRole")} <ArrowUpRight size={12}/></span></article></Reveal>)}
           </div>
-          <div className="mt-6"><a href="/experience" className="pill-outline inline-flex">View detailed professional experience <ArrowUpRight size={14}/></a></div>
+          <div className="mt-6"><a href="/experience" className="pill-outline inline-flex">{t("actionViewExperience")} <ArrowUpRight size={14}/></a></div>
         </div>
       </section>
 
@@ -543,7 +543,7 @@ export default function Home() {
 
       <section id="research" className="border-y border-line bg-elev/35 py-20 sm:py-24">
         <div className={sectionClass}>
-          <Reveal><SectionHeading eyebrow="08 / RESEARCH & INTELLIGENCE" title={t("section.research")} description="A curated research desk covering intelligent systems, AI evaluation and cryptographic resilience. Each update links to its original publisher and carries its publication date." /></Reveal>
+          <Reveal><SectionHeading eyebrow="08 / RESEARCH & INTELLIGENCE" title={t("section.research")} description="{t("researchDescription")}" /></Reveal>
           <div className="mb-5 flex flex-wrap items-center justify-between gap-3 border-y border-line py-3">
             <span className="font-mono text-[9px] uppercase tracking-[.14em] text-muted">Editorial feed / verified sources</span>
             <span className="inline-flex items-center gap-2 font-mono text-[9px] text-teal"><span className="h-1.5 w-1.5 rounded-full bg-teal"/> SOURCE-LINKED UPDATES</span>
@@ -560,11 +560,11 @@ export default function Home() {
                 <div className="mt-5 font-mono text-[9px] uppercase tracking-[.12em] text-muted">{item.source}</div>
                 <h3 className="mt-2 text-[17px] font-semibold tracking-tight">{item.title}</h3>
                 <p className="mt-3 flex-1 text-[12px] leading-6 text-muted">{item.desc}</p>
-                <a href={item.url} target="_blank" rel="noreferrer" className="mt-5 inline-flex w-fit items-center gap-2 border-t border-line pt-3 font-mono text-[9px] uppercase tracking-wider text-teal transition-colors hover:text-fg">Read original source <ArrowUpRight size={12}/></a>
+                <a href={item.url} target="_blank" rel="noreferrer" className="mt-5 inline-flex w-fit items-center gap-2 border-t border-line pt-3 font-mono text-[9px] uppercase tracking-wider text-teal transition-colors hover:text-fg">{t("actionReadSource")} <ArrowUpRight size={12}/></a>
               </article>
             </Reveal>)}
           </div>
-          <p className="mt-5 text-[10px] leading-5 text-muted">Editorial note: summaries are written for this portfolio; original findings, publication dates and claims belong to the linked publishers. This page is a curated feed, not an autonomous live research agent.</p>
+          <p className="mt-5 text-[10px] leading-5 text-muted">{t("researchEditorialNote")}</p>
         </div>
       </section>
 
@@ -574,14 +574,14 @@ export default function Home() {
           <div className="mt-4 grid gap-8 lg:grid-cols-[minmax(0,1.15fr)_minmax(250px,.85fr)] lg:gap-12">
             <div>
               <h2 className="max-w-[560px] font-display text-[clamp(2.3rem,6vw,4.1rem)] leading-[1.02] tracking-[-.05em]">{t("home.haveSystem")}</h2>
-              <p className="mt-4 max-w-[520px] text-[14px] leading-7 text-muted">Tell me what you’re working on, what feels difficult and what a useful outcome would look like. I’m interested in thoughtful work across software, AI, automation and systems.</p>
+              <p className="mt-4 max-w-[520px] text-[14px] leading-7 text-muted">{t("contactIntro")}</p>
               <form className="contact-form mt-7 space-y-4" onSubmit={handleContactSubmit} onFocus={() => setContactFocused(true)} onBlur={() => setContactFocused(false)}>
                 <label className="sr-only" aria-hidden="true">Leave this field empty<input type="text" name="website" tabIndex={-1} autoComplete="off"/></label>
                 <div className="grid gap-4 sm:grid-cols-2">
-                  <label className="block"><span className="mb-2 block font-mono text-[10px] uppercase tracking-[.12em] text-muted">{t("contact.yourName")}</span><input required autoComplete="name" value={contactName} onChange={(event) => setContactName(event.target.value)} placeholder="How should I address you?" className="contact-input"/></label>
+                  <label className="block"><span className="mb-2 block font-mono text-[10px] uppercase tracking-[.12em] text-muted">{t("contact.yourName")}</span><input required autoComplete="name" value={contactName} onChange={(event) => setContactName(event.target.value)} placeholder={t("contactNamePlaceholder")} className="contact-input"/></label>
                   <label className="block"><span className="mb-2 block font-mono text-[10px] uppercase tracking-[.12em] text-muted">{t("contact.email")}</span><input required type="email" autoComplete="email" value={contactEmail} onChange={(event) => setContactEmail(event.target.value)} placeholder="you@example.com" className="contact-input"/></label>
                 </div>
-                <label className="block"><span className="mb-2 block font-mono text-[10px] uppercase tracking-[.12em] text-muted">{t("contact.message")}</span><textarea required rows={4} value={contactMessage} onChange={(event) => setContactMessage(event.target.value)} placeholder="A little context about what you have in mind..." className="contact-input resize-y"/></label>
+                <label className="block"><span className="mb-2 block font-mono text-[10px] uppercase tracking-[.12em] text-muted">{t("contact.message")}</span><textarea required rows={4} value={contactMessage} onChange={(event) => setContactMessage(event.target.value)} placeholder={t("contactMessagePlaceholder")} className="contact-input resize-y"/></label>
                 <div className="flex flex-wrap items-center gap-3">
                   <button type="submit" className="pill-primary">{t("contact.prepare")} <ArrowUpRight size={15}/></button>
                   <span role="status" aria-live="polite" className="text-[12px] leading-5 text-muted">{contactStatus || t("contact.mailHint")}</span>
@@ -607,7 +607,7 @@ export default function Home() {
                 </svg>
               </div>
               <p className="font-display text-[21px] tracking-[-.03em] text-fg">{contactMessage.trim() ? "A message is taking shape." : contactFocused ? "I'm following along." : "A good conversation starts here."}</p>
-              <p className="mt-2 max-w-[270px] text-[13px] leading-6 text-muted">{contactMessage.trim() ? "Add any final details, then prepare your message." : "A small note is enough to get the conversation moving."}</p>
+              <p className="mt-2 max-w-[270px] text-[13px] leading-6 text-muted">{contactMessage.trim() ? t("contactPreviewAdd") : t("contactPreviewSmall")}</p>
             </aside>
           </div>
           <div className="mt-8 flex flex-wrap items-center gap-1.5 border-t border-line pt-5 sm:gap-2" aria-label="Contact and profile links">
