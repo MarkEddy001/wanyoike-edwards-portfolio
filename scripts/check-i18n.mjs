@@ -9,6 +9,7 @@ const homeExtra = read("../src/components/i18n/home-extra-content.ts");
 const homeLayout = read("../src/components/i18n/home-layout-content.ts");
 const homeShowcase = read("../src/components/i18n/home-showcase-content.ts");
 const homeControls = read("../src/components/i18n/home-controls-content.ts");
+const experienceContent = read("../src/components/i18n/experience-content.ts");
 
 function objectEnd(source, open) {
   let depth = 0;
@@ -45,7 +46,7 @@ function localeObject(source, locale) {
 }
 
 function keysOf(object) {
-  return new Set([...object.matchAll(/(?:^|[,{]|\n)\s*["\']?([A-Za-z][A-Za-z0-9.]*)["\']?\s*:/g)].map((match) => match[1]));
+  return new Set([...object.matchAll(/(?:^|[,{]|\n)\s*["\']?([A-Za-z][A-Za-z0-9.-]*)["\']?\s*:/g)].map((match) => match[1]));
 }
 
 const languages = [...provider.matchAll(/\{ code: "([^"]+)"/g)].map((match) => match[1]);
@@ -60,6 +61,7 @@ const homepageModules = [
   ["home layout", homeLayout],
   ["technology showcase", homeShowcase],
   ["floating controls", homeControls],
+  ["experience page", experienceContent],
 ];
 const englishHome = keysOf(localeObject(homeTranslations, "en") ?? "");
 
