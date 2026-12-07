@@ -16,7 +16,7 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import { useLanguage } from "@/components/i18n/LanguageProvider";
 import { getHomeDataCopy } from "@/components/i18n/home-data-content";
 import { getHomeUiCopy } from "@/components/i18n/home-ui-content";
-import { getHomeExtraCopy } from "@/components/i18n/home-extra-content";
+import { getHomeExtraCopy, getHomeResearchSource } from "@/components/i18n/home-extra-content";
 import { getHomeLayoutCopy } from "@/components/i18n/home-layout-content";
 import { getHomeControlsCopy } from "@/components/i18n/home-controls-content";
 
@@ -573,7 +573,7 @@ export default function Home() {
             ].map((item,i)=><Reveal key={item.url} delay={i*45}>
               <article className="research-card group flex h-full flex-col rounded-[5px] border border-line bg-bg p-5 sm:p-6">
                 <div className="flex items-center justify-between gap-3"><span className="font-mono text-[9px] text-teal">{item.date}</span><span className="font-mono text-[9px] tracking-[.12em] text-muted">{extra.researchTags[i] ?? item.tag}</span></div>
-                <div className="mt-5 font-mono text-[9px] uppercase tracking-[.12em] text-muted">{item.source}</div>
+                <div className="mt-5 font-mono text-[9px] uppercase tracking-[.12em] text-muted">{getHomeResearchSource(locale, i)}</div>
                 <h3 className="mt-2 text-[17px] font-semibold tracking-tight">{extra.research[i]?.[0] ?? item.title}</h3>
                 <p className="mt-3 flex-1 text-[12px] leading-6 text-muted">{extra.research[i]?.[1] ?? item.desc}</p>
                 <a href={item.url} target="_blank" rel="noreferrer" className="mt-5 inline-flex w-fit items-center gap-2 border-t border-line pt-3 font-mono text-[9px] uppercase tracking-wider text-teal transition-colors hover:text-fg">{t("actionReadSource")} <ArrowUpRight size={12}/></a>
