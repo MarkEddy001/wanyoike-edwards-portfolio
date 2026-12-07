@@ -12,7 +12,7 @@ function objectEnd(source, open) {
     const char = source[index];
     if (quote) {
       if (escaped) escaped = false;
-      else if (char === "\\\\") escaped = true;
+      else if (char === "\\") escaped = true;
       else if (char === quote) quote = null;
       continue;
     }
@@ -32,7 +32,7 @@ function objectAfter(source, marker) {
 
 function localeObject(source, locale) {
   const key = locale === "zh-CN" ? "\"zh-CN\"" : locale;
-  const match = new RegExp(`(?:^|\\n)\\s*${key.replace(/[.*+?^${}()|[\\]\\\\]/g, "\\\\$&")}\\s*:\\s*\\{`).exec(source);
+  const match = new RegExp(`(?:^|\\n)\\s*${key}\\s*:\\s*\\{`).exec(source);
   if (!match) return null;
   const open = source.indexOf("{", match.index + match[0].length - 1);
   return source.slice(open, objectEnd(source, open) + 1);
