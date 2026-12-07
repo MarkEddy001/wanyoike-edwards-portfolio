@@ -14,6 +14,7 @@ import { Reveal } from "@/components/site/Reveal";
 import { LogoFlipShowcase } from "@/components/site/LogoFlipShowcase";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { useLanguage } from "@/components/i18n/LanguageProvider";
+import { getHomeDataCopy } from "@/components/i18n/home-data-content";
 
 const sectionClass = "container-narrow";
 const mono = "font-mono text-[11px] uppercase tracking-[.12em] text-muted";
@@ -311,7 +312,8 @@ function SectionHeading({ eyebrow, title, description }: { eyebrow: string; titl
 }
 
 export default function Home() {
-  const { t } = useLanguage();
+  const { t, locale } = useLanguage();
+  const dataCopy = getHomeDataCopy(locale);
   const [contactStatus, setContactStatus] = useState("");
   const [timelineFilter, setTimelineFilter] = useState<"all" | "work" | "learning">("all");
   const [activeTimeline, setActiveTimeline] = useState("nssf");
@@ -395,7 +397,7 @@ export default function Home() {
       <section id="work" className={sectionClass + " py-16 sm:py-20"}>
         <Reveal><SectionHeading eyebrow="01 / SELECTED WORK" title={t("section.projects")} description={t("projectsDescription")} /></Reveal>
         <div className="grid gap-3">
-          {projects.map((project, index) => <Reveal key={project.id} delay={index * 70}>
+          {projects.map((project, index) => { const [projectLabel, projectSummary] = dataCopy.projects[project.id] ?? [project.label, project.summary]; return <Reveal key={project.id} delay={index * 70}>
             <article className="group grid gap-5 rounded-[4px] border border-line bg-elev/55 p-4 transition-colors hover:bg-elev sm:grid-cols-[.78fr_1.22fr] sm:items-center sm:p-5">
               <div className={"project-tile tile-" + project.tileVariant}>
                 <div className="relative z-10 flex h-full flex-col justify-between p-4">
@@ -404,7 +406,7 @@ export default function Home() {
                 </div>
               </div>
               <div className="py-1">
-                <div className={mono}>{project.label}</div><h3 className="mt-2 text-[17px] font-semibold tracking-tight">{project.title}</h3><p className="mt-2 text-[13px] leading-6 text-muted">{project.summary}</p>
+                <div className={mono}>{projectLabel}</div><h3 className="mt-2 text-[17px] font-semibold tracking-tight">{project.title}</h3><p className="mt-2 text-[13px] leading-6 text-muted">{projectSummary}</p>
                 <div className="mt-4 flex flex-wrap gap-1.5">{project.stack.map((tech) => <span key={tech} className="rounded-[3px] border border-line px-2 py-1 font-mono text-[9px] text-muted">{tech}</span>)}</div>
                 <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2">
                   {project.href && <a className="link-accent text-[12px]" href={project.href} target={project.href.startsWith("/") ? undefined : "_blank"} rel={project.href.startsWith("/") ? undefined : "noreferrer"}>{project.hrefLabel || t("actionOpenProject")} <ArrowUpRight size={13}/></a>}
@@ -415,7 +417,7 @@ export default function Home() {
                 </div>
               </div>
             </article>
-          </Reveal>)}
+          </Reveal>; })}
         </div>
       </section>
 
@@ -423,7 +425,7 @@ export default function Home() {
         <div className={sectionClass}>
           <Reveal><SectionHeading eyebrow="02 / CAPABILITIES" title={t("section.capabilities")} description={t("capabilitiesDescription")} /></Reveal>
           <div className="divide-y divide-line border-y border-line">
-            {capabilities.map((item, i) => <Reveal key={i} delay={i * 35} className="grid gap-2 py-5 sm:grid-cols-[.65fr_1.35fr] sm:gap-8"><div className="flex items-start gap-3"><span className="font-mono text-[10px] text-teal">0{i+1}</span><h3 className="text-[14px] font-semibold">{item.title.join(" ")}</h3></div><p className="text-[13px] leading-6 text-muted">{item.body}</p></Reveal>)}
+            {capabilities.map((item, i) => { const [title, body] = dataCopy.capabilities[i] ?? [item.title.join(" "), item.body]; return <Reveal key={i} delay={i * 35} className="grid gap-2 py-5 sm:grid-cols-[.65fr_1.35fr] sm:gap-8"><div className="flex items-start gap-3"><span className="font-mono text-[10px] text-teal">0{i+1}</span><h3 className="text-[14px] font-semibold">{title}</h3></div><p className="text-[13px] leading-6 text-muted">{body}</p></Reveal>; })}
           </div>
         </div>
       </section>
@@ -431,7 +433,7 @@ export default function Home() {
       <section id="impact" className={sectionClass + " py-16 sm:py-20"}>
         <Reveal><SectionHeading eyebrow="03 / SELECTED IMPACT" title={t("section.impact")} description="A few concrete outcomes and scale indicators drawn from the roles and projects documented in my CV." /></Reveal>
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {impact.map((row) => <ImpactMetric key={row.label} row={row} />)}
+          {impact.map((row, index) => <ImpactMetric key={row.label} row={{ ...row, label: dataCopy.impact[index]?.[0] ?? row.label, sub: dataCopy.impact[index]?.[1] ?? row.sub, resultNote: row.resultNote && locale !== "en" ? (locale === "zh-CN" ? "区域站点" : locale === "ja" ? "地域拠点" : locale === "ar" ? "موقع إقليمي" : locale === "es" ? "sede regional" : locale === "fr" ? "site régional" : locale === "pt" ? "local regional" : locale === "ko" ? "지역 거점" : locale === "de" ? "regionaler Standort" : locale === "hi" ? "क्षेत्रीय साइट" : "sede regionale") : row.resultNote }} />)}
         </div>
         <p className="mt-4 text-[10px] leading-5 text-muted">{t("impactNote")}</p>
       </section>
@@ -444,16 +446,16 @@ export default function Home() {
           </div>
           <div className="rounded-[4px] border border-line bg-bg p-4 sm:p-6">
             <div className="mb-5 flex justify-between font-mono text-[9px] text-muted"><span>2021</span><span>2022</span><span>2023</span><span>2024</span><span>2025</span><span>2026</span></div>
-            <div className="space-y-4">{filteredTimeline.map((item) => {
+            <div className="space-y-4">{filteredTimeline.map((item) => { const [localizedRole, localizedShort] = dataCopy.timeline[item.id] ?? [item.role, item.short];
               const left = Math.max(0, ((item.start - 2021) / 5.95) * 100);
               const width = Math.max(item.end === item.start ? 1.5 : 2.5, ((item.end - item.start) / 5.95) * 100);
               return <button key={item.id} onClick={() => setActiveTimeline(item.id)} className="group grid w-full grid-cols-[105px_1fr] items-center gap-3 text-left sm:grid-cols-[145px_1fr]">
-                <span className={"truncate text-[10px] " + (activeTimeline === item.id ? "font-semibold text-fg" : "text-muted")}>{item.short}</span>
+                <span className={"truncate text-[10px] " + (activeTimeline === item.id ? "font-semibold text-fg" : "text-muted")}>{localizedShort}</span>
                 <span className="relative h-5 rounded-[2px] bg-elev-2"><span className={"absolute top-0 h-full rounded-[2px] transition-all " + (activeTimeline === item.id ? "bg-teal" : item.kind === "work" ? "bg-fg/45 group-hover:bg-fg/70" : "bg-accent/55 group-hover:bg-accent")} style={{left: left + "%", width: width + "%"}} /></span>
               </button>;
             })}</div>
             <div className="mt-6 border-t border-line pt-4 sm:flex sm:items-start sm:justify-between">
-              <div><div className={mono}>{selectedTimeline.kind === "work" ? "WORK EXPERIENCE" : "EDUCATION / PROJECT"}</div><h3 className="mt-1 text-[15px] font-semibold">{selectedTimeline.role}</h3><p className="mt-1 text-[12px] text-muted">{selectedTimeline.org}</p></div>
+              <div><div className={mono}>{selectedTimeline.kind === "work" ? "WORK EXPERIENCE" : "EDUCATION / PROJECT"}</div><h3 className="mt-1 text-[15px] font-semibold">{dataCopy.timeline[selectedTimeline.id]?.[0] ?? selectedTimeline.role}</h3><p className="mt-1 text-[12px] text-muted">{selectedTimeline.org}</p></div>
               <div className="mt-3 text-left sm:mt-0 sm:text-right"><div className="font-mono text-[11px] text-teal">{selectedTimeline.startLabel} — {selectedTimeline.endLabel}</div><div className="mt-1 text-[10px] text-muted">{selectedTimeline.duration}</div></div>
             </div>
           </div>
@@ -477,7 +479,7 @@ export default function Home() {
         <div className={sectionClass}>
           <Reveal><SectionHeading eyebrow="06 / EXPERIENCE" title={t("section.experience")} description="From enterprise IT support and registration operations to SAP workflows and independent software development. Explore the responsibilities, systems and technical context behind each role." /></Reveal>
           <div className="grid gap-3 sm:grid-cols-2">
-            {experience.map((role,i)=><Reveal key={role.id} delay={i*45}><article className="h-full rounded-[4px] border border-line bg-bg p-5 transition-all duration-300 hover:-translate-y-1 hover:border-teal/40"><div className="font-mono text-[9px] uppercase tracking-wider text-teal">{role.period}</div><h3 className="mt-2 text-[15px] font-semibold">{role.title}</h3><p className="mt-1 text-[11px] text-muted">{role.org} · {role.place}</p><p className="mt-4 text-[11px] leading-5 text-muted">{role.bullets[0]}</p><span className="mt-4 inline-flex items-center gap-1 text-[10px] text-teal">{t("actionExploreRole")} <ArrowUpRight size={12}/></span></article></Reveal>)}
+            {experience.map((role,i)=>{ const [localizedTitle, localizedBullet] = dataCopy.experience[role.id] ?? [role.title, role.bullets[0]]; return <Reveal key={role.id} delay={i*45}><article className="h-full rounded-[4px] border border-line bg-bg p-5 transition-all duration-300 hover:-translate-y-1 hover:border-teal/40"><div className="font-mono text-[9px] uppercase tracking-wider text-teal">{role.period}</div><h3 className="mt-2 text-[15px] font-semibold">{localizedTitle}</h3><p className="mt-1 text-[11px] text-muted">{role.org} · {role.place}</p><p className="mt-4 text-[11px] leading-5 text-muted">{localizedBullet}</p><span className="mt-4 inline-flex items-center gap-1 text-[10px] text-teal">{t("actionExploreRole")} <ArrowUpRight size={12}/></span></article></Reveal>; })}
           </div>
           <div className="mt-6"><a href="/experience" className="pill-outline inline-flex">{t("actionViewExperience")} <ArrowUpRight size={14}/></a></div>
         </div>
@@ -486,7 +488,7 @@ export default function Home() {
       <section id="foundation" className={sectionClass + " py-16 sm:py-20"}>
         <Reveal><SectionHeading eyebrow="07 / FOUNDATION" title={t("section.foundation")} description="Formal training and focused learning have supported a career that moves between software, infrastructure and service delivery." /></Reveal>
         <div className="grid gap-8 md:grid-cols-2">
-          <div><div className="mb-4 flex items-center gap-2"><GraduationCap size={16} className="text-teal"/><h3 className="text-[13px] font-semibold">Education</h3></div><div className="space-y-3">{education.map(e=><div key={e.title} className="border-l border-line-strong pl-4"><div className={mono}>{e.date}</div><h4 className="mt-1 text-[13px] font-semibold">{e.title}</h4><p className="mt-1 text-[11px] text-muted">{e.org}</p><p className="mt-2 text-[11px] leading-5 text-muted">{e.detail}</p></div>)}</div></div>
+          <div><div className="mb-4 flex items-center gap-2"><GraduationCap size={16} className="text-teal"/><h3 className="text-[13px] font-semibold">Education</h3></div><div className="space-y-3">{education.map((e,i)=>{ const [title,detail] = dataCopy.education[i] ?? [e.title,e.detail]; return <div key={e.title} className="border-l border-line-strong pl-4"><div className={mono}>{e.date}</div><h4 className="mt-1 text-[13px] font-semibold">{title}</h4><p className="mt-1 text-[11px] text-muted">{e.org}</p><p className="mt-2 text-[11px] leading-5 text-muted">{detail}</p></div>; })}</div></div>
           <div className="md:col-span-2">
             <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
               <div className="flex items-center gap-2"><ShieldCheck size={16} className="text-teal"/><h3 className="text-[13px] font-semibold">Cisco cybersecurity badges</h3><span className="font-mono text-[9px] text-muted">05 CREDENTIALS</span></div>
@@ -509,12 +511,12 @@ export default function Home() {
             <div className="mt-7 border-t border-line pt-5">
               <h3 className="mb-3 text-[12px] font-semibold">Additional programmes</h3>
               <div className="grid gap-3 sm:grid-cols-2">
-                {certifications.map(c=><div key={c.title} className="rounded-[4px] border border-line bg-bg p-4"><h4 className="text-[12px] font-semibold">{c.title}</h4><p className="mt-1 text-[10px] text-muted">{c.org}</p><p className="mt-2 text-[11px] leading-5 text-muted">{c.detail}</p></div>)}
+                {certifications.map((c,i)=>{ const [title,detail] = dataCopy.certifications[i] ?? [c.title,c.detail]; return <div key={c.title} className="rounded-[4px] border border-line bg-bg p-4"><h4 className="text-[12px] font-semibold">{title}</h4><p className="mt-1 text-[10px] text-muted">{c.org}</p><p className="mt-2 text-[11px] leading-5 text-muted">{detail}</p></div>; })}
               </div>
             </div>
           </div>
         </div>
-        <div className="mt-10 border-t border-line pt-6"><div className={mono}>AREAS I WANT TO BUILD IN</div><div className="mt-3 flex flex-wrap gap-2">{interests.map(x=><span key={x} className="rounded-full border border-line px-3 py-1.5 text-[11px] text-muted">{x}</span>)}</div></div>
+        <div className="mt-10 border-t border-line pt-6"><div className={mono}>AREAS I WANT TO BUILD IN</div><div className="mt-3 flex flex-wrap gap-2">{interests.map((x,i)=><span key={x} className="rounded-full border border-line px-3 py-1.5 text-[11px] text-muted">{dataCopy.interests[i] ?? x}</span>)}</div></div>
       </section>
 
       <section className="border-y border-line bg-elev/35 py-16 sm:py-20">
