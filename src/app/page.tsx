@@ -17,6 +17,7 @@ import { useLanguage } from "@/components/i18n/LanguageProvider";
 import { getHomeDataCopy } from "@/components/i18n/home-data-content";
 import { getHomeUiCopy } from "@/components/i18n/home-ui-content";
 import { getHomeExtraCopy } from "@/components/i18n/home-extra-content";
+import { getHomeLayoutCopy } from "@/components/i18n/home-layout-content";
 
 const sectionClass = "container-narrow";
 const mono = "font-mono text-[11px] uppercase tracking-[.12em] text-muted";
@@ -329,6 +330,7 @@ export default function Home() {
   const dataCopy = getHomeDataCopy(locale);
   const ui = getHomeUiCopy(locale);
   const extra = getHomeExtraCopy(locale);
+  const layout = getHomeLayoutCopy(locale);
   const [contactStatus, setContactStatus] = useState("");
   const [timelineFilter, setTimelineFilter] = useState<"all" | "work" | "learning">("all");
   const [activeTimeline, setActiveTimeline] = useState("nssf");
@@ -362,8 +364,8 @@ export default function Home() {
     } catch {
       setContactStatus(t("contactFallback"));
     }
-    const subject = `Portfolio enquiry from ${contactName.trim()}`;
-    const body = `Name: ${contactName.trim()}\nEmail: ${contactEmail.trim()}\n\n${contactMessage.trim()}`;
+    const subject = `${layout.mailSubject} ${contactName.trim()}`;
+    const body = `${layout.mailName}: ${contactName.trim()}\n${layout.mailEmail}: ${contactEmail.trim()}\n\n${contactMessage.trim()}`;
     window.location.href = `mailto:${profile.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   };
   const filteredTimeline = useMemo(() => timeline.filter((item) => timelineFilter === "all" || item.kind === timelineFilter), [timelineFilter]);
@@ -376,8 +378,8 @@ export default function Home() {
 
       <section className={sectionClass + " pb-16 pt-14 sm:pb-24 sm:pt-24"}>
         <div className="mb-7 flex flex-wrap items-center gap-2">
-          <a href="#contact" className="hero-meta-chip inline-flex items-center gap-2 rounded-full border border-line px-3 py-1.5 font-mono text-[10px] text-muted"><span className="h-1.5 w-1.5 rounded-full bg-teal pulse-dot"/> NAIROBI, KENYA <ArrowUpRight size={11}/></a>
-          <a href="#contact" className="hero-meta-chip font-mono text-[10px] text-subtle">AVAILABLE FOR SELECT PROJECTS · 2026 <ArrowUpRight size={10}/></a>
+          <a href="#contact" className="hero-meta-chip inline-flex items-center gap-2 rounded-full border border-line px-3 py-1.5 font-mono text-[10px] text-muted"><span className="h-1.5 w-1.5 rounded-full bg-teal pulse-dot"/> {layout.heroLocation} <ArrowUpRight size={11}/></a>
+          <a href="#contact" className="hero-meta-chip font-mono text-[10px] text-subtle">{layout.heroAvailability} <ArrowUpRight size={10}/></a>
         </div>
         <div className="grid gap-9 md:grid-cols-[minmax(0,1fr)_minmax(300px,.82fr)] md:items-center xl:gap-12">
           <div className="min-w-0">
@@ -395,7 +397,7 @@ export default function Home() {
           </div>
         </div>
         <div className="mt-12 grid grid-cols-2 gap-4 border-t border-line pt-5 sm:grid-cols-4">
-          {[["01","AI & automation"],["02","Full-stack builds"],["03","ICT infrastructure"],["04","Enterprise systems"]].map(([n,t]) => <div key={n} className="flex items-center gap-3"><span className="font-mono text-[10px] text-teal">{n}</span><span className="text-[12px] text-muted">{t}</span></div>)}
+          {layout.heroFocus.map((focus,i) => [String(i+1).padStart(2,"0"),focus]).map(([n,t]) => <div key={n} className="flex items-center gap-3"><span className="font-mono text-[10px] text-teal">{n}</span><span className="text-[12px] text-muted">{t}</span></div>)}
         </div>
       </section>
 
@@ -403,14 +405,14 @@ export default function Home() {
 
       <section className="border-y border-line bg-elev/45 py-16 sm:py-20">
         <div className={sectionClass}>
-          <div className="mb-6 flex items-end justify-between gap-4"><div><span className={mono}>{t("methodEyebrow")}</span><h2 className="mt-2 font-display text-[clamp(1.8rem,5vw,3rem)] leading-tight tracking-[-.04em]">{t("methodTitle")}</h2></div><span className="hidden font-mono text-[10px] text-muted sm:block">FIG. 01 / PROCESS</span></div>
+          <div className="mb-6 flex items-end justify-between gap-4"><div><span className={mono}>{t("methodEyebrow")}</span><h2 className="mt-2 font-display text-[clamp(1.8rem,5vw,3rem)] leading-tight tracking-[-.04em]">{t("methodTitle")}</h2></div><span className="hidden font-mono text-[10px] text-muted sm:block">{layout.processFigure}</span></div>
           <AgentPreview />
           <p className="mt-4 max-w-[650px] text-[12px] leading-6 text-muted">{t("methodDescription")}</p>
         </div>
       </section>
 
       <section id="work" className={sectionClass + " py-16 sm:py-20"}>
-        <Reveal><SectionHeading eyebrow="01 / SELECTED WORK" title={t("section.projects")} description={t("projectsDescription")} /></Reveal>
+        <Reveal><SectionHeading eyebrow={layout.eyebrows[0]} title={t("section.projects")} description={t("projectsDescription")} /></Reveal>
         <div className="grid gap-3">
           {projects.map((project, index) => { const [projectLabel, projectSummary] = dataCopy.projects[project.id] ?? [project.label, project.summary]; return <Reveal key={project.id} delay={index * 70}>
             <article className="group grid gap-5 rounded-[4px] border border-line bg-elev/55 p-4 transition-colors hover:bg-elev sm:grid-cols-[.78fr_1.22fr] sm:items-center sm:p-5">
@@ -438,7 +440,7 @@ export default function Home() {
 
       <section id="capabilities" className="border-y border-line bg-elev/35 py-16 sm:py-20">
         <div className={sectionClass}>
-          <Reveal><SectionHeading eyebrow="02 / CAPABILITIES" title={t("section.capabilities")} description={t("capabilitiesDescription")} /></Reveal>
+          <Reveal><SectionHeading eyebrow={layout.eyebrows[1]} title={t("section.capabilities")} description={t("capabilitiesDescription")} /></Reveal>
           <div className="divide-y divide-line border-y border-line">
             {capabilities.map((item, i) => { const [title, body] = dataCopy.capabilities[i] ?? [item.title.join(" "), item.body]; return <Reveal key={i} delay={i * 35} className="grid gap-2 py-5 sm:grid-cols-[.65fr_1.35fr] sm:gap-8"><div className="flex items-start gap-3"><span className="font-mono text-[10px] text-teal">0{i+1}</span><h3 className="text-[14px] font-semibold">{title}</h3></div><p className="text-[13px] leading-6 text-muted">{body}</p></Reveal>; })}
           </div>
@@ -446,7 +448,7 @@ export default function Home() {
       </section>
 
       <section id="impact" className={sectionClass + " py-16 sm:py-20"}>
-        <Reveal><SectionHeading eyebrow="03 / SELECTED IMPACT" title={t("section.impact")} description={ui.impactDescription} /></Reveal>
+        <Reveal><SectionHeading eyebrow={layout.eyebrows[2]} title={t("section.impact")} description={ui.impactDescription} /></Reveal>
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {impact.map((row, index) => <ImpactMetric key={row.label} row={{ ...row, label: dataCopy.impact[index]?.[0] ?? row.label, sub: dataCopy.impact[index]?.[1] ?? row.sub, resultNote: row.resultNote && locale !== "en" ? (locale === "zh-CN" ? "区域站点" : locale === "ja" ? "地域拠点" : locale === "ar" ? "موقع إقليمي" : locale === "es" ? "sede regional" : locale === "fr" ? "site régional" : locale === "pt" ? "local regional" : locale === "ko" ? "지역 거점" : locale === "de" ? "regionaler Standort" : locale === "hi" ? "क्षेत्रीय साइट" : "sede regionale") : row.resultNote }} />)}
         </div>
@@ -455,7 +457,7 @@ export default function Home() {
 
       <section id="timeline" className="border-y border-line bg-elev/35 py-16 sm:py-20">
         <div className={sectionClass}>
-          <Reveal><SectionHeading eyebrow="04 / CAREER TIMELINE" title={t("section.timeline")} description={ui.timelineDescription} /></Reveal>
+          <Reveal><SectionHeading eyebrow={layout.eyebrows[3]} title={t("section.timeline")} description={ui.timelineDescription} /></Reveal>
           <div className="mb-5 flex flex-wrap items-center gap-2">
             {(["all","work","learning"] as const).map((f) => <button key={f} onClick={() => setTimelineFilter(f)} className={"rounded-full border px-3 py-1.5 font-mono text-[10px] uppercase tracking-wider transition-colors " + (timelineFilter === f ? "border-fg bg-fg text-bg" : "border-line text-muted hover:border-line-strong")}>{f === "all" ? t("timelineAll") : f === "work" ? t("timelineWork") : t("timelineLearning")}</button>)}
           </div>
@@ -470,7 +472,7 @@ export default function Home() {
               </button>;
             })}</div>
             <div className="mt-6 border-t border-line pt-4 sm:flex sm:items-start sm:justify-between">
-              <div><div className={mono}>{selectedTimeline.kind === "work" ? "WORK EXPERIENCE" : "EDUCATION / PROJECT"}</div><h3 className="mt-1 text-[15px] font-semibold">{dataCopy.timeline[selectedTimeline.id]?.[0] ?? selectedTimeline.role}</h3><p className="mt-1 text-[12px] text-muted">{selectedTimeline.org}</p></div>
+              <div><div className={mono}>{selectedTimeline.kind === "work" ? layout.timelineWorkType : layout.timelineLearningType}</div><h3 className="mt-1 text-[15px] font-semibold">{dataCopy.timeline[selectedTimeline.id]?.[0] ?? selectedTimeline.role}</h3><p className="mt-1 text-[12px] text-muted">{selectedTimeline.org}</p></div>
               <div className="mt-3 text-left sm:mt-0 sm:text-right"><div className="font-mono text-[11px] text-teal">{selectedTimeline.startLabel} — {selectedTimeline.endLabel}</div><div className="mt-1 text-[10px] text-muted">{selectedTimeline.duration}</div></div>
             </div>
           </div>
@@ -478,7 +480,7 @@ export default function Home() {
       </section>
 
       <section id="stack" className={sectionClass + " py-16 sm:py-20"}>
-        <Reveal><SectionHeading eyebrow="05 / ACROSS THE STACK" title={t("section.stack")} description={ui.stackDescription} /></Reveal>
+        <Reveal><SectionHeading eyebrow={layout.eyebrows[4]} title={t("section.stack")} description={ui.stackDescription} /></Reveal>
         <TechConstellation />
         <div className="mt-6 grid gap-3 sm:grid-cols-2">
           {[
@@ -486,13 +488,13 @@ export default function Home() {
             {icon: Network,title:"Infrastructure & operations",desc:"Networks, identity, virtualisation, disaster recovery and technical support.",tags:["DNS / DHCP","Active Directory","Hyper-V","Docker"]},
             {icon: Code2,title:"Full-stack engineering",desc:"Web applications, APIs, data models and deployment workflows.",tags:["Python","FastAPI","React","TypeScript"]},
             {icon: Database,title:"Enterprise & data systems",desc:"ERP/CRM support, SAP workflows, data quality, documentation and training.",tags:["SAP","SQL","Postman","Data QA"]},
-          ].map((card,i) => <Reveal key={card.title} delay={i*50}><article className="h-full rounded-[4px] border border-line bg-elev/60 p-5"><div className="mb-7 flex items-center justify-between"><card.icon size={19} className="text-teal"/><span className={mono}>0{i+1} / 04</span></div><h3 className="text-[15px] font-semibold">{card.title}</h3><p className="mt-2 min-h-[48px] text-[12px] leading-6 text-muted">{card.desc}</p><div className="mt-5 flex flex-wrap gap-1.5">{card.tags.map(t=><span key={t} className="rounded-[3px] bg-elev-2 px-2 py-1 font-mono text-[9px] text-muted">{t}</span>)}</div></article></Reveal>)}
+          ].map((card,i) => <Reveal key={card.title} delay={i*50}><article className="h-full rounded-[4px] border border-line bg-elev/60 p-5"><div className="mb-7 flex items-center justify-between"><card.icon size={19} className="text-teal"/><span className={mono}>0{i+1} / 04</span></div><h3 className="text-[15px] font-semibold">{layout.stackCards[i]?.[0] ?? card.title}</h3><p className="mt-2 min-h-[48px] text-[12px] leading-6 text-muted">{layout.stackCards[i]?.[1] ?? card.desc}</p><div className="mt-5 flex flex-wrap gap-1.5">{card.tags.map(t=><span key={t} className="rounded-[3px] bg-elev-2 px-2 py-1 font-mono text-[9px] text-muted">{t}</span>)}</div></article></Reveal>)}
         </div>
       </section>
 
       <section id="experience" className="border-y border-line bg-elev/35 py-16 sm:py-20">
         <div className={sectionClass}>
-          <Reveal><SectionHeading eyebrow="06 / EXPERIENCE" title={t("section.experience")} description={ui.experienceDescription} /></Reveal>
+          <Reveal><SectionHeading eyebrow={layout.eyebrows[5]} title={t("section.experience")} description={ui.experienceDescription} /></Reveal>
           <div className="grid gap-3 sm:grid-cols-2">
             {experience.map((role,i)=>{ const [localizedTitle, localizedBullet] = dataCopy.experience[role.id] ?? [role.title, role.bullets[0]]; return <Reveal key={role.id} delay={i*45}><article className="h-full rounded-[4px] border border-line bg-bg p-5 transition-all duration-300 hover:-translate-y-1 hover:border-teal/40"><div className="font-mono text-[9px] uppercase tracking-wider text-teal">{role.period}</div><h3 className="mt-2 text-[15px] font-semibold">{localizedTitle}</h3><p className="mt-1 text-[11px] text-muted">{role.org} · {role.place}</p><p className="mt-4 text-[11px] leading-5 text-muted">{localizedBullet}</p><span className="mt-4 inline-flex items-center gap-1 text-[10px] text-teal">{t("actionExploreRole")} <ArrowUpRight size={12}/></span></article></Reveal>; })}
           </div>
@@ -501,12 +503,12 @@ export default function Home() {
       </section>
 
       <section id="foundation" className={sectionClass + " py-16 sm:py-20"}>
-        <Reveal><SectionHeading eyebrow="07 / FOUNDATION" title={t("section.foundation")} description={ui.foundationDescription} /></Reveal>
+        <Reveal><SectionHeading eyebrow={layout.eyebrows[6]} title={t("section.foundation")} description={ui.foundationDescription} /></Reveal>
         <div className="grid gap-8 md:grid-cols-2">
           <div><div className="mb-4 flex items-center gap-2"><GraduationCap size={16} className="text-teal"/><h3 className="text-[13px] font-semibold">{ui.education}</h3></div><div className="space-y-3">{education.map((e,i)=>{ const [title,detail] = dataCopy.education[i] ?? [e.title,e.detail]; return <div key={e.title} className="border-l border-line-strong pl-4"><div className={mono}>{e.date}</div><h4 className="mt-1 text-[13px] font-semibold">{title}</h4><p className="mt-1 text-[11px] text-muted">{e.org}</p><p className="mt-2 text-[11px] leading-5 text-muted">{detail}</p></div>; })}</div></div>
           <div className="md:col-span-2">
             <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-              <div className="flex items-center gap-2"><ShieldCheck size={16} className="text-teal"/><h3 className="text-[13px] font-semibold">{ui.ciscoBadges}</h3><span className="font-mono text-[9px] text-muted">05 CREDENTIALS</span></div>
+              <div className="flex items-center gap-2"><ShieldCheck size={16} className="text-teal"/><h3 className="text-[13px] font-semibold">{ui.ciscoBadges}</h3><span className="font-mono text-[9px] text-muted">{layout.credentialCount}</span></div>
               <a href="https://www.credly.com/users/wanyoike-edwards" target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 font-mono text-[9px] uppercase tracking-wider text-teal hover:text-fg">{ui.viewCredly} <ArrowUpRight size={12}/></a>
             </div>
             <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
@@ -515,10 +517,10 @@ export default function Home() {
                   <img src={badge.image} alt={badge.title + " Cisco Credly badge"} loading="lazy" className="h-[76px] w-[76px] shrink-0 object-contain transition-transform duration-500 group-hover:rotate-[-4deg] group-hover:scale-105"/>
                   <div className="min-w-0">
                     <h4 className="text-[12px] font-semibold leading-5">{badge.title}</h4>
-                    <p className="mt-1 text-[10px] text-muted">{badge.issuer} · Issued {badge.issued}</p>
-                    <p className="mt-1 font-mono text-[8px] uppercase tracking-wider text-teal">{badge.credentialType}</p>
-                    <p className="mt-2 text-[10px] leading-5 text-muted">{badge.skills.join(" · ")}</p>
-                    <span className="mt-2 inline-flex items-center gap-1 font-mono text-[8px] uppercase tracking-wider text-teal">View on Credly <ArrowUpRight size={10}/></span>
+                    <p className="mt-1 text-[10px] text-muted">{badge.issuer} · {layout.issuedLabel} {badge.issued}</p>
+                    <p className="mt-1 font-mono text-[8px] uppercase tracking-wider text-teal">{layout.credentialType}</p>
+                    <p className="mt-2 text-[10px] leading-5 text-muted">{layout.badgeSkills[i]?.join(" · ") ?? badge.skills.join(" · ")}</p>
+                    <span className="mt-2 inline-flex items-center gap-1 font-mono text-[8px] uppercase tracking-wider text-teal">{layout.viewOnCredly} <ArrowUpRight size={10}/></span>
                   </div>
                 </a>
               </Reveal>)}
@@ -536,7 +538,7 @@ export default function Home() {
 
       <section className="border-y border-line bg-elev/35 py-16 sm:py-20">
         <div className={sectionClass}>
-          <Reveal><SectionHeading eyebrow="08 / BEYOND THE CODE" title={t("section.beyondCode")} description={ui.beyondCodeDescription} /></Reveal>
+          <Reveal><SectionHeading eyebrow={layout.eyebrows[7]} title={t("section.beyondCode")} description={ui.beyondCodeDescription} /></Reveal>
           <div className="mb-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {[
               {icon:Bot,title:"AI, AGI & intelligent agents",desc:"Reasoning systems, agent workflows, model evaluation, human oversight and the open research questions around general intelligence.",tags:["LLMs","AI agents","Evaluation"]},
@@ -555,7 +557,7 @@ export default function Home() {
 
       <section id="research" className="border-y border-line bg-elev/35 py-20 sm:py-24">
         <div className={sectionClass}>
-          <Reveal><SectionHeading eyebrow="08 / RESEARCH & INTELLIGENCE" title={t("section.research")} description={t("researchDescription")} /></Reveal>
+          <Reveal><SectionHeading eyebrow={layout.eyebrows[8]} title={t("section.research")} description={t("researchDescription")} /></Reveal>
           <div className="mb-5 flex flex-wrap items-center justify-between gap-3 border-y border-line py-3">
             <span className="font-mono text-[9px] uppercase tracking-[.14em] text-muted">{ui.researchFeed}</span>
             <span className="inline-flex items-center gap-2 font-mono text-[9px] text-teal"><span className="h-1.5 w-1.5 rounded-full bg-teal"/> SOURCE-LINKED UPDATES</span>
@@ -582,13 +584,13 @@ export default function Home() {
 
       <section id="contact" className={sectionClass + " py-20 sm:py-28"}>
         <div className="overflow-hidden rounded-[6px] border border-line bg-elev p-6 sm:p-9 lg:p-10">
-          <div className={mono}>09 / CONTACT</div>
+          <div className={mono}>{layout.eyebrows[9]}</div>
           <div className="mt-4 grid gap-8 lg:grid-cols-[minmax(0,1.15fr)_minmax(250px,.85fr)] lg:gap-12">
             <div>
               <h2 className="max-w-[560px] font-display text-[clamp(2.3rem,6vw,4.1rem)] leading-[1.02] tracking-[-.05em]">{t("home.haveSystem")}</h2>
               <p className="mt-4 max-w-[520px] text-[14px] leading-7 text-muted">{t("contactIntro")}</p>
               <form className="contact-form mt-7 space-y-4" onSubmit={handleContactSubmit} onFocus={() => setContactFocused(true)} onBlur={() => setContactFocused(false)}>
-                <label className="sr-only" aria-hidden="true">Leave this field empty<input type="text" name="website" tabIndex={-1} autoComplete="off"/></label>
+                <label className="sr-only" aria-hidden="true">{layout.honeypotLabel}<input type="text" name="website" tabIndex={-1} autoComplete="off"/></label>
                 <div className="grid gap-4 sm:grid-cols-2">
                   <label className="block"><span className="mb-2 block font-mono text-[10px] uppercase tracking-[.12em] text-muted">{t("contact.yourName")}</span><input required autoComplete="name" value={contactName} onChange={(event) => setContactName(event.target.value)} placeholder={t("contactNamePlaceholder")} className="contact-input"/></label>
                   <label className="block"><span className="mb-2 block font-mono text-[10px] uppercase tracking-[.12em] text-muted">{t("contact.email")}</span><input required type="email" autoComplete="email" value={contactEmail} onChange={(event) => setContactEmail(event.target.value)} placeholder="you@example.com" className="contact-input"/></label>
@@ -635,8 +637,8 @@ export default function Home() {
         <div className={sectionClass + " flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between"}>
           <div className="order-1"><div className="font-display text-[15px] uppercase tracking-wide">WANYOIKE EDWARDS</div><p className="mt-1 font-mono text-[9px] text-muted">SOFTWARE · SYSTEMS · AUTOMATION</p></div>
           <div className="order-2 flex flex-wrap items-center gap-4">
-            <a href={profile.github} target="_blank" rel="noreferrer" aria-label="Visit GitHub profile" title="GitHub" className="footer-social-icon"><Github size={18}/></a>
-            <a href={profile.linkedin} target="_blank" rel="noreferrer" aria-label="Visit LinkedIn profile" title="LinkedIn" className="footer-social-icon"><Linkedin size={18}/></a>
+            <a href={profile.github} target="_blank" rel="noreferrer" aria-label={ui.visitGitHub} title={ui.visitGitHub} className="footer-social-icon"><Github size={18}/></a>
+            <a href={profile.linkedin} target="_blank" rel="noreferrer" aria-label={ui.visitLinkedIn} title={ui.visitLinkedIn} className="footer-social-icon"><Linkedin size={18}/></a>
 
           </div>
           <p className="order-3 font-mono text-[9px] text-muted">© {new Date().getFullYear()} WANYOIKE MARK EDWARDS</p>
