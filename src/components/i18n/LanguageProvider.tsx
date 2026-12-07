@@ -19,7 +19,7 @@ export const supportedLanguages = [
 ] as const;
 
 export type Locale = (typeof supportedLanguages)[number]["code"];
-export type MessageKey = HomeContentKey |
+export type MessageKey = HomeContentKey
   | "nav.work" | "nav.capabilities" | "nav.experience" | "nav.impact" | "nav.research" | "nav.credentials" | "nav.resume"
   | "nav.selectedProjects" | "nav.timeline" | "nav.aiAutomation" | "nav.infrastructure" | "nav.enterpriseSystems" | "nav.acrossStack"
   | "nav.aiSoftwareCv" | "nav.ictSupportCv" | "nav.downloadCv"
