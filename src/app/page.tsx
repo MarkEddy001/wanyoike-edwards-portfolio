@@ -16,6 +16,7 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import { useLanguage } from "@/components/i18n/LanguageProvider";
 import { getHomeDataCopy } from "@/components/i18n/home-data-content";
 import { getHomeUiCopy } from "@/components/i18n/home-ui-content";
+import { getHomeExtraCopy } from "@/components/i18n/home-extra-content";
 
 const sectionClass = "container-narrow";
 const mono = "font-mono text-[11px] uppercase tracking-[.12em] text-muted";
@@ -52,6 +53,8 @@ const skillNodeIndexes = [1, 7, 13, 19, 25, 31, 36, 41];
 function NetworkVisual() {
   const { locale } = useLanguage();
   const ui = getHomeUiCopy(locale);
+  const extra = getHomeExtraCopy(locale);
+  const localizedSkillGroups = skillGroups.map((group, index) => ({ ...group, title: extra.skills[index]?.[0] ?? group.title, detail: extra.skills[index]?.[1] ?? group.detail, evidence: extra.skills[index]?.[2] ?? group.evidence }));
   const [pointer, setPointer] = useState<{ x: number; y: number } | null>(null);
   const [selectedSkill, setSelectedSkill] = useState<string | null>(null);
   const activeNodes = networkNodes.map((node) => {
@@ -63,7 +66,7 @@ function NetworkVisual() {
     const movement = influence * 2.5;
     return { x: node.x + (dx / distance) * movement, y: node.y + (dy / distance) * movement };
   });
-  const selected = skillGroups.find((group) => group.id === selectedSkill);
+  const selected = localizedSkillGroups.find((group) => group.id === selectedSkill);
   const route = "M50 5 A45 45 0 1 1 49.99 5";
   const chips = [
     ["DNS", "infrastructure"], ["API", "backend"], ["SAP", "automation"],
@@ -89,11 +92,11 @@ function NetworkVisual() {
         <div className="font-display text-[28px] leading-none text-teal">08</div>
         <div className="font-mono text-[9px] uppercase tracking-[.12em] text-white/65">{ui.skillClusters}</div>
       </div>
-      <svg viewBox="0 0 100 100" className="network-signal absolute inset-0 h-full w-full" preserveAspectRatio="xMidYMid meet" role="group" aria-label="Select a highlighted node to inspect its skills">
+      <svg viewBox="0 0 100 100" className="network-signal absolute inset-0 h-full w-full" preserveAspectRatio="xMidYMid meet" role="group" aria-label={ui.nodeHint}>
         {networkEdges.map(([from, to]) => <line key={`${from}-${to}`} x1={activeNodes[from].x} y1={activeNodes[from].y} x2={activeNodes[to].x} y2={activeNodes[to].y} className="network-line network-line-soft" />)}
         {activeNodes.map((node, index) => {
           const groupIndex = skillNodeIndexes.indexOf(index);
-          const group = groupIndex >= 0 ? skillGroups[groupIndex] : null;
+          const group = groupIndex >= 0 ? localizedSkillGroups[groupIndex] : null;
           const isSelected = group?.id === selectedSkill;
           return group ? (
             <g
@@ -228,6 +231,7 @@ const technologyItems = [
 function TechConstellation() {
   const { locale } = useLanguage();
   const ui = getHomeUiCopy(locale);
+  const extra = getHomeExtraCopy(locale);
   const [active, setActive] = useState(0);
   const [tilt, setTilt] = useState({ x: 0, y: 0 });
   const activeTech = technologyItems[active];
@@ -261,7 +265,7 @@ function TechConstellation() {
       <div className="rounded-[5px] border border-line bg-elev/45 p-5 sm:p-6">
         <div className={mono}>{ui.selectedTechnology.toUpperCase()} / {String(active + 1).padStart(2, "0")}</div>
         <div className="mt-4 font-display text-[clamp(1.8rem,4vw,2.6rem)] tracking-[-.045em] text-fg">{activeTech.name}</div>
-        <p className="mt-2 text-[12px] leading-6 text-muted">{activeTech.group}. {ui.techDescription}</p>
+        <p className="mt-2 text-[12px] leading-6 text-muted">{extra.techGroups[activeTech.group] ?? activeTech.group}. {ui.techDescription}</p>
         <div className="mt-5 border-t border-line pt-4"><div className="font-mono text-[9px] uppercase tracking-wider text-muted">{ui.relatedAreas}</div><div className="mt-2 flex flex-wrap gap-2">{[ui.relatedProjects, ui.relatedCapabilities, ui.relatedWorkflows].map((label) => <span key={label} className="rounded-[3px] border border-line px-2.5 py-1.5 font-mono text-[9px] text-muted">{label}</span>)}</div></div>
         <p className="mt-5 text-[10px] leading-5 text-muted">{ui.techNotes}</p>
       </div>
@@ -272,12 +276,13 @@ function TechConstellation() {
 function AgentPreview() {
   const { locale } = useLanguage();
   const ui = getHomeUiCopy(locale);
+  const extra = getHomeExtraCopy(locale);
   const [mode, setMode] = useState<"software" | "support" | "network">("software");
   const [networkFocus, setNetworkFocus] = useState<"dns" | "dhcp" | "directory">("dns");
   const focusCopy = {
-    dns: "DNS translates a service name into the network address a client needs to reach it.",
-    dhcp: "DHCP provides clients with network configuration such as an IP address, gateway and DNS server.",
-    directory: "Directory services centralise identity, authentication and access to managed resources.",
+    dns: extra.network[0][2],
+    dhcp: extra.network[1][2],
+    directory: extra.network[2][2],
   };
   const tabs = [
     ["software", ui.tabSoftware],
@@ -307,8 +312,8 @@ function AgentPreview() {
       </div>}
       {mode === "network" && <div className="p-4">
         <div className="mb-4 text-[11px] text-white/50">{ui.networkSelect}</div>
-        <div className="grid gap-2 sm:grid-cols-3">{[["dns","DNS","Name resolution"],["dhcp","DHCP","Address assignment"],["directory","Active Directory","Identity & access"]].map(([id,label,sub])=><button key={id} type="button" onClick={() => setNetworkFocus(id as typeof networkFocus)} className={"rounded border p-3 text-left transition-colors " + (networkFocus===id ? "border-[#70cdbb]/70 bg-[#70cdbb]/10" : "border-white/10 bg-white/[.025] hover:border-white/30")}><span className="block font-mono text-[11px] text-[#9be8d9]">{label}</span><span className="mt-1 block text-[10px] text-white/45">{sub}</span></button>)}</div>
-        <div className="mt-4 rounded border border-white/10 bg-white/[.035] p-4"><div className="font-mono text-[9px] uppercase tracking-wider text-[#70cdbb]">{ui.serviceExplanation}</div><p className="mt-2 text-[12px] leading-6 text-white/75">{focusCopy[networkFocus]}</p><div className="mt-3 flex flex-wrap items-center gap-2 text-[9px] font-mono text-white/40"><span>CLIENT</span><span>→</span><span>{networkFocus==="dns" ? "DNS SERVER" : networkFocus==="dhcp" ? "DHCP SERVER" : "DIRECTORY SERVICE"}</span><span>→</span><span>NETWORK RESOURCE</span></div></div>
+        <div className="grid gap-2 sm:grid-cols-3">{[["dns",extra.network[0][0],extra.network[0][1]],["dhcp",extra.network[1][0],extra.network[1][1]],["directory",extra.network[2][0],extra.network[2][1]]].map(([id,label,sub])=><button key={id} type="button" onClick={() => setNetworkFocus(id as typeof networkFocus)} className={"rounded border p-3 text-left transition-colors " + (networkFocus===id ? "border-[#70cdbb]/70 bg-[#70cdbb]/10" : "border-white/10 bg-white/[.025] hover:border-white/30")}><span className="block font-mono text-[11px] text-[#9be8d9]">{label}</span><span className="mt-1 block text-[10px] text-white/45">{sub}</span></button>)}</div>
+        <div className="mt-4 rounded border border-white/10 bg-white/[.035] p-4"><div className="font-mono text-[9px] uppercase tracking-wider text-[#70cdbb]">{ui.serviceExplanation}</div><p className="mt-2 text-[12px] leading-6 text-white/75">{focusCopy[networkFocus]}</p><div className="mt-3 flex flex-wrap items-center gap-2 text-[9px] font-mono text-white/40"><span>{extra.networkFlow[0]}</span><span>→</span><span>{networkFocus==="dns" ? extra.networkFlow[1] : networkFocus==="dhcp" ? extra.networkFlow[2] : extra.networkFlow[3]}</span><span>→</span><span>{extra.networkFlow[4]}</span></div></div>
       </div>}
       <div className="border-t border-white/10 px-4 py-3 font-mono text-[9px] text-white/35">{ui.illustrativeFooter}</div>
     </div>
@@ -323,6 +328,7 @@ export default function Home() {
   const { t, locale } = useLanguage();
   const dataCopy = getHomeDataCopy(locale);
   const ui = getHomeUiCopy(locale);
+  const extra = getHomeExtraCopy(locale);
   const [contactStatus, setContactStatus] = useState("");
   const [timelineFilter, setTimelineFilter] = useState<"all" | "work" | "learning">("all");
   const [activeTimeline, setActiveTimeline] = useState("nssf");
