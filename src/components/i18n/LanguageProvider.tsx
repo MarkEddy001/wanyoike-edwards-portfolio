@@ -26,6 +26,7 @@ export type MessageKey = HomeContentKey
   | "controls.language" | "controls.backToTop" | "controls.goToBottom"
   | "home.startConversation" | "home.exploreExperience" | "home.haveSystem"
   | "contact.yourName" | "contact.email" | "contact.message" | "contact.prepare" | "contact.mailHint"
+  | "error.notFoundTitle" | "error.notFoundDescription" | "error.backToPortfolio"
   | "footer.descriptor"
   | "home.tagline" | "section.projects" | "section.capabilities" | "section.impact" | "section.timeline" | "section.stack" | "section.experience" | "section.foundation" | "section.beyondCode" | "section.research";
 
@@ -38,6 +39,7 @@ const en: Record<CoreMessageKey, string> = {
   "controls.language":"Choose language","controls.backToTop":"Back to top","controls.goToBottom":"Go to bottom",
   "home.startConversation":"Start a conversation","home.exploreExperience":"Explore experience","home.haveSystem":"Have a system to improve?",
   "contact.yourName":"Your name","contact.email":"Email address","contact.message":"Your message","contact.prepare":"Prepare message","contact.mailHint":"Opens your email app with the message ready to send.",
+  "error.notFoundTitle":"Not found.","error.notFoundDescription":"This page may have moved, or the address may be incorrect. Head back to the portfolio and continue exploring.","error.backToPortfolio":"Back to portfolio",
   "footer.descriptor":"SOFTWARE · SYSTEMS · AUTOMATION",
   "home.tagline":"I turn complex operational challenges into reliable software, intelligent automation and resilient systems—built around the people who depend on them.",
   "section.projects":"Projects built to solve real problems.","section.capabilities":"Built for software and the systems around it.","section.impact":"Evidence over adjectives.","section.timeline":"A path across support, systems and software.","section.stack":"Technology is useful when it connects.","section.experience":"Experience across people, platforms and infrastructure.","section.foundation":"Learning, credentials and direction.","section.beyondCode":"A practical, curious builder.","section.research":"Research, grounded in primary sources."
@@ -140,43 +142,73 @@ const extendedTranslations: Partial<Record<Locale, Partial<Record<MessageKey, st
   ar: {
     "home.tagline":"أحوّل التحديات التشغيلية المعقدة إلى برمجيات موثوقة وأتمتة ذكية وأنظمة مرنة، مع التركيز على الأشخاص الذين يعتمدون عليها.",
     "section.projects":"مشاريع صُممت لحل مشكلات واقعية","section.capabilities":"قدرات في تطوير البرمجيات والأنظمة المحيطة بها","section.impact":"الأدلة أهم من الأوصاف","section.timeline":"مسار مهني يجمع بين الدعم والأنظمة والبرمجيات","section.stack":"تزداد قيمة التقنية عندما تربط بين العناصر","section.experience":"خبرة تشمل الأشخاص والمنصات والبنية التحتية","section.foundation":"التعلّم والمؤهلات والاتجاه المهني","section.beyondCode":"مطور عملي وفضولي","section.research":"بحث يستند إلى مصادر أولية"
-  },
+  
+    "error.notFoundTitle": "الصفحة غير موجودة.",
+    "error.notFoundDescription": "ربما تم نقل هذه الصفحة أو أن العنوان غير صحيح. عُد إلى ملف الأعمال لمواصلة التصفح.",
+    "error.backToPortfolio": "العودة إلى ملف الأعمال",},
   "zh-CN": {
     "home.tagline":"我将复杂的运营挑战转化为可靠的软件、智能自动化和稳健系统，并始终关注依赖这些系统的人。",
     "section.projects":"为解决真实问题而打造的项目","section.capabilities":"面向软件及其周边系统的能力","section.impact":"用成果说话","section.timeline":"从技术支持、系统到软件的职业路径","section.stack":"技术的价值在于连接","section.experience":"跨越人员、平台与基础设施的经验","section.foundation":"学习、资历与发展方向","section.beyondCode":"务实而充满好奇的创造者","section.research":"以一手资料为依据的研究"
-  },
+  
+    "error.notFoundTitle": "未找到页面。",
+    "error.notFoundDescription": "此页面可能已移动，或网址不正确。请返回作品集继续浏览。",
+    "error.backToPortfolio": "返回作品集",},
   ja: {
     "home.tagline":"複雑な業務課題を、信頼できるソフトウェア、インテリジェントな自動化、そして利用する人々を中心に考えた堅牢なシステムへと変えていきます。",
     "section.projects":"実際の課題を解決するためのプロジェクト","section.capabilities":"ソフトウェアと周辺システムを支えるスキル","section.impact":"形容詞ではなく成果で示す","section.timeline":"サポート、システム、ソフトウェアを横断する歩み","section.stack":"技術はつながることで価値を生む","section.experience":"人・プラットフォーム・インフラにまたがる経験","section.foundation":"学習、資格、これからの方向性","section.beyondCode":"実践的で好奇心旺盛な開発者","section.research":"一次情報に基づくリサーチ"
-  },
+  
+    "error.notFoundTitle": "ページが見つかりません。",
+    "error.notFoundDescription": "ページが移動したか、アドレスが正しくない可能性があります。ポートフォリオに戻って引き続きご覧ください。",
+    "error.backToPortfolio": "ポートフォリオに戻る",},
   es: {
     "home.tagline":"Convierto desafíos operativos complejos en software fiable, automatización inteligente y sistemas resilientes, centrados en las personas que dependen de ellos.",
     "section.projects":"Proyectos creados para resolver problemas reales","section.capabilities":"Capacidades para el software y los sistemas que lo rodean","section.impact":"Resultados por encima de los adjetivos","section.timeline":"Un recorrido entre soporte, sistemas y software","section.stack":"La tecnología aporta valor cuando conecta","section.experience":"Experiencia con personas, plataformas e infraestructura","section.foundation":"Aprendizaje, credenciales y dirección","section.beyondCode":"Un creador práctico y curioso","section.research":"Investigación basada en fuentes primarias"
-  },
+  
+    "error.notFoundTitle": "Página no encontrada.",
+    "error.notFoundDescription": "Es posible que esta página se haya movido o que la dirección sea incorrecta. Vuelve al portafolio para seguir explorando.",
+    "error.backToPortfolio": "Volver al portafolio",},
   fr: {
     "home.tagline":"Je transforme des défis opérationnels complexes en logiciels fiables, automatisations intelligentes et systèmes résilients, conçus autour des personnes qui en dépendent.",
     "section.projects":"Des projets conçus pour résoudre de vrais problèmes","section.capabilities":"Des compétences au service du logiciel et des systèmes associés","section.impact":"Des résultats plutôt que des adjectifs","section.timeline":"Un parcours entre support, systèmes et logiciel","section.stack":"La technologie est utile lorsqu’elle relie","section.experience":"Une expérience au croisement des personnes, plateformes et infrastructures","section.foundation":"Apprentissage, qualifications et orientation","section.beyondCode":"Un créateur pragmatique et curieux","section.research":"Une recherche fondée sur des sources primaires"
-  },
+  
+    "error.notFoundTitle": "Page introuvable.",
+    "error.notFoundDescription": "Cette page a peut-être été déplacée ou l’adresse est incorrecte. Retournez au portfolio pour continuer votre visite.",
+    "error.backToPortfolio": "Retour au portfolio",},
   pt: {
     "home.tagline":"Transformo desafios operacionais complexos em software confiável, automação inteligente e sistemas resilientes, pensados para as pessoas que dependem deles.",
     "section.projects":"Projetos criados para resolver problemas reais","section.capabilities":"Competências para software e os sistemas ao seu redor","section.impact":"Resultados acima de adjetivos","section.timeline":"Uma trajetória entre suporte, sistemas e software","section.stack":"A tecnologia é útil quando conecta","section.experience":"Experiência com pessoas, plataformas e infraestrutura","section.foundation":"Aprendizagem, credenciais e direção","section.beyondCode":"Um criador prático e curioso","section.research":"Pesquisa fundamentada em fontes primárias"
-  },
+  
+    "error.notFoundTitle": "Página não encontrada.",
+    "error.notFoundDescription": "Esta página pode ter sido movida ou o endereço pode estar incorreto. Volte ao portfólio para continuar explorando.",
+    "error.backToPortfolio": "Voltar ao portfólio",},
   ko: {
     "home.tagline":"복잡한 운영 과제를 신뢰할 수 있는 소프트웨어, 지능형 자동화, 그리고 이를 사용하는 사람을 중심으로 설계한 탄탄한 시스템으로 전환합니다.",
     "section.projects":"실제 문제 해결을 위해 만든 프로젝트","section.capabilities":"소프트웨어와 주변 시스템을 위한 역량","section.impact":"수식어보다 성과로 증명","section.timeline":"지원, 시스템, 소프트웨어를 잇는 여정","section.stack":"기술은 연결될 때 가치가 있습니다","section.experience":"사람, 플랫폼, 인프라 전반의 경험","section.foundation":"학습, 자격, 성장 방향","section.beyondCode":"실용적이고 호기심 많은 빌더","section.research":"1차 자료에 기반한 리서치"
-  },
+  
+    "error.notFoundTitle": "페이지를 찾을 수 없습니다.",
+    "error.notFoundDescription": "페이지가 이동했거나 주소가 잘못되었을 수 있습니다. 포트폴리오로 돌아가 계속 둘러보세요.",
+    "error.backToPortfolio": "포트폴리오로 돌아가기",},
   de: {
     "home.tagline":"Ich verwandle komplexe betriebliche Herausforderungen in zuverlässige Software, intelligente Automatisierung und robuste Systeme – ausgerichtet auf die Menschen, die darauf angewiesen sind.",
     "section.projects":"Projekte zur Lösung realer Probleme","section.capabilities":"Kompetenzen für Software und die Systeme dahinter","section.impact":"Belege statt bloßer Schlagwörter","section.timeline":"Ein Weg durch Support, Systeme und Software","section.stack":"Technologie ist wertvoll, wenn sie verbindet","section.experience":"Erfahrung mit Menschen, Plattformen und Infrastruktur","section.foundation":"Lernen, Qualifikationen und Ausrichtung","section.beyondCode":"Ein praxisorientierter, neugieriger Entwickler","section.research":"Forschung auf Basis von Primärquellen"
-  },
+  
+    "error.notFoundTitle": "Seite nicht gefunden.",
+    "error.notFoundDescription": "Diese Seite wurde möglicherweise verschoben oder die Adresse ist falsch. Kehren Sie zum Portfolio zurück und entdecken Sie weitere Inhalte.",
+    "error.backToPortfolio": "Zurück zum Portfolio",},
   hi: {
     "home.tagline":"मैं जटिल संचालन संबंधी चुनौतियों को भरोसेमंद सॉफ़्टवेयर, बुद्धिमान ऑटोमेशन और उन लोगों को ध्यान में रखकर बनाए गए मजबूत सिस्टम में बदलता हूँ जो उन पर निर्भर हैं।",
     "section.projects":"वास्तविक समस्याएँ हल करने के लिए बनाए गए प्रोजेक्ट","section.capabilities":"सॉफ़्टवेयर और उससे जुड़े सिस्टम की क्षमताएँ","section.impact":"विशेषण नहीं, ठोस परिणाम","section.timeline":"सपोर्ट, सिस्टम और सॉफ़्टवेयर की यात्रा","section.stack":"तकनीक तब उपयोगी है जब वह जोड़ती है","section.experience":"लोगों, प्लेटफ़ॉर्म और इन्फ्रास्ट्रक्चर का अनुभव","section.foundation":"सीखना, योग्यताएँ और दिशा","section.beyondCode":"व्यावहारिक और जिज्ञासु निर्माता","section.research":"प्राथमिक स्रोतों पर आधारित शोध"
-  },
+  
+    "error.notFoundTitle": "पेज नहीं मिला।",
+    "error.notFoundDescription": "हो सकता है यह पेज स्थानांतरित हो गया हो या पता गलत हो। पोर्टफोलियो पर लौटें और आगे देखें।",
+    "error.backToPortfolio": "पोर्टफोलियो पर वापस जाएँ",},
   it: {
     "home.tagline":"Trasformo sfide operative complesse in software affidabile, automazione intelligente e sistemi resilienti, progettati attorno alle persone che ne dipendono.",
     "section.projects":"Progetti creati per risolvere problemi reali","section.capabilities":"Competenze per il software e i sistemi che lo supportano","section.impact":"I risultati contano più degli aggettivi","section.timeline":"Un percorso tra supporto, sistemi e software","section.stack":"La tecnologia è utile quando mette in connessione","section.experience":"Esperienza tra persone, piattaforme e infrastrutture","section.foundation":"Apprendimento, credenziali e direzione","section.beyondCode":"Un creatore pratico e curioso","section.research":"Ricerca basata su fonti primarie"
-  }
+  
+    "error.notFoundTitle": "Pagina non trovata.",
+    "error.notFoundDescription": "La pagina potrebbe essere stata spostata oppure l’indirizzo non è corretto. Torna al portfolio per continuare a esplorare.",
+    "error.backToPortfolio": "Torna al portfolio",}
 };
 
 const context = createContext<{ locale: Locale; setLocale: (locale: Locale) => void; t: (key: MessageKey) => string }>({
