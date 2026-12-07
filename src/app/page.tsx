@@ -168,6 +168,7 @@ function RotatingName() {
 }
 
 function ImpactMetric({ row }: { row: (typeof impact)[number] }) {
+  const { locale } = useLanguage();
   const [display, setDisplay] = useState(row.result);
   const frame = useRef<number | null>(null);
   const started = useRef(false);
