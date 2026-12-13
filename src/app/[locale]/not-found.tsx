@@ -5,7 +5,7 @@ import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { useLanguage } from "@/components/i18n/LanguageProvider";
 
 export default function NotFound() {
-  const { t } = useLanguage();
+  const { t, locale } = useLanguage();
 
   return (
     <main className="flex min-h-screen flex-col bg-bg text-fg">
@@ -15,7 +15,7 @@ export default function NotFound() {
         <p className="mt-7 max-w-[520px] text-[15px] leading-7 text-muted">
           {t("error.notFoundDescription")}
         </p>
-        <Link href="/" className="pill-primary mt-8 inline-flex w-fit items-center gap-2">
+        <Link href={`/${locale}`} className="pill-primary mt-8 inline-flex w-fit items-center gap-2">
           <ArrowLeft size={15}/> {t("error.backToPortfolio")} <ArrowUpRight size={14}/>
         </Link>
       </div>

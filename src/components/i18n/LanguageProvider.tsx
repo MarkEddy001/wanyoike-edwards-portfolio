@@ -2,23 +2,12 @@
 
 import { createContext, useContext, useEffect, useMemo, useState } from "react";
 import type { ReactNode } from "react";
+import type { Locale } from "@/lib/i18n/locales";
+
+export { supportedLanguages } from "@/lib/i18n/locales";
+export type { Locale } from "@/lib/i18n/locales";
 import { homeContentTranslations, type HomeContentKey } from "./home-content";
 
-export const supportedLanguages = [
-  { code: "en", label: "English", native: "English" },
-  { code: "zh-CN", label: "Simplified Chinese", native: "简体中文" },
-  { code: "ja", label: "Japanese", native: "日本語" },
-  { code: "ar", label: "Arabic", native: "العربية" },
-  { code: "es", label: "Spanish", native: "Español" },
-  { code: "fr", label: "French", native: "Français" },
-  { code: "pt", label: "Portuguese", native: "Português" },
-  { code: "ko", label: "Korean", native: "한국어" },
-  { code: "de", label: "German", native: "Deutsch" },
-  { code: "hi", label: "Hindi", native: "हिन्दी" },
-  { code: "it", label: "Italian", native: "Italiano" },
-] as const;
-
-export type Locale = (typeof supportedLanguages)[number]["code"];
 export type MessageKey = HomeContentKey
   | "nav.work" | "nav.capabilities" | "nav.experience" | "nav.impact" | "nav.research" | "nav.credentials" | "nav.resume"
   | "nav.selectedProjects" | "nav.timeline" | "nav.aiAutomation" | "nav.infrastructure" | "nav.enterpriseSystems" | "nav.acrossStack"
@@ -668,15 +657,18 @@ const context = createContext<{ locale: Locale; setLocale: (locale: Locale) => v
   t: (key) => homeContentTranslations.en?.[key as HomeContentKey] ?? en[key as CoreMessageKey],
 });
 
-export function LanguageProvider({ children }: { children: ReactNode }) {
-  const [locale, setLocaleState] = useState<Locale>("en");
+export function LanguageProvider({
+  children,
+  initialLocale,
+}: {
+  children: ReactNode;
+  initialLocale: Locale;
+}) {
+  const [locale, setLocaleState] = useState<Locale>(initialLocale);
 
   useEffect(() => {
-    const saved = window.localStorage.getItem("portfolio-locale");
-    if (supportedLanguages.some((language) => language.code === saved)) {
-      setLocaleState(saved as Locale);
-    }
-  }, []);
+    setLocaleState(initialLocale);
+  }, [initialLocale]);
 
   useEffect(() => {
     document.documentElement.lang = locale;

@@ -1,4 +1,4 @@
-import type { Locale } from "./LanguageProvider";
+import type { Locale } from "@/lib/i18n/locales";
 
 type RoleCopy = { responsibilities: string[]; systems: string[]; note: string };
 type StageCopy = readonly [string, string, string];

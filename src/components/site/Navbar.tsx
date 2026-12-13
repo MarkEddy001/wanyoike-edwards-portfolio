@@ -7,6 +7,7 @@ import { cn } from "@/lib/utils";
 import { Logo } from "./Logo";
 import { useLanguage } from "@/components/i18n/LanguageProvider";
 import type { MessageKey } from "@/components/i18n/LanguageProvider";
+import { localizeHref } from "@/lib/i18n/locale-path";
 
 type NavChild = { label: string; href: string; download?: boolean };
 type NavItem = { label: string; href: string; children?: NavChild[] };
@@ -46,7 +47,7 @@ const NAV: NavItem[] = [
 ];
 
 export function Navbar() {
-  const { t } = useLanguage();
+  const { t, locale } = useLanguage();
   const labelKeys: Record<string, MessageKey> = {
     "Work":"nav.work","Capabilities":"nav.capabilities","Experience":"nav.experience","Impact":"nav.impact","Research":"nav.research","Credentials":"nav.credentials","Resume":"nav.resume",
     "Selected projects":"nav.selectedProjects","Timeline":"nav.timeline","AI & automation":"nav.aiAutomation","Infrastructure":"nav.infrastructure","Enterprise systems":"nav.enterpriseSystems","Across the stack":"nav.acrossStack","AI & Software CV":"nav.aiSoftwareCv","ICT Support CV":"nav.ictSupportCv","Download CV":"nav.downloadCv"
@@ -65,8 +66,10 @@ export function Navbar() {
 
   useEffect(() => {
     const path = window.location.pathname;
-    if (path === "/experience") setActiveHref("/experience");
-    if (path !== "/") return;
+    const homePath = `/${locale}`;
+    const experiencePath = localizeHref(locale, "/experience");
+    if (path === experiencePath) setActiveHref(experiencePath);
+    if (path !== homePath && path !== `${homePath}/`) return;
     const ids = NAV.map((item) => item.href).filter((href) => href.startsWith("#")).map((href) => href.slice(1));
     const sections = ids.map((id) => document.getElementById(id)).filter(Boolean) as HTMLElement[];
     if (!sections.length) return;
@@ -79,7 +82,7 @@ export function Navbar() {
     window.addEventListener("hashchange", onHash);
     if (window.location.hash) setActiveHref(window.location.hash);
     return () => { observer.disconnect(); window.removeEventListener("hashchange", onHash); };
-  }, []);
+  }, [locale]);
 
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
@@ -112,8 +115,8 @@ export function Navbar() {
           {NAV.map((item) => (
             <li key={label(item.label)} className="group relative">
               <a
-                href={item.href}
-                aria-current={activeHref === item.href ? (item.href.startsWith("#") ? "location" : "page") : undefined}
+                href={localizeHref(locale, item.href)}
+                aria-current={activeHref === localizeHref(locale, item.href) ? (item.href.startsWith("#") ? "location" : "page") : undefined}
                 className={"site-nav-link block rounded-full px-4 py-1.5 text-[14.5px] text-fg/90 " + (activeHref === item.href ? "font-semibold" : "")}
               >
                 {label(item.label)}
@@ -124,7 +127,7 @@ export function Navbar() {
                     {item.children.map((c) => (
                       <li key={label(c.label)}>
                         <a
-                          href={c.href}
+                          href={localizeHref(locale, c.href)}
                           download={c.download ? "" : undefined}
                           className="block whitespace-nowrap rounded-[4px] px-3 py-[7px] text-[14px] text-muted transition-colors hover:bg-elev-2 hover:text-fg"
                         >
@@ -194,7 +197,7 @@ export function Navbar() {
           {NAV.map((item) => (
             <li key={label(item.label)} className="py-3">
               <a
-                href={item.href}
+                href={localizeHref(locale, item.href)}
                 onClick={() => setOpen(false)}
                 className="block text-[19px] text-fg"
               >
@@ -205,7 +208,7 @@ export function Navbar() {
                   {item.children.map((c) => (
                     <li key={label(c.label)}>
                       <a
-                        href={c.href}
+                        href={localizeHref(locale, c.href)}
                         download={c.download ? "" : undefined}
                         onClick={() => setOpen(false)}
                         className="text-[15px] text-muted"

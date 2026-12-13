@@ -1,22 +1,58 @@
 import type { MetadataRoute } from "next";
 import { projects } from "@/lib/data";
+import { supportedLanguages } from "@/lib/i18n/locales";
 import siteUrl from "@/lib/site-url";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = siteUrl();
-  const projectPaths = projects
-    .map((project) => project.href)
-    .filter((href): href is string => Boolean(href && href.startsWith("/")))
-    .filter((href, index, all) => all.indexOf(href) === index)
-    .map((href) => ({
-      url: `${base}${href}`,
-      changeFrequency: "monthly" as const,
-      priority: 0.7,
-    }));
 
-  return [
-    { url: base, changeFrequency: "weekly", priority: 1 },
-    { url: `${base}/experience`, changeFrequency: "monthly", priority: 0.8 },
-    ...projectPaths,
-  ];
+  function languageAlternates(path: string): Record<string, string> {
+    const languages: Record<string, string> = {};
+
+    for (const { code } of supportedLanguages) {
+      languages[code] = `${base}/${code}${path}`;
+    }
+
+    languages["x-default"] = `${base}/en${path}`;
+    return languages;
+  }
+
+  const corePages = supportedLanguages.flatMap(({ code }) => [
+    {
+      url: `${base}/${code}`,
+      changeFrequency: "weekly" as const,
+      priority: 1,
+      alternates: {
+        languages: languageAlternates(""),
+      },
+    },
+    {
+      url: `${base}/${code}/experience`,
+      changeFrequency: "monthly" as const,
+      priority: 0.8,
+      alternates: {
+        languages: languageAlternates("/experience"),
+      },
+    },
+  ]);
+
+  // Project case studies remain English-only until their content is translated.
+  const projectPaths = Array.from(
+    new Set(
+      projects
+        .map((project) => project.href)
+        .filter(
+          (href): href is string =>
+            typeof href === "string" && href.startsWith("/projects/"),
+        ),
+    ),
+  );
+
+  const projectPages = projectPaths.map((path) => ({
+    url: `${base}/en${path}`,
+    changeFrequency: "monthly" as const,
+    priority: 0.7,
+  }));
+
+  return [...corePages, ...projectPages];
 }

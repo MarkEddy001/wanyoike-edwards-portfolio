@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 
 const read = (path) => readFileSync(new URL(path, import.meta.url), "utf8");
 const provider = read("../src/components/i18n/LanguageProvider.tsx");
+const localeConfig = read("../src/lib/i18n/locales.ts");
 const home = read("../src/components/i18n/home-content.ts");
 const homeData = read("../src/components/i18n/home-data-content.ts");
 const homeUi = read("../src/components/i18n/home-ui-content.ts");
@@ -49,7 +50,7 @@ function keysOf(object) {
   return new Set([...object.matchAll(/(?:^|[,{]|\n)\s*["\']?([A-Za-z][A-Za-z0-9.-]*)["\']?\s*:/g)].map((match) => match[1]));
 }
 
-const languages = [...provider.matchAll(/\{ code: "([^"]+)"/g)].map((match) => match[1]);
+const languages = [...localeConfig.matchAll(/\{ code: "([^"]+)"/g)].map((match) => match[1]);
 const englishCore = keysOf(objectAfter(provider, "const en: Record<CoreMessageKey, string> ="));
 const dictionaries = objectAfter(provider, "const dictionaries:");
 const extended = objectAfter(provider, "const extendedTranslations:");

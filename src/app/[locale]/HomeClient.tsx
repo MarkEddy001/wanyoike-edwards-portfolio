@@ -14,6 +14,7 @@ import { Reveal } from "@/components/site/Reveal";
 import { LogoFlipShowcase } from "@/components/site/LogoFlipShowcase";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { useLanguage } from "@/components/i18n/LanguageProvider";
+import { localizeHref } from "@/lib/i18n/locale-path";
 import { getHomeDataCopy } from "@/components/i18n/home-data-content";
 import { getHomeUiCopy } from "@/components/i18n/home-ui-content";
 import { getHomeExtraCopy, getHomeResearchSource } from "@/components/i18n/home-extra-content";
@@ -134,7 +135,7 @@ function NetworkVisual() {
         </div>
         <p className="mt-2 text-[11px] leading-5 text-white/70">{selected.detail}</p>
         <div className="mt-3 flex flex-wrap gap-1.5">{selected.items.map((item) => <span key={item} className="rounded-[3px] border border-white/15 bg-white/[.06] px-2 py-1 font-mono text-[9px] text-white/85">{item}</span>)}</div>
-        <Link href={selected.evidenceHref} className="mt-4 inline-flex min-h-[32px] items-center gap-2 border-t border-white/15 pt-3 font-mono text-[9px] uppercase tracking-wider text-[#9be8d9] transition-colors hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#70cdbb]">
+        <Link href={localizeHref(locale, selected.evidenceHref)} className="mt-4 inline-flex min-h-[32px] items-center gap-2 border-t border-white/15 pt-3 font-mono text-[9px] uppercase tracking-wider text-[#9be8d9] transition-colors hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#70cdbb]">
           {selected.evidence} <ArrowUpRight size={11}/>
         </Link>
       </div>}
@@ -392,7 +393,7 @@ export default function Home() {
             <div className="mt-7 flex flex-wrap gap-3">
               <a href="#contact" className="pill-primary">{t("home.startConversation")} <ArrowUpRight size={15}/></a>
               <a href={profile.cvAi} download className="pill-outline py-2.5">{t("nav.downloadCv")} <Download size={14}/></a>
-              <a href="/experience" className="pill-outline py-2.5">{t("home.exploreExperience")} <ArrowUpRight size={14}/></a>
+              <a href={localizeHref(locale, "/experience")} className="pill-outline py-2.5">{t("home.exploreExperience")} <ArrowUpRight size={14}/></a>
             </div>
           </div>
           <div className="min-w-0 w-full max-w-[420px] justify-self-center md:justify-self-end">
@@ -429,7 +430,7 @@ export default function Home() {
                 <div className={mono}>{projectLabel}</div><h3 className="mt-2 text-[17px] font-semibold tracking-tight">{project.title}</h3><p className="mt-2 text-[13px] leading-6 text-muted">{projectSummary}</p>
                 <div className="mt-4 flex flex-wrap gap-1.5">{project.stack.map((tech) => <span key={tech} className="rounded-[3px] border border-line px-2 py-1 font-mono text-[9px] text-muted">{tech}</span>)}</div>
                 <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2">
-                  {project.href && <a className="link-accent text-[12px]" href={project.href} target={project.href.startsWith("/") ? undefined : "_blank"} rel={project.href.startsWith("/") ? undefined : "noreferrer"}>{project.hrefLabel || t("actionOpenProject")} <ArrowUpRight size={13}/></a>}
+                  {project.href && <a className="link-accent text-[12px]" href={localizeHref(locale, project.href)} target={project.href.startsWith("/") ? undefined : "_blank"} rel={project.href.startsWith("/") ? undefined : "noreferrer"}>{project.hrefLabel || t("actionOpenProject")} <ArrowUpRight size={13}/></a>}
                   {project.demo && <a className="link-accent text-[12px]" href={project.demo} target="_blank" rel="noreferrer">{t("actionLiveDemo")} <ArrowUpRight size={13}/></a>}
                   {project.repo && <a className="link-accent text-[12px]" href={project.repo} target="_blank" rel="noreferrer"><Github size={13}/> {t("actionSourceCode")} <ArrowUpRight size={13}/></a>}
                   {project.presentation && <a className="link-accent text-[12px]" href={project.presentation} target="_blank" rel="noreferrer">{t("actionPresentation")} <ArrowUpRight size={13}/></a>}
@@ -501,7 +502,7 @@ export default function Home() {
           <div className="grid gap-3 sm:grid-cols-2">
             {experience.map((role,i)=>{ const [localizedTitle, localizedBullet] = dataCopy.experience[role.id] ?? [role.title, role.bullets[0]]; return <Reveal key={role.id} delay={i*45}><article className="h-full rounded-[4px] border border-line bg-bg p-5 transition-all duration-300 hover:-translate-y-1 hover:border-teal/40"><div className="font-mono text-[9px] uppercase tracking-wider text-teal">{role.period}</div><h3 className="mt-2 text-[15px] font-semibold">{localizedTitle}</h3><p className="mt-1 text-[11px] text-muted">{role.org} · {role.place}</p><p className="mt-4 text-[11px] leading-5 text-muted">{localizedBullet}</p><span className="mt-4 inline-flex items-center gap-1 text-[10px] text-teal">{t("actionExploreRole")} <ArrowUpRight size={12}/></span></article></Reveal>; })}
           </div>
-          <div className="mt-6"><a href="/experience" className="pill-outline inline-flex">{t("actionViewExperience")} <ArrowUpRight size={14}/></a></div>
+          <div className="mt-6"><a href={localizeHref(locale, "/experience")} className="pill-outline inline-flex">{t("actionViewExperience")} <ArrowUpRight size={14}/></a></div>
         </div>
       </section>
 

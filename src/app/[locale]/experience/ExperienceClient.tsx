@@ -4,6 +4,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { useLanguage } from "@/components/i18n/LanguageProvider";
+import { localizeHref } from "@/lib/i18n/locale-path";
 import type { MessageKey } from "@/components/i18n/LanguageProvider";
 import { experiencePageCopy } from "@/components/i18n/experience-content";
 import {
@@ -37,8 +38,8 @@ export default function ExperiencePage() {
     <main className="min-h-screen bg-bg text-fg">
       <header className="border-b border-line">
         <div className="container-narrow flex items-center justify-between py-4">
-          <Link href="/" className="inline-flex items-center gap-2 text-[12px] text-muted transition-colors hover:text-fg"><ArrowLeft size={14}/> {t("experience.back")}</Link>
-          <Link href="/#contact" className="inline-flex items-center gap-1 text-[12px] text-teal hover:text-fg">{t("experience.contact")} <ArrowUpRight size={13}/></Link>
+          <Link href={localizeHref(locale, "/")} className="inline-flex items-center gap-2 text-[12px] text-muted transition-colors hover:text-fg"><ArrowLeft size={14}/> {t("experience.back")}</Link>
+          <Link href={localizeHref(locale, "/#contact")} className="inline-flex items-center gap-1 text-[12px] text-teal hover:text-fg">{t("experience.contact")} <ArrowUpRight size={13}/></Link>
         </div>
       </header>
       <section className="container-narrow py-16 sm:py-24">
@@ -87,9 +88,9 @@ export default function ExperiencePage() {
         </div>
       </section>
       <section className="container-narrow py-14 sm:py-20">
-        <div className="rounded border border-line bg-elev p-6 sm:p-8"><p className="font-mono text-[10px] uppercase tracking-wider text-teal">{t("experience.continuingWork")}</p><h2 className="mt-3 text-2xl font-semibold">SentinelLab AI</h2><p className="mt-3 max-w-[700px] text-[13px] leading-6 text-muted">{copy.labels.sentinelDescription}</p><Link href="/projects/sentinellab-ai" className="mt-5 inline-flex items-center gap-2 text-[12px] text-teal hover:text-fg">{t("experience.sentinelCaseStudy")} <ArrowUpRight size={14}/></Link></div>
+        <div className="rounded border border-line bg-elev p-6 sm:p-8"><p className="font-mono text-[10px] uppercase tracking-wider text-teal">{t("experience.continuingWork")}</p><h2 className="mt-3 text-2xl font-semibold">SentinelLab AI</h2><p className="mt-3 max-w-[700px] text-[13px] leading-6 text-muted">{copy.labels.sentinelDescription}</p><Link href={localizeHref(locale, "/projects/sentinellab-ai")} className="mt-5 inline-flex items-center gap-2 text-[12px] text-teal hover:text-fg">{t("experience.sentinelCaseStudy")} <ArrowUpRight size={14}/></Link></div>
       </section>
-      <footer className="border-t border-line py-6"><div className="container-narrow flex flex-wrap items-center justify-between gap-3 text-[10px] text-muted"><span>WANYOIKE MARK EDWARDS · {copy.labels.footer}</span><Link href="/#top" className="hover:text-fg">{t("experience.backHome")} ↑</Link></div></footer>
+      <footer className="border-t border-line py-6"><div className="container-narrow flex flex-wrap items-center justify-between gap-3 text-[10px] text-muted"><span>WANYOIKE MARK EDWARDS · {copy.labels.footer}</span><Link href={localizeHref(locale, "/#top")} className="hover:text-fg">{t("experience.backHome")} ↑</Link></div></footer>
     </main>
   );
 }

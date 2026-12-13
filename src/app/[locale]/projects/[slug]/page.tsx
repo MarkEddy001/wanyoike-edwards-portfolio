@@ -1,7 +1,11 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowUpRight, Github, ExternalLink, Layers3, ShieldCheck, Code2 } from "lucide-react";
 import { projects } from "@/lib/data";
+import { isLocale } from "@/lib/i18n/locales";
+import { localizeHref } from "@/lib/i18n/locale-path";
+import { englishOnlyPageMetadata } from "@/lib/i18n/seo";
 
 const details: Record<string, { eyebrow: string; headline: string; overview: string; status: string; sections: { title: string; body: string; bullets: string[] }[]; note?: string }> = {
   "kenyadata-pro": {
@@ -85,8 +89,30 @@ export function generateStaticParams() {
   return Object.keys(details).map((slug) => ({ slug }));
 }
 
-export default async function ProjectCaseStudy({ params }: { params: Promise<{ slug: string }> }) {
-  const { slug } = await params;
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string; slug: string }>;
+}): Promise<Metadata> {
+  const { locale, slug } = await params;
+  const detail = details[slug];
+  const project = projects.find((item) => item.href === `/projects/${slug}`);
+
+  if (!isLocale(locale) || !detail || !project) {
+    return { robots: { index: false, follow: false } };
+  }
+
+  return englishOnlyPageMetadata(
+    locale,
+    `/projects/${slug}`,
+    `${project.tile} — Project Case Study`,
+    detail.overview,
+  );
+}
+
+export default async function ProjectCaseStudy({ params }: { params: Promise<{ locale: string; slug: string }> }) {
+  const { locale, slug } = await params;
+  if (!isLocale(locale)) notFound();
   const detail = details[slug];
   const project = projects.find((item) => item.href === `/projects/${slug}`);
   if (!detail || !project) notFound();
@@ -95,7 +121,7 @@ export default async function ProjectCaseStudy({ params }: { params: Promise<{ s
     <main className="min-h-screen bg-bg text-fg">
       <header className="border-b border-line">
         <div className="container-narrow flex items-center justify-between py-4">
-          <Link href="/" className="inline-flex items-center gap-2 text-[12px] text-muted transition-colors hover:text-fg"><ArrowLeft size={14}/> Back to portfolio</Link>
+          <Link href={localizeHref(locale, "/")} className="inline-flex items-center gap-2 text-[12px] text-muted transition-colors hover:text-fg"><ArrowLeft size={14}/> Back to portfolio</Link>
           <span className="font-mono text-[9px] uppercase tracking-[.16em] text-muted">PROJECT CASE STUDY</span>
         </div>
       </header>
@@ -127,7 +153,7 @@ export default async function ProjectCaseStudy({ params }: { params: Promise<{ s
         </div>
         {detail.note && <aside className="mt-10 rounded border border-line bg-elev/50 p-5"><p className="font-mono text-[9px] uppercase tracking-wider text-teal">Scope and verification note</p><p className="mt-2 text-[12px] leading-6 text-muted">{detail.note}</p></aside>}
       </section>
-      <footer className="border-t border-line py-8"><div className="container-narrow flex flex-wrap items-center justify-between gap-4"><span className="font-mono text-[9px] uppercase tracking-wider text-muted">WANYOIKE EDWARDS / PROJECTS</span><Link href="/#work" className="inline-flex items-center gap-2 text-[12px] text-teal hover:text-fg">Explore more projects <ArrowUpRight size={13}/></Link></div></footer>
+      <footer className="border-t border-line py-8"><div className="container-narrow flex flex-wrap items-center justify-between gap-4"><span className="font-mono text-[9px] uppercase tracking-wider text-muted">WANYOIKE EDWARDS / PROJECTS</span><Link href={localizeHref(locale, "/#work")} className="inline-flex items-center gap-2 text-[12px] text-teal hover:text-fg">Explore more projects <ArrowUpRight size={13}/></Link></div></footer>
     </main>
   );
 }

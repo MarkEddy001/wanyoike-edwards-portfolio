@@ -1,4 +1,4 @@
-import type { Locale } from "./LanguageProvider";
+import type { Locale } from "@/lib/i18n/locales";
 
 export type HomeContentKey =
   | "methodEyebrow" | "methodTitle" | "methodDescription"
