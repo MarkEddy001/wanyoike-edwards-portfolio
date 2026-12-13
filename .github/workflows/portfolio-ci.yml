@@ -2,7 +2,7 @@ name: Portfolio CI
 
 on:
   push:
-    branches: [main]
+    branches: [main, redesign/visual-foundation]
   pull_request:
     branches: [main]
 
@@ -18,7 +18,9 @@ jobs:
           bun-version: latest
       - name: Install dependencies
         run: bun install --frozen-lockfile
+      - name: Check translation dictionary coverage
+        run: bun run check:i18n
       - name: Type-check
-        run: bunx tsc --noEmit
+        run: bun run typecheck
       - name: Production build
         run: bun run build

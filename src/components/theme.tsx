@@ -9,6 +9,8 @@ import {
   useState,
 } from "react";
 import { cn } from "@/lib/utils";
+import { useLanguage } from "@/components/i18n/LanguageProvider";
+import { getHomeControlsCopy } from "@/components/i18n/home-controls-content";
 
 export type ThemeMode = "system" | "light" | "dark";
 
@@ -81,20 +83,23 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
 
 export const useTheme = () => useContext(Ctx);
 
-const options: { value: ThemeMode; label: string; Icon: typeof Sun }[] = [
-  { value: "system", label: "System theme", Icon: Monitor },
-  { value: "light", label: "Light theme", Icon: Sun },
-  { value: "dark", label: "Dark theme", Icon: Moon },
-];
+
 
 export function ThemeSwitcher({ className }: { className?: string }) {
   const { mode, setMode } = useTheme();
+  const { locale } = useLanguage();
+  const copy = getHomeControlsCopy(locale);
+  const options: { value: ThemeMode; label: string; Icon: typeof Sun }[] = [
+    { value: "system", label: copy.systemTheme, Icon: Monitor },
+    { value: "light", label: copy.lightTheme, Icon: Sun },
+    { value: "dark", label: copy.darkTheme, Icon: Moon },
+  ];
   return (
     <div
       role="radiogroup"
-      aria-label="Theme"
+      aria-label={copy.theme}
       className={cn(
-        "inline-flex items-center gap-0.5 rounded-full bg-elev-2 p-[3px]",
+        "inline-flex items-center gap-0.5",
         className,
       )}
     >
@@ -107,8 +112,8 @@ export function ThemeSwitcher({ className }: { className?: string }) {
           aria-label={label}
           onClick={() => setMode(value)}
           className={cn(
-            "grid h-[26px] w-[34px] place-items-center rounded-full text-muted transition-colors duration-200 hover:text-fg",
-            mode === value && "bg-bg text-fg shadow-[0_0_0_1px_var(--line)]",
+            "relative grid h-[30px] w-[34px] place-items-center rounded-full text-muted transition-colors duration-200 hover:bg-elev-2 hover:text-fg",
+            mode === value && "text-fg after:absolute after:bottom-[3px] after:h-[2px] after:w-3 after:rounded-full after:bg-current",
           )}
         >
           <Icon className="h-[13px] w-[13px]" strokeWidth={1.75} />
