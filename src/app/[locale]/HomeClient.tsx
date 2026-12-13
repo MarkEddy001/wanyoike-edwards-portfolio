@@ -5,7 +5,7 @@ import type { FormEvent } from "react";
 import Link from "next/link";
 import {
   ArrowUpRight, Bot, Braces, Check, Code2, Database, Download, Github, Linkedin,
-  GraduationCap, Mail, MapPin, Network, ShieldCheck, Terminal, Workflow,
+  GraduationCap, Mail, MapPin, MessageCircle, Network, ShieldCheck, Terminal, Workflow,
 } from "lucide-react";
 import { profile, projects, capabilities, impact, timeline, experience, education, certifications, ciscoBadges, interests } from "@/lib/data";
 import { AnnouncementBar } from "@/components/site/AnnouncementBar";
@@ -391,9 +391,10 @@ export default function Home() {
             <RotatingName />
             <p className="mt-6 max-w-[520px] text-[16px] leading-7 text-muted">{t("home.tagline")}</p>
             <div className="mt-7 flex flex-wrap gap-3">
-              <a href="#contact" className="pill-primary">{t("home.startConversation")} <ArrowUpRight size={15}/></a>
-              <a href={profile.cvAi} download className="pill-outline py-2.5">{t("nav.downloadCv")} <Download size={14}/></a>
-              <a href={localizeHref(locale, "/experience")} className="pill-outline py-2.5">{t("home.exploreExperience")} <ArrowUpRight size={14}/></a>
+              <a href="#work" className="pill-primary">Explore my work <ArrowUpRight size={15}/></a>
+              <a href={profile.cvAi} download className="pill-outline py-2.5">{t("nav.aiSoftwareCv")} <Download size={14}/></a>
+              <a href={profile.cvIct} download className="pill-outline py-2.5">{t("nav.ictSupportCv")} <Download size={14}/></a>
+              <a href="#contact" className="pill-outline py-2.5">{t("home.startConversation")} <ArrowUpRight size={14}/></a>
             </div>
           </div>
           <div className="min-w-0 w-full max-w-[420px] justify-self-center md:justify-self-end">
@@ -451,6 +452,57 @@ export default function Home() {
         </div>
       </section>
 
+
+      <section id="services" className="border-y border-line bg-elev/35 py-16 sm:py-20">
+        <div className={sectionClass}>
+          <Reveal>
+            <SectionHeading
+              eyebrow="SERVICES / HOW I CAN HELP"
+              title="Practical technology for the work that matters."
+              description="I bring software engineering together with hands-on ICT operations experience. I work with teams and organizations to improve workflows, connect systems and build dependable tools around the people who use them."
+            />
+          </Reveal>
+          <div className="grid gap-3 md:grid-cols-2">
+            {[
+              { icon: Bot, title: "AI & workflow automation", description: "Map repetitive work, connect existing tools and build AI-assisted workflows for intake, document handling, reporting and internal operations—with human review where it matters.", tags: ["LLM integrations", "Workflow mapping", "Process automation"] },
+              { icon: Code2, title: "Custom software & integrations", description: "Design and build web applications, internal tools, APIs and dashboards that make information easier to capture, manage and exchange.", tags: ["Web applications", "APIs", "System integration"] },
+              { icon: Network, title: "ICT infrastructure & support", description: "Support the foundations teams rely on: networks, identity, devices, business applications, troubleshooting and clear user documentation.", tags: ["Network services", "End-user support", "Business systems"] },
+              { icon: ShieldCheck, title: "Security & system reliability", description: "Improve authentication, access controls, application configuration and operational visibility through careful, defensive engineering and clear documentation.", tags: ["Authentication", "Access controls", "Security visibility"] },
+            ].map((service, index) => <Reveal key={service.title} delay={index * 45}>
+              <article className="h-full rounded-[4px] border border-line bg-bg p-5 transition-all duration-300 hover:-translate-y-1 hover:border-teal/50">
+                <div className="mb-6 flex items-center justify-between">
+                  <service.icon size={19} className="text-teal"/>
+                  <span className="font-mono text-[9px] text-muted">0{index + 1} / 04</span>
+                </div>
+                <h3 className="text-[15px] font-semibold">{service.title}</h3>
+                <p className="mt-2 min-h-[78px] text-[12px] leading-6 text-muted">{service.description}</p>
+                <div className="mt-5 flex flex-wrap gap-1.5">
+                  {service.tags.map((tag) => <span key={tag} className="rounded-[3px] border border-line px-2 py-1 font-mono text-[9px] text-muted">{tag}</span>)}
+                </div>
+              </article>
+            </Reveal>)}
+          </div>
+          <div className="mt-9 border-t border-line pt-6">
+            <p className={mono}>WHAT MAKES THE APPROACH DISTINCT</p>
+            <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              {[
+                ["Cross-layer perspective", "Understand how applications, data, networks and users depend on one another."],
+                ["Workflow before tools", "Start with the actual process and constraints, then choose the simplest useful technology."],
+                ["Evidence-led delivery", "Test, document and communicate what is complete, in progress or still a prototype."],
+                ["Human-centred automation", "Keep people involved in important decisions and design automation around real working practices."],
+              ].map(([title, description], index) => <div key={title} className="border-l border-line-strong pl-4">
+                <div className="font-mono text-[9px] text-teal">0{index + 1}</div>
+                <h3 className="mt-2 text-[12px] font-semibold">{title}</h3>
+                <p className="mt-1 text-[11px] leading-5 text-muted">{description}</p>
+              </div>)}
+            </div>
+          </div>
+          <div className="mt-7">
+            <a href="#contact" className="pill-primary">Discuss a project <ArrowUpRight size={14}/></a>
+          </div>
+        </div>
+      </section>
+
       <section id="impact" className={sectionClass + " py-16 sm:py-20"}>
         <Reveal><SectionHeading eyebrow={layout.eyebrows[2]} title={t("section.impact")} description={ui.impactDescription} /></Reveal>
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
@@ -503,6 +555,33 @@ export default function Home() {
             {experience.map((role,i)=>{ const [localizedTitle, localizedBullet] = dataCopy.experience[role.id] ?? [role.title, role.bullets[0]]; return <Reveal key={role.id} delay={i*45}><article className="h-full rounded-[4px] border border-line bg-bg p-5 transition-all duration-300 hover:-translate-y-1 hover:border-teal/40"><div className="font-mono text-[9px] uppercase tracking-wider text-teal">{role.period}</div><h3 className="mt-2 text-[15px] font-semibold">{localizedTitle}</h3><p className="mt-1 text-[11px] text-muted">{role.org} · {role.place}</p><p className="mt-4 text-[11px] leading-5 text-muted">{localizedBullet}</p><span className="mt-4 inline-flex items-center gap-1 text-[10px] text-teal">{t("actionExploreRole")} <ArrowUpRight size={12}/></span></article></Reveal>; })}
           </div>
           <div className="mt-6"><a href={localizeHref(locale, "/experience")} className="pill-outline inline-flex">{t("actionViewExperience")} <ArrowUpRight size={14}/></a></div>
+        </div>
+      </section>
+
+
+      <section id="direction" className="border-y border-line bg-elev/35 py-16 sm:py-20">
+        <div className={sectionClass}>
+          <Reveal>
+            <SectionHeading
+              eyebrow="PURPOSE / DIRECTION"
+              title="Build technology that makes people and organizations more capable."
+              description="The direction behind my work: practical engineering, responsible use of technology and systems that create lasting value."
+            />
+          </Reveal>
+          <div className="grid gap-3 sm:grid-cols-2">
+            {[
+              ["Vision", "A world where technology makes businesses and communities more capable, connected and productive."],
+              ["Mission", "Design and build practical software, AI-enabled solutions and dependable digital systems that solve real-world problems."],
+              ["Goals", "Build useful automation; deliver reliable and secure products; apply AI responsibly; keep growing as an engineer; and contribute to practical technology for African markets."],
+              ["Principles", "Understand the problem before choosing tools. Build for maintainability and real constraints. Verify with tests and evidence. Respect users, data and human oversight."],
+            ].map(([title, description], index) => <Reveal key={title} delay={index * 40}>
+              <article className="h-full rounded-[4px] border border-line bg-bg p-5">
+                <div className="font-mono text-[9px] uppercase tracking-[.14em] text-teal">0{index + 1} / DIRECTION</div>
+                <h3 className="mt-3 text-[15px] font-semibold">{title}</h3>
+                <p className="mt-2 text-[12px] leading-6 text-muted">{description}</p>
+              </article>
+            </Reveal>)}
+          </div>
         </div>
       </section>
 
@@ -630,6 +709,7 @@ export default function Home() {
           </div>
           <div className="mt-8 flex flex-wrap items-center gap-1.5 border-t border-line pt-5 sm:gap-2" aria-label={ui.contactLinks}>
             <a href={"mailto:"+profile.email} aria-label={ui.sendEmail} title={ui.sendEmail} className="contact-social-icon"><Mail size={19}/></a>
+            <a href={profile.whatsapp} target="_blank" rel="noreferrer" aria-label="Chat on WhatsApp" title="Chat on WhatsApp" className="contact-social-icon"><MessageCircle size={19}/></a>
             <a href={profile.linkedin} target="_blank" rel="noreferrer" aria-label={ui.visitLinkedIn} title={ui.visitLinkedIn} className="contact-social-icon"><Linkedin size={19}/></a>
             <a href={profile.github} target="_blank" rel="noreferrer" aria-label={ui.visitGitHub} title={ui.visitGitHub} className="contact-social-icon"><Github size={19}/></a>
             <a href={"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(profile.location)} target="_blank" rel="noreferrer" aria-label={layout.heroLocation} title={profile.location} className="contact-social-icon"><MapPin size={19}/></a>

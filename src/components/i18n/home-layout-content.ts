@@ -10,7 +10,7 @@ type LayoutCopy = {
 };
 
 const en: LayoutCopy = {
-  heroLocation:"NAIROBI, KENYA",heroAvailability:"AVAILABLE FOR SELECT PROJECTS · 2026",
+  heroLocation:"NAIROBI, KENYA",heroAvailability:"OPEN TO SOFTWARE ENGINEERING & ICT SYSTEMS ROLES · SELECTED PROJECTS",
   heroFocus:["AI & automation","Full-stack builds","ICT infrastructure","Enterprise systems"],
   eyebrows:["01 / SELECTED WORK","02 / CAPABILITIES","03 / SELECTED IMPACT","04 / CAREER TIMELINE","05 / ACROSS THE STACK","06 / EXPERIENCE","07 / FOUNDATION","08 / BEYOND THE CODE","08 / RESEARCH & INTELLIGENCE","09 / CONTACT"],
   processFigure:"FIG. 01 / PROCESS",timelineWorkType:"WORK EXPERIENCE",timelineLearningType:"EDUCATION / PROJECT",

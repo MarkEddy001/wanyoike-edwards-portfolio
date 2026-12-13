@@ -1,9 +1,9 @@
 export const profile = {
   name: "Wanyoike Mark Edwards",
   shortName: "Wanyoike Mark",
-  headline: "AI, Automation & ICT Systems",
+  headline: "Software Engineer & ICT Systems Professional",
   tagline:
-    "I turn complex operational challenges into reliable software, intelligent automation and resilient systems—built around the people who depend on them.",
+    "I connect software engineering, AI-enabled automation and ICT operations to solve practical problems with reliable, maintainable systems.",
   location: "Nairobi, Kenya",
   phone: "+254 797 087 094",
   phoneHref: "tel:+254797087094",

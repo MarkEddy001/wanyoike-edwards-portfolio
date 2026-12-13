@@ -12,12 +12,12 @@ export type HomeContentKey =
 
 export const homeContentTranslations: Partial<Record<Locale, Partial<Record<HomeContentKey, string>>>> = {
   en: {
-    methodEyebrow:"A working method", methodTitle:"From a messy problem to a working system.", methodDescription:"A visual concept for how I approach technical work: understand the existing environment, make a plan, implement carefully, then verify and document. This is a portfolio illustration, not a live agent session.",
-    projectsDescription:"A portfolio of independent builds and explorations across cultural AI, health information, application security, Web3, defensive security and energy-efficiency systems.",
-    capabilitiesDescription:"A practical mix of engineering, infrastructure and operational experience—connecting the application layer to the people and processes that depend on it.",
+    methodEyebrow:"A working method", methodTitle:"From a messy problem to a working system.", methodDescription:"I start by understanding the people, process and technical environment. Then I map the workflow, build the smallest useful solution, and verify it through testing, review and clear documentation.",
+    projectsDescription:"Selected builds across health information, application security, defensive security, Web3 and cultural data—showing the problem, the approach and the current state of each project.",
+    capabilitiesDescription:"I work across software, AI-enabled workflows, infrastructure and enterprise operations—connecting applications to the systems, processes and people that keep work moving.",
     impactNote:"Figures reflect the experience and project details supplied in the CVs; they are not independently audited benchmarks. Select any metric to replay its count-up animation.",
     timelineAll:"All milestones", timelineWork:"Work", timelineLearning:"Learning",
-    contactIntro:"Tell me what you’re working on, what feels difficult and what a useful outcome would look like. I’m interested in thoughtful work across software, AI, automation and systems.",
+    contactIntro:"If you are hiring for software engineering, AI and automation, or ICT systems—or you need help improving a workflow—share the role, problem or outcome you have in mind. I welcome thoughtful conversations with teams and organizations.",
     contactNamePlaceholder:"How should I address you?", contactMessagePlaceholder:"A little context about what you have in mind...",
     contactSending:"Sending your message…", contactSent:"Your message has been sent. Thank you.", contactFallback:"Direct delivery is unavailable. Opening your email app.",
     contactPreviewTitle:"A message is taking shape.", contactPreviewDesc:"Add any final details, then prepare your message.", contactPreviewFollowing:"I’m following along.", contactPreviewStart:"A good conversation starts here.", contactPreviewAdd:"Add any final details, then prepare your message.", contactPreviewSmall:"A small note is enough to get the conversation moving.",

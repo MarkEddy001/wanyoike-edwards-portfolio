@@ -31,12 +31,12 @@ const en: Record<CoreMessageKey, string> = {
   "nav.selectedProjects":"Selected projects","nav.timeline":"Timeline","nav.aiAutomation":"AI & automation","nav.infrastructure":"Infrastructure","nav.enterpriseSystems":"Enterprise systems","nav.acrossStack":"Across the stack",
   "nav.aiSoftwareCv":"AI & Software CV","nav.ictSupportCv":"ICT Support CV","nav.downloadCv":"Download CV",
   "controls.language":"Choose language","controls.backToTop":"Back to top","controls.goToBottom":"Go to bottom",
-  "home.startConversation":"Start a conversation","home.exploreExperience":"Explore experience","home.haveSystem":"Have a system to improve?",
+  "home.startConversation":"Discuss a project","home.exploreExperience":"Explore experience","home.haveSystem":"Have a system to improve?",
   "contact.yourName":"Your name","contact.email":"Email address","contact.message":"Your message","contact.prepare":"Prepare message","contact.mailHint":"Opens your email app with the message ready to send.",
   "error.notFoundTitle":"Not found.","error.notFoundDescription":"This page may have moved, or the address may be incorrect. Head back to the portfolio and continue exploring.","error.backToPortfolio":"Back to portfolio",
-  "footer.descriptor":"SOFTWARE · SYSTEMS · AUTOMATION",
-  "home.tagline":"I turn complex operational challenges into reliable software, intelligent automation and resilient systems—built around the people who depend on them.",
-  "section.projects":"Projects built to solve real problems.","section.capabilities":"Built for software and the systems around it.","section.impact":"Evidence over adjectives.","section.timeline":"A path across support, systems and software.","section.stack":"Technology is useful when it connects.","section.experience":"Experience across people, platforms and infrastructure.","section.foundation":"Learning, credentials and direction.","section.beyondCode":"A practical, curious builder.","section.research":"Research, grounded in primary sources.",
+  "footer.descriptor":"SOFTWARE ENGINEER · ICT SYSTEMS PROFESSIONAL",
+  "home.tagline":"I connect software engineering, AI-enabled automation and ICT operations to solve practical problems with reliable, maintainable systems.",
+  "section.projects":"Projects built to solve real problems.","section.capabilities":"Built for software and the systems around it.","section.impact":"Evidence over adjectives.","section.timeline":"A path across support, systems and software.","section.stack":"Technology is useful when it connects.","section.experience":"Experience across people, platforms and infrastructure.","section.foundation":"Education, credentials and continued learning.","section.beyondCode":"A practical, curious builder.","section.research":"Research, grounded in primary sources.",
 
   "experience.back": "Back to portfolio",
 
