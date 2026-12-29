@@ -2,7 +2,6 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { FormEvent } from "react";
-import Link from "next/link";
 import {
   ArrowUpRight, Bot, Braces, Check, Code2, Database, Download, Github, Linkedin,
   GraduationCap, Mail, MapPin, MessageCircle, Network, ShieldCheck, Terminal, Workflow,
@@ -12,6 +11,7 @@ import { AnnouncementBar } from "@/components/site/AnnouncementBar";
 import { Navbar } from "@/components/site/Navbar";
 import { Reveal } from "@/components/site/Reveal";
 import { LogoFlipShowcase } from "@/components/site/LogoFlipShowcase";
+import { WorldGlobe } from "@/components/site/WorldGlobe";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { useLanguage } from "@/components/i18n/LanguageProvider";
 import { localizeHref } from "@/lib/i18n/locale-path";
@@ -20,129 +20,11 @@ import { getHomeUiCopy } from "@/components/i18n/home-ui-content";
 import { getHomeExtraCopy, getHomeResearchSource } from "@/components/i18n/home-extra-content";
 import { getHomeLayoutCopy } from "@/components/i18n/home-layout-content";
 import { getHomeControlsCopy } from "@/components/i18n/home-controls-content";
+import { directionItems, engineeringSteps, services, stackCategories } from "@/lib/homepage-content";
+import { stableCoordinate } from "@/lib/stable-coordinate";
 
 const sectionClass = "container-narrow";
 const mono = "font-mono text-[11px] uppercase tracking-[.12em] text-muted";
-
-const skillGroups = [
-  { id: "languages", title: "Languages & data", detail: "Programming and query languages used across application and data work.", items: ["Python", "JavaScript", "TypeScript", "SQL"], evidence: "Explore software projects", evidenceHref: "#work" },
-  { id: "ai", title: "AI & intelligent systems", detail: "Building blocks for LLM-powered products and assistant workflows.", items: ["LLM API integration", "Prompt engineering", "RAG concepts", "AI agents"], evidence: "Explore AI-related projects", evidenceHref: "#work" },
-  { id: "frontend", title: "Frontend engineering", detail: "Interfaces and responsive web applications.", items: ["React", "Next.js", "Tailwind CSS", "Radix UI"], evidence: "Explore the Afya project", evidenceHref: "#work" },
-  { id: "backend", title: "Backend & APIs", detail: "Application services, integrations and data-backed endpoints.", items: ["FastAPI", "Flask", "Node.js", "REST APIs"], evidence: "Explore SentinelLab AI", evidenceHref: "/projects/sentinellab-ai" },
-  { id: "automation", title: "Automation & delivery", detail: "Connecting tools and improving repeatable workflows.", items: ["Make", "Zapier", "Git", "CI/CD"], evidence: "Explore independent project work", evidenceHref: "/projects/sentinellab-ai" },
-  { id: "infrastructure", title: "Infrastructure & systems", detail: "Core IT operations, network services and virtualized environments.", items: ["DNS / DHCP", "Active Directory", "Hyper-V", "Docker / Kubernetes"], evidence: "Explore professional experience", evidenceHref: "/experience" },
-  { id: "security", title: "Security & cryptography", detail: "Security fundamentals, secure application practices and foundational cryptography concepts.", items: ["Cybersecurity fundamentals", "API security", "Hashing concepts", "RSA concepts"], evidence: "Explore SentinelLab AI and security credentials", evidenceHref: "/projects/sentinellab-ai" },
-  { id: "web3", title: "Web3 & digital assets", detail: "A project-based introduction to decentralized application patterns.", items: ["ERC-20", "DEX prototype", "Smart-contract integration concepts"], evidence: "Explore selected projects", evidenceHref: "#work" },
-];
-const networkNodes = [
-  { x: 50, y: 50 },
-  ...[6, 10, 12, 13].flatMap((count, ringIndex) =>
-    Array.from({ length: count }, (_, i) => {
-      const angle = (i / count) * Math.PI * 2 + ringIndex * 0.16;
-      const radius = [13, 24, 35, 45][ringIndex];
-      return { x: 50 + Math.cos(angle) * radius, y: 50 + Math.sin(angle) * radius };
-    }),
-  ),
-];
-const networkEdges = networkNodes.flatMap((node, index) =>
-  networkNodes.slice(index + 1).flatMap((other, offset) =>
-    Math.hypot(node.x - other.x, node.y - other.y) <= 22.5
-      ? [[index, index + offset + 1] as const]
-      : [],
-  ),
-);
-const skillNodeIndexes = [1, 7, 13, 19, 25, 31, 36, 41];
-
-function NetworkVisual() {
-  const { locale } = useLanguage();
-  const ui = getHomeUiCopy(locale);
-  const extra = getHomeExtraCopy(locale);
-  const localizedSkillGroups = skillGroups.map((group, index) => ({ ...group, title: extra.skills[index]?.[0] ?? group.title, detail: extra.skills[index]?.[1] ?? group.detail, evidence: extra.skills[index]?.[2] ?? group.evidence }));
-  const [pointer, setPointer] = useState<{ x: number; y: number } | null>(null);
-  const [selectedSkill, setSelectedSkill] = useState<string | null>(null);
-  const activeNodes = networkNodes.map((node) => {
-    if (!pointer) return node;
-    const dx = node.x - pointer.x;
-    const dy = node.y - pointer.y;
-    const distance = Math.hypot(dx, dy) || 1;
-    const influence = Math.max(0, 1 - distance / 22);
-    const movement = influence * 2.5;
-    return { x: node.x + (dx / distance) * movement, y: node.y + (dy / distance) * movement };
-  });
-  const selected = localizedSkillGroups.find((group) => group.id === selectedSkill);
-  const route = "M50 5 A45 45 0 1 1 49.99 5";
-  const chips = [
-    ["DNS", "infrastructure"], ["API", "backend"], ["SAP", "automation"],
-    ["LLM", "ai"], ["SQL", "languages"], ["CI/CD", "automation"],
-  ] as const;
-  return (
-    <div
-      className="network-visual relative mx-auto aspect-square w-full max-w-[420px] overflow-hidden rounded-[8px] border border-line bg-[#020b0b] cursor-crosshair"
-      aria-label={ui.networkAria}
-      onPointerMove={(event) => {
-        if (event.pointerType === "touch") return;
-        const bounds = event.currentTarget.getBoundingClientRect();
-        setPointer({ x: ((event.clientX - bounds.left) / bounds.width) * 100, y: ((event.clientY - bounds.top) / bounds.height) * 100 });
-      }}
-      onPointerLeave={() => setPointer(null)}
-    >
-      <div className="absolute inset-0 network-orbit-glow" />
-      <div className="absolute left-4 top-4 z-10 flex items-center gap-2">
-        <span className="h-1.5 w-1.5 rounded-full bg-teal pulse-dot" />
-        <span className="font-mono text-[10px] uppercase tracking-[.12em] text-white/75">{ui.networkInteractive}</span>
-      </div>
-      <div className="absolute right-4 top-4 z-10 text-right">
-        <div className="font-display text-[28px] leading-none text-teal">08</div>
-        <div className="font-mono text-[9px] uppercase tracking-[.12em] text-white/65">{ui.skillClusters}</div>
-      </div>
-      <svg viewBox="0 0 100 100" className="network-signal absolute inset-0 h-full w-full" preserveAspectRatio="xMidYMid meet" role="group" aria-label={ui.nodeHint}>
-        {networkEdges.map(([from, to]) => <line key={`${from}-${to}`} x1={activeNodes[from].x} y1={activeNodes[from].y} x2={activeNodes[to].x} y2={activeNodes[to].y} className="network-line network-line-soft" />)}
-        {activeNodes.map((node, index) => {
-          const groupIndex = skillNodeIndexes.indexOf(index);
-          const group = groupIndex >= 0 ? localizedSkillGroups[groupIndex] : null;
-          const isSelected = group?.id === selectedSkill;
-          return group ? (
-            <g
-              key={index}
-              className="skill-node"
-              role="button"
-              tabIndex={0}
-              aria-label={group.title}
-              aria-pressed={isSelected}
-              onClick={() => setSelectedSkill(group.id)}
-              onKeyDown={(event) => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); setSelectedSkill(group.id); } }}
-            >
-              <circle cx={node.x} cy={node.y} r="5.2" fill="transparent" />
-              <circle cx={node.x} cy={node.y} r={isSelected ? 3.1 : 2.5} className={isSelected ? "skill-node-ring selected" : "skill-node-ring"} />
-              <circle cx={node.x} cy={node.y} r="0.9" className="skill-node-core" />
-            </g>
-          ) : <circle key={index} cx={node.x} cy={node.y} r={index % 5 === 0 ? 0.9 : 0.55} className={index % 5 === 0 ? "network-node active" : "network-node"} />;
-        })}
-        {pointer && <circle cx={pointer.x} cy={pointer.y} r="4.2" className="network-cursor" />}
-        <path d={route} className="network-route" />
-        <path d={route} className="network-signal-trail" />
-        <circle r="1.3" className="network-packet"><animateMotion dur="8s" repeatCount="indefinite" path={route} /></circle>
-        <circle r="0.9" className="network-packet packet-secondary"><animateMotion dur="11s" begin="-5s" repeatCount="indefinite" path={route} /></circle>
-      </svg>
-      <div className="absolute bottom-4 left-4 right-4 z-20 flex flex-wrap justify-center gap-2">
-        {chips.map(([label, group]) => <button key={label} type="button" aria-pressed={selectedSkill === group} aria-label={`${label} · ${localizedSkillGroups.find((item) => item.id === group)?.title ?? ui.selectedCapability}`} onClick={() => setSelectedSkill(group)} className={"rounded-[3px] border min-h-[36px] px-2.5 py-2 font-mono text-[9px] backdrop-blur-sm transition-colors " + (selectedSkill === group ? "border-teal bg-teal/20 text-white" : "border-white/20 bg-[#03100f]/85 text-white/80 hover:border-teal hover:text-white")}>{label}</button>)}
-      </div>
-      <div className="absolute bottom-[58px] left-4 z-10 font-mono text-[8px] uppercase tracking-[.12em] text-white/60">{ui.nodeHint}</div>
-      {selected && <div className="skill-detail absolute left-4 right-4 top-14 z-20 max-w-[340px] rounded-[4px] border border-teal/40 bg-[#03100f]/95 p-4 text-white shadow-2xl backdrop-blur-md sm:left-auto sm:right-5 sm:top-14">
-        <div className="flex items-start justify-between gap-3">
-          <div><div className="font-mono text-[9px] uppercase tracking-[.14em] text-teal">{ui.selectedCapability}</div><h3 className="mt-1 text-[15px] font-semibold">{selected.title}</h3></div>
-          <button type="button" onClick={() => setSelectedSkill(null)} aria-label={ui.close} className="rounded border border-white/20 px-2 py-1 text-xs text-white/70 hover:border-teal hover:text-white">{ui.close}</button>
-        </div>
-        <p className="mt-2 text-[11px] leading-5 text-white/70">{selected.detail}</p>
-        <div className="mt-3 flex flex-wrap gap-1.5">{selected.items.map((item) => <span key={item} className="rounded-[3px] border border-white/15 bg-white/[.06] px-2 py-1 font-mono text-[9px] text-white/85">{item}</span>)}</div>
-        <Link href={localizeHref(locale, selected.evidenceHref)} className="mt-4 inline-flex min-h-[32px] items-center gap-2 border-t border-white/15 pt-3 font-mono text-[9px] uppercase tracking-wider text-[#9be8d9] transition-colors hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#70cdbb]">
-          {selected.evidence} <ArrowUpRight size={11}/>
-        </Link>
-      </div>}
-      <div className="pointer-events-none absolute inset-0 network-scanline" />
-    </div>
-  );
-}
 
 const rotatingNamePairs = [
   ["WANYOIKE", "MARK"],
@@ -259,8 +141,8 @@ function TechConstellation() {
         </div>
         {technologyItems.map((tech, index) => {
           const angle = (index / technologyItems.length) * Math.PI * 2 - Math.PI / 2;
-          const x = 50 + Math.cos(angle) * 39;
-          const y = 50 + Math.sin(angle) * 38;
+          const x = stableCoordinate(50 + Math.cos(angle) * 39);
+          const y = stableCoordinate(50 + Math.sin(angle) * 38);
           return <button key={tech.name} type="button" onClick={() => setActive(index)} aria-pressed={active === index} aria-label={`${tech.name} · ${ui.selectNode}`}
             className={"tech-orb absolute z-10 flex min-h-[34px] items-center justify-center rounded-full border px-3 font-mono text-[9px] shadow-sm transition-all duration-300 " + (active === index ? "tech-orb-active border-fg bg-bg text-fg" : "border-line-strong bg-bg/95 text-muted hover:-translate-y-1 hover:border-fg/50 hover:text-fg")}
             style={{ left: x + "%", top: y + "%", animationDelay: (index * -.31) + "s" }}>{tech.name}</button>;
@@ -385,39 +267,105 @@ export default function Home() {
           <a href="#contact" className="hero-meta-chip inline-flex items-center gap-2 rounded-full border border-line px-3 py-1.5 font-mono text-[10px] text-muted"><span className="h-1.5 w-1.5 rounded-full bg-teal pulse-dot"/> {layout.heroLocation} <ArrowUpRight size={11}/></a>
           <a href="#contact" className="hero-meta-chip font-mono text-[10px] text-subtle">{layout.heroAvailability} <ArrowUpRight size={10}/></a>
         </div>
-        <div className="grid gap-9 md:grid-cols-[minmax(0,1fr)_minmax(300px,.82fr)] md:items-center xl:gap-12">
-          <div className="min-w-0">
-            <p className={mono}>{t("footer.descriptor")}</p>
-            <RotatingName />
-            <p className="mt-6 max-w-[520px] text-[16px] leading-7 text-muted">{t("home.tagline")}</p>
-            <div className="mt-7 flex flex-wrap gap-3">
-              <a href="#work" className="pill-primary">Explore my work <ArrowUpRight size={15}/></a>
-              <a href={profile.cvAi} download className="pill-outline py-2.5">{t("nav.aiSoftwareCv")} <Download size={14}/></a>
-              <a href={profile.cvIct} download className="pill-outline py-2.5">{t("nav.ictSupportCv")} <Download size={14}/></a>
-              <a href="#contact" className="pill-outline py-2.5">{t("home.startConversation")} <ArrowUpRight size={14}/></a>
-            </div>
-          </div>
-          <div className="min-w-0 w-full max-w-[420px] justify-self-center md:justify-self-end">
-            <NetworkVisual />
-          </div>
+        <p className={mono}>{t("footer.descriptor")}</p>
+        <RotatingName />
+        <p className="mt-6 max-w-[620px] text-[16px] leading-7 text-muted">{t("home.tagline")}</p>
+        <p className="mt-3 max-w-[620px] text-[13px] leading-6 text-muted">Software Engineer and ICT Systems Professional helping employers, organizations and businesses build reliable software, AI-enabled workflows and dependable digital systems.</p>
+        <div className="mt-7 flex flex-wrap gap-3">
+          <a href="#work" className="pill-primary">Explore my work <ArrowUpRight size={15}/></a>
+          <a href="#contact" className="pill-outline py-2.5">{t("home.startConversation")} <ArrowUpRight size={14}/></a>
         </div>
         <div className="mt-12 grid grid-cols-2 gap-4 border-t border-line pt-5 sm:grid-cols-4">
           {layout.heroFocus.map((focus,i) => [String(i+1).padStart(2,"0"),focus]).map(([n,t]) => <div key={n} className="flex items-center gap-3"><span className="font-mono text-[10px] text-teal">{n}</span><span className="text-[12px] text-muted">{t}</span></div>)}
         </div>
       </section>
 
+      <section id="systems" className="border-y border-line bg-elev/35 py-16 sm:py-20">
+        <div className={sectionClass}>
+          <Reveal><SectionHeading eyebrow={layout.eyebrows[0]} title="Interactive technology systems map" description="Rotate the globe, zoom into any region and select a discipline to explore capabilities, applications and related projects." /></Reveal>
+          <WorldGlobe />
+        </div>
+      </section>
+
       <LogoFlipShowcase />
 
-      <section className="border-y border-line bg-elev/45 py-16 sm:py-20">
+      <section id="direction" className="border-y border-line bg-elev/35 py-16 sm:py-20">
         <div className={sectionClass}>
-          <div className="mb-6 flex items-end justify-between gap-4"><div><span className={mono}>{t("methodEyebrow")}</span><h2 className="mt-2 font-display text-[clamp(1.8rem,5vw,3rem)] leading-tight tracking-[-.04em]">{t("methodTitle")}</h2></div><span className="hidden font-mono text-[10px] text-muted sm:block">{layout.processFigure}</span></div>
+          <Reveal>
+            <SectionHeading
+              eyebrow={layout.eyebrows[1]}
+              title="Build technology that makes people and organizations more capable."
+              description="The direction behind my work: practical engineering, responsible use of technology and systems that create lasting value."
+            />
+          </Reveal>
+          <div className="grid gap-3 sm:grid-cols-2">
+            {directionItems.map((item, index) => <Reveal key={item.title} delay={index * 40}>
+              <article className="h-full rounded-[4px] border border-line bg-bg p-5">
+                <div className="font-mono text-[9px] uppercase tracking-[.14em] text-teal">0{index + 1} / DIRECTION</div>
+                <h3 className="mt-3 text-[15px] font-semibold">{item.title}</h3>
+                <p className="mt-2 text-[12px] leading-6 text-muted">{item.body}</p>
+              </article>
+            </Reveal>)}
+          </div>
+        </div>
+      </section>
+
+      <section id="services" className="py-16 sm:py-20">
+        <div className={sectionClass}>
+          <Reveal>
+            <SectionHeading
+              eyebrow={layout.eyebrows[2]}
+              title="Practical technology for the work that matters."
+              description="Six service pillars covering AI, software, infrastructure, security, enterprise systems and data. Each offering is structured so it can later link to a dedicated AI-as-a-Service company site."
+            />
+          </Reveal>
+          <div id="capabilities" className="mb-8 divide-y divide-line border-y border-line">
+            {capabilities.map((item, i) => { const [title, body] = dataCopy.capabilities[i] ?? [item.title.join(" "), item.body]; return <Reveal key={i} delay={i * 35} className="grid gap-2 py-5 sm:grid-cols-[.65fr_1.35fr] sm:gap-8"><div className="flex items-start gap-3"><span className="font-mono text-[10px] text-teal">0{i+1}</span><h3 className="text-[14px] font-semibold">{title}</h3></div><p className="text-[13px] leading-6 text-muted">{body}</p></Reveal>; })}
+          </div>
+          <div className="grid gap-3 md:grid-cols-2">
+            {services.map((service, index) => <Reveal key={service.id} delay={index * 45}>
+              <article id={service.id} data-service-path={service.futurePath} className="h-full rounded-[4px] border border-line bg-bg p-5 transition-all duration-300 hover:-translate-y-1 hover:border-teal/50">
+                <div className="mb-6 flex items-center justify-between">
+                  <span className="font-mono text-[9px] text-muted">0{index + 1} / 06</span>
+                </div>
+                <h3 className="text-[15px] font-semibold">{service.title}</h3>
+                <dl className="mt-3 space-y-2 text-[12px] leading-6 text-muted">
+                  <div><dt className="font-mono text-[9px] uppercase tracking-wider text-teal">Problem</dt><dd>{service.problem}</dd></div>
+                  <div><dt className="font-mono text-[9px] uppercase tracking-wider text-teal">Solution</dt><dd>{service.solution}</dd></div>
+                  <div><dt className="font-mono text-[9px] uppercase tracking-wider text-teal">Business value</dt><dd>{service.value}</dd></div>
+                </dl>
+                <div className="mt-5 flex flex-wrap gap-1.5">
+                  {service.tags.map((tag) => <span key={tag} className="rounded-[3px] border border-line px-2 py-1 font-mono text-[9px] text-muted">{tag}</span>)}
+                </div>
+                <a href="#contact" className="mt-4 inline-flex items-center gap-1 text-[11px] text-teal hover:text-fg">Discuss this service <ArrowUpRight size={12}/></a>
+              </article>
+            </Reveal>)}
+          </div>
+          <div className="mt-7">
+            <a href="#contact" className="pill-primary">Discuss a project <ArrowUpRight size={14}/></a>
+          </div>
+        </div>
+      </section>
+
+      <section id="approach" className="border-y border-line bg-elev/45 py-16 sm:py-20">
+        <div className={sectionClass}>
+          <Reveal><SectionHeading eyebrow={layout.eyebrows[3]} title={t("methodTitle")} description={t("methodDescription")} /></Reveal>
+          <div className="mb-8 grid gap-3 md:grid-cols-2 lg:grid-cols-3">
+            {engineeringSteps.map((step, index) => <Reveal key={step.title} delay={index * 35}>
+              <article className="h-full rounded-[4px] border border-line bg-bg p-5">
+                <div className="font-mono text-[10px] text-teal">0{index + 1}</div>
+                <h3 className="mt-3 text-[14px] font-semibold">{step.title}</h3>
+                <p className="mt-2 text-[12px] leading-6 text-muted">{step.body}</p>
+              </article>
+            </Reveal>)}
+          </div>
+          <div className="mb-6 flex items-end justify-between gap-4"><div><span className={mono}>{t("methodEyebrow")}</span><h2 className="mt-2 font-display text-[clamp(1.6rem,4vw,2.4rem)] leading-tight tracking-[-.04em]">A working view of the process.</h2></div><span className="hidden font-mono text-[10px] text-muted sm:block">{layout.processFigure}</span></div>
           <AgentPreview />
-          <p className="mt-4 max-w-[650px] text-[12px] leading-6 text-muted">{t("methodDescription")}</p>
         </div>
       </section>
 
       <section id="work" className={sectionClass + " py-16 sm:py-20"}>
-        <Reveal><SectionHeading eyebrow={layout.eyebrows[0]} title={t("section.projects")} description={t("projectsDescription")} /></Reveal>
+        <Reveal><SectionHeading eyebrow={layout.eyebrows[4]} title={t("section.projects")} description={t("projectsDescription")} /></Reveal>
         <div className="grid gap-3">
           {projects.map((project, index) => { const [projectLabel, projectSummary] = dataCopy.projects[project.id] ?? [project.label, project.summary]; return <Reveal key={project.id} delay={index * 70}>
             <article className="group grid gap-5 rounded-[4px] border border-line bg-elev/55 p-4 transition-colors hover:bg-elev sm:grid-cols-[.78fr_1.22fr] sm:items-center sm:p-5">
@@ -433,7 +381,8 @@ export default function Home() {
                 <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2">
                   {project.href && <a className="link-accent text-[12px]" href={localizeHref(locale, project.href)} target={project.href.startsWith("/") ? undefined : "_blank"} rel={project.href.startsWith("/") ? undefined : "noreferrer"}>{project.hrefLabel || t("actionOpenProject")} <ArrowUpRight size={13}/></a>}
                   {project.demo && <a className="link-accent text-[12px]" href={project.demo} target="_blank" rel="noreferrer">{t("actionLiveDemo")} <ArrowUpRight size={13}/></a>}
-                  {project.repo && <a className="link-accent text-[12px]" href={project.repo} target="_blank" rel="noreferrer"><Github size={13}/> {t("actionSourceCode")} <ArrowUpRight size={13}/></a>}
+                  {project.repo && project.repoPublic !== false && <a className="link-accent text-[12px]" href={project.repo} target="_blank" rel="noreferrer"><Github size={13}/> {t("actionSourceCode")} <ArrowUpRight size={13}/></a>}
+                  {project.repo && project.repoPublic === false && <span className="text-[12px] text-muted">Source repository is private</span>}
                   {project.presentation && <a className="link-accent text-[12px]" href={project.presentation} target="_blank" rel="noreferrer">{t("actionPresentation")} <ArrowUpRight size={13}/></a>}
                   {project.video && <a className="link-accent text-[12px]" href={project.video} target="_blank" rel="noreferrer">{t("actionDemoVideo")} <ArrowUpRight size={13}/></a>}
                 </div>
@@ -443,85 +392,35 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="capabilities" className="border-y border-line bg-elev/35 py-16 sm:py-20">
+      <section id="impact" className="border-y border-line bg-elev/35 py-16 sm:py-20">
         <div className={sectionClass}>
-          <Reveal><SectionHeading eyebrow={layout.eyebrows[1]} title={t("section.capabilities")} description={t("capabilitiesDescription")} /></Reveal>
-          <div className="divide-y divide-line border-y border-line">
-            {capabilities.map((item, i) => { const [title, body] = dataCopy.capabilities[i] ?? [item.title.join(" "), item.body]; return <Reveal key={i} delay={i * 35} className="grid gap-2 py-5 sm:grid-cols-[.65fr_1.35fr] sm:gap-8"><div className="flex items-start gap-3"><span className="font-mono text-[10px] text-teal">0{i+1}</span><h3 className="text-[14px] font-semibold">{title}</h3></div><p className="text-[13px] leading-6 text-muted">{body}</p></Reveal>; })}
+          <Reveal><SectionHeading eyebrow={layout.eyebrows[5]} title={t("section.impact")} description={ui.impactDescription} /></Reveal>
+          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {impact.map((row, index) => <ImpactMetric key={row.label} row={{ ...row, label: dataCopy.impact[index]?.[0] ?? row.label, sub: dataCopy.impact[index]?.[1] ?? row.sub, resultNote: row.resultNote && locale !== "en" ? (locale === "zh-CN" ? "区域站点" : locale === "ja" ? "地域拠点" : locale === "ar" ? "موقع إقليمي" : locale === "es" ? "sede regional" : locale === "fr" ? "site régional" : locale === "pt" ? "local regional" : locale === "ko" ? "지역 거점" : locale === "de" ? "regionaler Standort" : locale === "hi" ? "क्षेत्रीय साइट" : "sede regionale") : row.resultNote }} />)}
           </div>
+          <p className="mt-4 text-[10px] leading-5 text-muted">{t("impactNote")}</p>
         </div>
       </section>
 
-
-      <section id="services" className="border-y border-line bg-elev/35 py-16 sm:py-20">
-        <div className={sectionClass}>
-          <Reveal>
-            <SectionHeading
-              eyebrow="SERVICES / HOW I CAN HELP"
-              title="Practical technology for the work that matters."
-              description="I bring software engineering together with hands-on ICT operations experience. I work with teams and organizations to improve workflows, connect systems and build dependable tools around the people who use them."
-            />
-          </Reveal>
-          <div className="grid gap-3 md:grid-cols-2">
-            {[
-              { icon: Bot, title: "AI & workflow automation", description: "Map repetitive work, connect existing tools and build AI-assisted workflows for intake, document handling, reporting and internal operations—with human review where it matters.", tags: ["LLM integrations", "Workflow mapping", "Process automation"] },
-              { icon: Code2, title: "Custom software & integrations", description: "Design and build web applications, internal tools, APIs and dashboards that make information easier to capture, manage and exchange.", tags: ["Web applications", "APIs", "System integration"] },
-              { icon: Network, title: "ICT infrastructure & support", description: "Support the foundations teams rely on: networks, identity, devices, business applications, troubleshooting and clear user documentation.", tags: ["Network services", "End-user support", "Business systems"] },
-              { icon: ShieldCheck, title: "Security & system reliability", description: "Improve authentication, access controls, application configuration and operational visibility through careful, defensive engineering and clear documentation.", tags: ["Authentication", "Access controls", "Security visibility"] },
-            ].map((service, index) => <Reveal key={service.title} delay={index * 45}>
-              <article className="h-full rounded-[4px] border border-line bg-bg p-5 transition-all duration-300 hover:-translate-y-1 hover:border-teal/50">
-                <div className="mb-6 flex items-center justify-between">
-                  <service.icon size={19} className="text-teal"/>
-                  <span className="font-mono text-[9px] text-muted">0{index + 1} / 04</span>
-                </div>
-                <h3 className="text-[15px] font-semibold">{service.title}</h3>
-                <p className="mt-2 min-h-[78px] text-[12px] leading-6 text-muted">{service.description}</p>
-                <div className="mt-5 flex flex-wrap gap-1.5">
-                  {service.tags.map((tag) => <span key={tag} className="rounded-[3px] border border-line px-2 py-1 font-mono text-[9px] text-muted">{tag}</span>)}
-                </div>
-              </article>
-            </Reveal>)}
-          </div>
-          <div className="mt-9 border-t border-line pt-6">
-            <p className={mono}>WHAT MAKES THE APPROACH DISTINCT</p>
-            <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-              {[
-                ["Cross-layer perspective", "Understand how applications, data, networks and users depend on one another."],
-                ["Workflow before tools", "Start with the actual process and constraints, then choose the simplest useful technology."],
-                ["Evidence-led delivery", "Test, document and communicate what is complete, in progress or still a prototype."],
-                ["Human-centred automation", "Keep people involved in important decisions and design automation around real working practices."],
-              ].map(([title, description], index) => <div key={title} className="border-l border-line-strong pl-4">
-                <div className="font-mono text-[9px] text-teal">0{index + 1}</div>
-                <h3 className="mt-2 text-[12px] font-semibold">{title}</h3>
-                <p className="mt-1 text-[11px] leading-5 text-muted">{description}</p>
-              </div>)}
-            </div>
-          </div>
-          <div className="mt-7">
-            <a href="#contact" className="pill-primary">Discuss a project <ArrowUpRight size={14}/></a>
-          </div>
+      <section id="experience" className={sectionClass + " py-16 sm:py-20"}>
+        <Reveal><SectionHeading eyebrow={layout.eyebrows[6]} title={t("section.experience")} description={ui.experienceDescription} /></Reveal>
+        <div className="grid gap-3 sm:grid-cols-2">
+          {experience.map((role,i)=>{ const [localizedTitle, localizedBullet] = dataCopy.experience[role.id] ?? [role.title, role.bullets[0]]; return <Reveal key={role.id} delay={i*45}><article className="h-full rounded-[4px] border border-line bg-bg p-5 transition-all duration-300 hover:-translate-y-1 hover:border-teal/40"><div className="font-mono text-[9px] uppercase tracking-wider text-teal">{role.period}</div><h3 className="mt-2 text-[15px] font-semibold">{localizedTitle}</h3><p className="mt-1 text-[11px] text-muted">{role.org} · {role.place}</p><p className="mt-4 text-[11px] leading-5 text-muted">{localizedBullet}</p><ul className="mt-3 space-y-1">{role.bullets.slice(1,3).map((bullet) => <li key={bullet} className="text-[11px] leading-5 text-muted">{bullet}</li>)}</ul><a href={localizeHref(locale, "/experience")} className="mt-4 inline-flex items-center gap-1 text-[10px] text-teal">{t("actionExploreRole")} <ArrowUpRight size={12}/></a></article></Reveal>; })}
         </div>
-      </section>
-
-      <section id="impact" className={sectionClass + " py-16 sm:py-20"}>
-        <Reveal><SectionHeading eyebrow={layout.eyebrows[2]} title={t("section.impact")} description={ui.impactDescription} /></Reveal>
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {impact.map((row, index) => <ImpactMetric key={row.label} row={{ ...row, label: dataCopy.impact[index]?.[0] ?? row.label, sub: dataCopy.impact[index]?.[1] ?? row.sub, resultNote: row.resultNote && locale !== "en" ? (locale === "zh-CN" ? "区域站点" : locale === "ja" ? "地域拠点" : locale === "ar" ? "موقع إقليمي" : locale === "es" ? "sede regional" : locale === "fr" ? "site régional" : locale === "pt" ? "local regional" : locale === "ko" ? "지역 거점" : locale === "de" ? "regionaler Standort" : locale === "hi" ? "क्षेत्रीय साइट" : "sede regionale") : row.resultNote }} />)}
-        </div>
-        <p className="mt-4 text-[10px] leading-5 text-muted">{t("impactNote")}</p>
+        <div className="mt-6"><a href={localizeHref(locale, "/experience")} className="pill-outline inline-flex">{t("actionViewExperience")} <ArrowUpRight size={14}/></a></div>
       </section>
 
       <section id="timeline" className="border-y border-line bg-elev/35 py-16 sm:py-20">
         <div className={sectionClass}>
-          <Reveal><SectionHeading eyebrow={layout.eyebrows[3]} title={t("section.timeline")} description={ui.timelineDescription} /></Reveal>
+          <Reveal><SectionHeading eyebrow="CAREER TIMELINE" title={t("section.timeline")} description={ui.timelineDescription} /></Reveal>
           <div className="mb-5 flex flex-wrap items-center gap-2">
             {(["all","work","learning"] as const).map((f) => <button key={f} type="button" aria-pressed={timelineFilter===f} onClick={() => setTimelineFilter(f)} className={"rounded-full border px-3 py-1.5 font-mono text-[10px] uppercase tracking-wider transition-colors " + (timelineFilter === f ? "border-fg bg-fg text-bg" : "border-line text-muted hover:border-line-strong")}>{f === "all" ? t("timelineAll") : f === "work" ? t("timelineWork") : t("timelineLearning")}</button>)}
           </div>
           <div className="rounded-[4px] border border-line bg-bg p-4 sm:p-6">
             <div className="mb-5 flex justify-between font-mono text-[9px] text-muted"><span>2021</span><span>2022</span><span>2023</span><span>2024</span><span>2025</span><span>2026</span></div>
             <div className="space-y-4">{filteredTimeline.map((item) => { const [, localizedShort] = dataCopy.timeline[item.id] ?? [item.role, item.short];
-              const left = Math.max(0, ((item.start - 2021) / 5.95) * 100);
-              const width = Math.max(item.end === item.start ? 1.5 : 2.5, ((item.end - item.start) / 5.95) * 100);
+              const left = stableCoordinate(Math.max(0, ((item.start - 2021) / 5.95) * 100));
+              const width = stableCoordinate(Math.max(item.end === item.start ? 1.5 : 2.5, ((item.end - item.start) / 5.95) * 100));
               return <button key={item.id} type="button" aria-pressed={activeTimeline===item.id} onClick={() => setActiveTimeline(item.id)} className="group grid w-full grid-cols-[105px_1fr] items-center gap-3 text-left sm:grid-cols-[145px_1fr]">
                 <span className={"truncate text-[10px] " + (activeTimeline === item.id ? "font-semibold text-fg" : "text-muted")}>{localizedShort}</span>
                 <span className="relative h-5 rounded-[2px] bg-elev-2"><span className={"absolute top-0 h-full rounded-[2px] transition-all " + (activeTimeline === item.id ? "bg-teal" : item.kind === "work" ? "bg-fg/45 group-hover:bg-fg/70" : "bg-accent/55 group-hover:bg-accent")} style={{left: left + "%", width: width + "%"}} /></span>
@@ -536,57 +435,26 @@ export default function Home() {
       </section>
 
       <section id="stack" className={sectionClass + " py-16 sm:py-20"}>
-        <Reveal><SectionHeading eyebrow={layout.eyebrows[4]} title={t("section.stack")} description={ui.stackDescription} /></Reveal>
+        <Reveal><SectionHeading eyebrow={layout.eyebrows[7]} title={t("section.stack")} description={ui.stackDescription} /></Reveal>
         <TechConstellation />
-        <div className="mt-6 grid gap-3 sm:grid-cols-2">
-          {[
-            {icon: Bot,title:"AI & workflow automation",desc:"LLM integrations, prompt design, workflow mapping and practical automations.",tags:["LLM APIs","RAG concepts","Make","Zapier"]},
-            {icon: Network,title:"Infrastructure & operations",desc:"Networks, identity, virtualisation, disaster recovery and technical support.",tags:["DNS / DHCP","Active Directory","Hyper-V","Docker"]},
-            {icon: Code2,title:"Full-stack engineering",desc:"Web applications, APIs, data models and deployment workflows.",tags:["Python","FastAPI","React","TypeScript"]},
-            {icon: Database,title:"Enterprise & data systems",desc:"ERP/CRM support, SAP workflows, data quality, documentation and training.",tags:["SAP","SQL","Postman","Data QA"]},
-          ].map((card,i) => <Reveal key={card.title} delay={i*50}><article className="h-full rounded-[4px] border border-line bg-elev/60 p-5"><div className="mb-7 flex items-center justify-between"><card.icon size={19} className="text-teal"/><span className={mono}>0{i+1} / 04</span></div><h3 className="text-[15px] font-semibold">{layout.stackCards[i]?.[0] ?? card.title}</h3><p className="mt-2 min-h-[48px] text-[12px] leading-6 text-muted">{layout.stackCards[i]?.[1] ?? card.desc}</p><div className="mt-5 flex flex-wrap gap-1.5">{card.tags.map(t=><span key={t} className="rounded-[3px] bg-elev-2 px-2 py-1 font-mono text-[9px] text-muted">{t}</span>)}</div></article></Reveal>)}
+        <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {stackCategories.map((card,i) => <Reveal key={card.title} delay={i*50}><article className="h-full rounded-[4px] border border-line bg-elev/60 p-5"><div className="mb-7 flex items-center justify-between"><span className={mono}>0{i+1} / 06</span></div><h3 className="text-[15px] font-semibold">{card.title}</h3><p className="mt-2 min-h-[48px] text-[12px] leading-6 text-muted">{card.detail}</p><div className="mt-5 flex flex-wrap gap-1.5">{card.items.map(item=><span key={item} className="rounded-[3px] bg-elev-2 px-2 py-1 font-mono text-[9px] text-muted">{item}</span>)}</div></article></Reveal>)}
         </div>
       </section>
 
-      <section id="experience" className="border-y border-line bg-elev/35 py-16 sm:py-20">
+      <section id="foundation" className="border-y border-line bg-elev/35 py-16 sm:py-20">
         <div className={sectionClass}>
-          <Reveal><SectionHeading eyebrow={layout.eyebrows[5]} title={t("section.experience")} description={ui.experienceDescription} /></Reveal>
-          <div className="grid gap-3 sm:grid-cols-2">
-            {experience.map((role,i)=>{ const [localizedTitle, localizedBullet] = dataCopy.experience[role.id] ?? [role.title, role.bullets[0]]; return <Reveal key={role.id} delay={i*45}><article className="h-full rounded-[4px] border border-line bg-bg p-5 transition-all duration-300 hover:-translate-y-1 hover:border-teal/40"><div className="font-mono text-[9px] uppercase tracking-wider text-teal">{role.period}</div><h3 className="mt-2 text-[15px] font-semibold">{localizedTitle}</h3><p className="mt-1 text-[11px] text-muted">{role.org} · {role.place}</p><p className="mt-4 text-[11px] leading-5 text-muted">{localizedBullet}</p><span className="mt-4 inline-flex items-center gap-1 text-[10px] text-teal">{t("actionExploreRole")} <ArrowUpRight size={12}/></span></article></Reveal>; })}
-          </div>
-          <div className="mt-6"><a href={localizeHref(locale, "/experience")} className="pill-outline inline-flex">{t("actionViewExperience")} <ArrowUpRight size={14}/></a></div>
+        <Reveal><SectionHeading eyebrow={layout.eyebrows[8]} title={t("section.foundation")} description={ui.foundationDescription} /></Reveal>
+        <div className="mb-8 grid gap-3 sm:grid-cols-2">
+          <a href={profile.cvAi} download className="flex items-center justify-between rounded-[4px] border border-line bg-bg p-4 transition-colors hover:border-teal/50">
+            <span><span className="block font-mono text-[9px] uppercase tracking-wider text-teal">Curriculum vitae</span><span className="mt-1 block text-[13px] font-semibold">{t("nav.aiSoftwareCv")}</span></span>
+            <Download size={16} className="text-teal"/>
+          </a>
+          <a href={profile.cvIct} download className="flex items-center justify-between rounded-[4px] border border-line bg-bg p-4 transition-colors hover:border-teal/50">
+            <span><span className="block font-mono text-[9px] uppercase tracking-wider text-teal">Curriculum vitae</span><span className="mt-1 block text-[13px] font-semibold">{t("nav.ictSupportCv")}</span></span>
+            <Download size={16} className="text-teal"/>
+          </a>
         </div>
-      </section>
-
-
-      <section id="direction" className="border-y border-line bg-elev/35 py-16 sm:py-20">
-        <div className={sectionClass}>
-          <Reveal>
-            <SectionHeading
-              eyebrow="PURPOSE / DIRECTION"
-              title="Build technology that makes people and organizations more capable."
-              description="The direction behind my work: practical engineering, responsible use of technology and systems that create lasting value."
-            />
-          </Reveal>
-          <div className="grid gap-3 sm:grid-cols-2">
-            {[
-              ["Vision", "A world where technology makes businesses and communities more capable, connected and productive."],
-              ["Mission", "Design and build practical software, AI-enabled solutions and dependable digital systems that solve real-world problems."],
-              ["Goals", "Build useful automation; deliver reliable and secure products; apply AI responsibly; keep growing as an engineer; and contribute to practical technology for African markets."],
-              ["Principles", "Understand the problem before choosing tools. Build for maintainability and real constraints. Verify with tests and evidence. Respect users, data and human oversight."],
-            ].map(([title, description], index) => <Reveal key={title} delay={index * 40}>
-              <article className="h-full rounded-[4px] border border-line bg-bg p-5">
-                <div className="font-mono text-[9px] uppercase tracking-[.14em] text-teal">0{index + 1} / DIRECTION</div>
-                <h3 className="mt-3 text-[15px] font-semibold">{title}</h3>
-                <p className="mt-2 text-[12px] leading-6 text-muted">{description}</p>
-              </article>
-            </Reveal>)}
-          </div>
-        </div>
-      </section>
-
-      <section id="foundation" className={sectionClass + " py-16 sm:py-20"}>
-        <Reveal><SectionHeading eyebrow={layout.eyebrows[6]} title={t("section.foundation")} description={ui.foundationDescription} /></Reveal>
         <div className="grid gap-8 md:grid-cols-2">
           <div><div className="mb-4 flex items-center gap-2"><GraduationCap size={16} className="text-teal"/><h3 className="text-[13px] font-semibold">{ui.education}</h3></div><div className="space-y-3">{education.map((e,i)=>{ const [title,detail] = dataCopy.education[i] ?? [e.title,e.detail]; return <div key={e.title} className="border-l border-line-strong pl-4"><div className={mono}>{e.date}</div><h4 className="mt-1 text-[13px] font-semibold">{title}</h4><p className="mt-1 text-[11px] text-muted">{e.org}</p><p className="mt-2 text-[11px] leading-5 text-muted">{detail}</p></div>; })}</div></div>
           <div className="md:col-span-2">
@@ -617,11 +485,12 @@ export default function Home() {
           </div>
         </div>
         <div className="mt-10 border-t border-line pt-6"><div className={mono}>{ui.areasToBuild}</div><div className="mt-3 flex flex-wrap gap-2">{interests.map((x,i)=><span key={x} className="rounded-full border border-line px-3 py-1.5 text-[11px] text-muted">{dataCopy.interests[i] ?? x}</span>)}</div></div>
+        </div>
       </section>
 
-      <section className="border-y border-line bg-elev/35 py-16 sm:py-20">
+      <section className="py-16 sm:py-20">
         <div className={sectionClass}>
-          <Reveal><SectionHeading eyebrow={layout.eyebrows[7]} title={t("section.beyondCode")} description={ui.beyondCodeDescription} /></Reveal>
+          <Reveal><SectionHeading eyebrow={layout.eyebrows[9]} title={t("section.beyondCode")} description={ui.beyondCodeDescription} /></Reveal>
           <div className="mb-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {[
               {icon:Bot,title:"AI, AGI & intelligent agents",desc:"Reasoning systems, agent workflows, model evaluation, human oversight and the open research questions around general intelligence.",tags:["LLMs","AI agents","Evaluation"]},
@@ -640,7 +509,7 @@ export default function Home() {
 
       <section id="research" className="border-y border-line bg-elev/35 py-20 sm:py-24">
         <div className={sectionClass}>
-          <Reveal><SectionHeading eyebrow={layout.eyebrows[8]} title={t("section.research")} description={t("researchDescription")} /></Reveal>
+          <Reveal><SectionHeading eyebrow={layout.eyebrows[10]} title={t("section.research")} description={t("researchDescription")} /></Reveal>
           <div className="mb-5 flex flex-wrap items-center justify-between gap-3 border-y border-line py-3">
             <span className="font-mono text-[9px] uppercase tracking-[.14em] text-muted">{ui.researchFeed}</span>
             <span className="inline-flex items-center gap-2 font-mono text-[9px] text-teal"><span className="h-1.5 w-1.5 rounded-full bg-teal"/> {ui.sourceLinkedUpdates}</span>
@@ -667,11 +536,14 @@ export default function Home() {
 
       <section id="contact" className={sectionClass + " py-20 sm:py-28"}>
         <div className="overflow-hidden rounded-[6px] border border-line bg-elev p-6 sm:p-9 lg:p-10">
-          <div className={mono}>{layout.eyebrows[9]}</div>
+          <div className={mono}>{layout.eyebrows[11]}</div>
           <div className="mt-4 grid gap-8 lg:grid-cols-[minmax(0,1.15fr)_minmax(250px,.85fr)] lg:gap-12">
             <div>
               <h2 className="max-w-[560px] font-display text-[clamp(2.3rem,6vw,4.1rem)] leading-[1.02] tracking-[-.05em]">{t("home.haveSystem")}</h2>
               <p className="mt-4 max-w-[520px] text-[14px] leading-7 text-muted">{t("contactIntro")}</p>
+              <div className="mt-5 grid gap-2 sm:grid-cols-3">
+                {[["Employment","Roles in software engineering and ICT systems"],["Business enquiries","Projects, automation and technical delivery"],["Collaboration","Research, product and community work"]].map(([title, body]) => <div key={title} className="rounded-[4px] border border-line bg-bg p-3"><div className="text-[12px] font-semibold">{title}</div><p className="mt-1 text-[11px] leading-5 text-muted">{body}</p></div>)}
+              </div>
               <form className="contact-form mt-7 space-y-4" onSubmit={handleContactSubmit} onFocus={() => setContactFocused(true)} onBlur={() => setContactFocused(false)}>
                 <label className="sr-only" aria-hidden="true">{layout.honeypotLabel}<input type="text" name="website" tabIndex={-1} autoComplete="off"/></label>
                 <div className="grid gap-4 sm:grid-cols-2">
@@ -713,6 +585,7 @@ export default function Home() {
             <a href={profile.linkedin} target="_blank" rel="noreferrer" aria-label={ui.visitLinkedIn} title={ui.visitLinkedIn} className="contact-social-icon"><Linkedin size={19}/></a>
             <a href={profile.github} target="_blank" rel="noreferrer" aria-label={ui.visitGitHub} title={ui.visitGitHub} className="contact-social-icon"><Github size={19}/></a>
             <a href={"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(profile.location)} target="_blank" rel="noreferrer" aria-label={layout.heroLocation} title={profile.location} className="contact-social-icon"><MapPin size={19}/></a>
+            <a href={profile.phoneHref} className="ml-1 text-[12px] text-muted hover:text-fg">{profile.phone}</a>
           </div>
         </div>
       </section>
@@ -723,7 +596,6 @@ export default function Home() {
           <div className="order-2 flex flex-wrap items-center gap-4">
             <a href={profile.github} target="_blank" rel="noreferrer" aria-label={ui.visitGitHub} title={ui.visitGitHub} className="footer-social-icon"><Github size={18}/></a>
             <a href={profile.linkedin} target="_blank" rel="noreferrer" aria-label={ui.visitLinkedIn} title={ui.visitLinkedIn} className="footer-social-icon"><Linkedin size={18}/></a>
-
           </div>
           <p className="order-3 font-mono text-[9px] text-muted">© {new Date().getFullYear()} WANYOIKE MARK EDWARDS</p>
         </div>

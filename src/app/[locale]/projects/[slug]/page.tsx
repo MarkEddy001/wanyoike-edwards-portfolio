@@ -19,7 +19,7 @@ const details: Record<string, { eyebrow: string; headline: string; overview: str
       { title: "Engineering and data structures", body: "The repository identifies a React and Vite frontend with Redux Toolkit state management, React Router navigation, reusable components, form handling and charting libraries. D3.js and Recharts support data-visualization work; Framer Motion supports interface animation.", bullets: ["React 18 and JavaScript", "Vite and React Router v6", "Redux Toolkit", "Tailwind CSS", "D3.js and Recharts", "React Hook Form and Framer Motion", "Jest and React Testing Library setup"] },
       { title: "What this project demonstrates", body: "This build demonstrates product structuring and frontend implementation across a multi-area application, including navigation, shared UI patterns, state organization, data-oriented interfaces and interaction design.", bullets: ["Translating a product concept into navigable application areas", "Structuring reusable React components", "Representing data through charts and marketplace-style views", "Using state management to coordinate interface behavior", "Designing around responsible data use and community context"] }
     ],
-    note: "The supplied repository README is a generic React/Vite starter description and does not document a production backend or database schema. Although you have indicated that backend/database work exists, the connected service, schema, authentication and deployed data flow still need to be confirmed from the implementation before the portfolio describes them as verified. Treat sample marketplace entries and displayed metrics as demonstrations unless independently evidenced."
+    note: "KenyaData Pro is presented as a prototype. Sample marketplace entries and displayed metrics are demonstrations. The source repository is private, so this case study is the public record of the product direction and frontend work."
   },
   "afya": {
     eyebrow: "INDEPENDENT SOFTWARE PROJECT / HEALTH INFORMATION",
@@ -32,7 +32,7 @@ const details: Record<string, { eyebrow: string; headline: string; overview: str
       { title: "Technology", body: "The documented frontend stack uses React 18, TypeScript, Tailwind CSS, React Query, React Router and Radix UI. The README explicitly describes a mock in-memory backend with simulated API delays; records reset on refresh.", bullets: ["React 18 and TypeScript", "Tailwind CSS and Radix UI", "React Query for fetching and caching", "React Router v6", "Mock API service and in-memory data"] },
       { title: "What I learned", body: "This project provided practice in modelling related records, building CRUD-style workflows, connecting interface components to service functions and documenting API contracts.", bullets: ["Relational thinking across clients, programmes and enrolments", "Frontend-to-service separation", "Search, feedback and responsive interface patterns", "API documentation and prototype limitations"] }
     ],
-    note: "The repository README describes a mock in-memory backend, not a persistent production database. Data resets on refresh. The live demo and presentation links are provided as project resources; their current availability should be checked before interviews."
+    note: "Afya currently uses a mock in-memory backend, so records reset on refresh. The live demo and presentation are included as project resources for this prototype."
   },
   "secure-authentication": {
     eyebrow: "FULL-STACK PROJECT / APPLICATION SECURITY",
@@ -45,19 +45,19 @@ const details: Record<string, { eyebrow: string; headline: string; overview: str
       { title: "Architecture and stack", body: "The repository documents a React frontend and Node.js/Express backend connected to MongoDB, with Redux state management and separate controllers, middleware, models and route modules.", bullets: ["MongoDB, Express.js and Node.js", "React and Redux", "Authentication and user controllers", "Token and user models", "Mailer and database configuration"] },
       { title: "Engineering takeaways", body: "The project demonstrates how frontend state, backend endpoints, persistence and email-based account flows fit together in a full-stack application.", bullets: ["Designing authentication endpoint contracts", "Separating route, controller and middleware responsibilities", "Handling verification and recovery states", "Managing configuration through environment variables"] }
     ],
-    note: "The README lists a previous Render URL, but the deployment has not been confirmed as currently reachable. Do not publish real credentials, tokens or environment files. The next technical task is to inspect the repository's current environment configuration and test the deployment before selecting a new host."
+    note: "This case study describes the documented authentication flows and security mechanisms. Hosted demo availability can change; the public repository remains the source for implementation detail. No credentials or environment secrets are published here."
   },
   "jamboswap": {
     eyebrow: "WEB3 PROJECT / DECENTRALIZED EXCHANGE",
     headline: "Exploring token swaps and wallet-connected applications.",
-    overview: "JamboSwap is the name used in the supplied DEX starter repository. The available README is only a short project title and does not document a complete feature set or implementation details.",
-    status: "Repository available · implementation details require source review",
+    overview: "Dex / JamboSwap is a full-stack ERC-20 token swap exploration covering wallet-connected interface patterns, token selection and exchange workflow design.",
+    status: "Prototype · Web3 system design",
     sections: [
-      { title: "Project direction", body: "The project is positioned as a decentralized-exchange exploration. A complete case study should explain the user journey and distinguish implemented functionality from planned functionality.", bullets: ["Wallet connection, if present in the source", "Token selection and balances, if implemented", "Swap quote and transaction flow, if implemented", "Network and contract configuration, if present"] },
-      { title: "Technology evidence", body: "The current portfolio notes identify React, JavaScript, wagmi, ethers.js, Moralis and Express as the project stack. These technologies should be checked against package.json and the source before being presented as a definitive implementation inventory.", bullets: ["Review package.json dependencies", "Identify wallet and chain integrations", "Locate contract addresses and ABI references", "Check whether swap execution is live, mocked or incomplete"] },
-      { title: "Next verification step", body: "The repository README alone is insufficient to claim a working exchange or audited smart contracts. The detailed page therefore keeps the scope transparent until the source has been reviewed.", bullets: ["Confirm frontend and backend architecture", "Identify smart-contract dependencies", "Document test coverage and network used", "Add a verified demo only after a successful test"] }
+      { title: "Project direction", body: "The project explores how a decentralized exchange interface can connect a wallet, present token choices and walk through a swap-style user journey.", bullets: ["Wallet connection patterns", "Token selection and balance views", "Swap quote and transaction flow concepts", "Network and contract configuration"] },
+      { title: "Technology", body: "The documented stack combines a React frontend with JavaScript, wagmi, ethers.js, Moralis and an Express service layer.", bullets: ["React and JavaScript", "wagmi and ethers.js", "Moralis", "Express", "ERC-20 token swap concepts"] },
+      { title: "What this project demonstrates", body: "The work shows independent delivery from system design through interface integration for a Web3 prototype, with a clear distinction between exploration and production exchange infrastructure.", bullets: ["Frontend and wallet integration", "Token-swap user journey", "API and service coordination", "Honest prototype scope"] }
     ],
-    note: "This case study intentionally avoids claiming production token swaps, audited contracts or deployed on-chain functionality without repository evidence."
+    note: "This case study describes a Web3 prototype. It does not claim audited smart contracts, production liquidity or a live trading venue."
   },
   "ai-agent-security": {
     eyebrow: "AI SECURITY LAB / EDUCATIONAL SCENARIOS",
@@ -132,7 +132,8 @@ export default async function ProjectCaseStudy({ params }: { params: Promise<{ l
         <p className="mt-5 max-w-[760px] text-[14px] leading-7 text-muted">{detail.overview}</p>
         <div className="mt-8 flex flex-wrap gap-2">{project.stack.map((item) => <span key={item} className="rounded border border-line px-3 py-1.5 font-mono text-[9px] text-muted">{item}</span>)}</div>
         <div className="mt-8 flex flex-wrap gap-4 text-[12px]">
-          {project.repo && <a href={project.repo} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 text-teal hover:text-fg"><Github size={15}/> Source repository <ArrowUpRight size={13}/></a>}
+          {project.repo && project.repoPublic !== false && <a href={project.repo} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 text-teal hover:text-fg"><Github size={15}/> Source repository <ArrowUpRight size={13}/></a>}
+          {project.repo && project.repoPublic === false && <span className="text-muted">Source repository is private</span>}
           {project.demo && <a href={project.demo} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 text-teal hover:text-fg"><ExternalLink size={14}/> Open project <ArrowUpRight size={13}/></a>}
           {project.presentation && <a href={project.presentation} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 text-teal hover:text-fg">Presentation <ArrowUpRight size={13}/></a>}
         </div>

@@ -28,6 +28,7 @@ export type Project = {
   href?: string;
   hrefLabel?: string;
   repo?: string;
+  repoPublic?: boolean;
   demo?: string;
   presentation?: string;
   video?: string;
@@ -110,6 +111,7 @@ export const projects: Project[] = [
     href: "/projects/kenyadata-pro",
     hrefLabel: "View case study",
     repo: "https://github.com/MarkEddy001/kenyadata_pro",
+    repoPublic: false,
     demo: "https://kenyadata-pro-9wo279.app.builtwithrocket.new",
   },
   {

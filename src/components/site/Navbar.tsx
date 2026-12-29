@@ -24,9 +24,9 @@ const NAV: NavItem[] = [
   },
   {
     label: "Capabilities",
-    href: "#capabilities",
+    href: "#systems",
     children: [
-      { label: "AI & automation", href: "#capabilities" },
+      { label: "AI & automation", href: "#systems" },
       { label: "Infrastructure", href: "#capabilities" },
       { label: "Enterprise systems", href: "#capabilities" },
       { label: "Across the stack", href: "#stack" },
