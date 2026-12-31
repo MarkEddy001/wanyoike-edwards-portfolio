@@ -19,7 +19,7 @@ const en: ExperienceCopy = {
     professionalHistory: "PROFESSIONAL HISTORY", walkthrough: "INTERACTIVE TECHNICAL WALKTHROUGH",
     infrastructure: "INFRASTRUCTURE EXPLAINER", simulatedCase: "Service desk / simulated case",
     sampleStep: "Sample process step", of: "of", footer: "EXPERIENCE", independent: "Independent development", remote: "Remote", present: "Present",
-    sentinelDescription: "An independent defensive-security project in development, bringing together API engineering, policy-controlled access, event ingestion and offline alert replay.",
+    sentinelDescription: "An independent defensive-security project in development, bringing together API engineering, policy-controlled access, event ingestion and offline alert replay. Additional note: it is a lab prototype, not a live security operations centre.",
     infrastructureIntro: "Choose a component to understand its role in a managed Windows and network environment.",
   },
   roles: {

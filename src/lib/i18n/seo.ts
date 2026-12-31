@@ -158,6 +158,7 @@ export function localizedPageMetadata(
       title,
       description,
       url: canonical,
+      locale,
     },
     twitter: {
       card: "summary_large_image",
