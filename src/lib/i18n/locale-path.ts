@@ -21,6 +21,7 @@ export function localizeHref(locale: Locale, href: string): string {
   const isPortfolioRoute =
     routePath === "/" ||
     routePath === "/experience" ||
+    routePath === "/about" ||
     routePath.startsWith("/projects/");
 
   if (!isPortfolioRoute) {

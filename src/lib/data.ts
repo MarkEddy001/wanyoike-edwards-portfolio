@@ -17,10 +17,13 @@ export const profile = {
   cvIct: "/cv/Wanyoike-Mark-ICT-Support-CV.pdf",
 };
 
+export type ProjectStatus = "Prototype" | "In development" | "Deployed";
+
 export type Project = {
   id: string;
   title: string;
   label: string;
+  status: ProjectStatus;
   tile: string;
   tileVariant: "teal" | "slate" | "light";
   summary: string;
@@ -28,6 +31,7 @@ export type Project = {
   href?: string;
   hrefLabel?: string;
   repo?: string;
+  repoPublic?: boolean;
   demo?: string;
   presentation?: string;
   video?: string;
@@ -35,9 +39,24 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    id: "stacy-nails",
+    title: "Stacy Nails KE — Nairobi Studio Website",
+    label: "Client website · Booking, accounts and receipts",
+    status: "Prototype",
+    tile: "Stacy Nails KE",
+    tileVariant: "teal",
+    summary:
+      "A booking website for a Nairobi nail technician, with customer accounts, booking receipts, live availability and mobile login fixes. Payments, customer notifications and a public live URL are not confirmed from the repository.",
+    stack: ["React", "Vite", "Express", "MySQL", "Google OAuth", "Paystack adapter"],
+    href: "/projects/stacy-nails-ke",
+    hrefLabel: "View case study",
+    repo: "https://github.com/MarkEddy001/STACY-NAILS_KE",
+  },
+  {
     id: "sentinellab",
     title: "SentinelLab AI — Defensive Security Operations",
     label: "Independent build · In development",
+    status: "In development",
     tile: "SentinelLab AI",
     tileVariant: "slate",
     summary: "An offline-first defensive security operations prototype for asset inventory, policy-controlled agent access, event ingestion, findings and replayable Wazuh alert data.",
@@ -49,6 +68,7 @@ export const projects: Project[] = [
     id: "afya",
     title: "Afya — Health Information System",
     label: "Apr 2025 – May 2025",
+    status: "Prototype",
     tile: "Afya",
     tileVariant: "teal",
     summary:
@@ -64,6 +84,7 @@ export const projects: Project[] = [
     id: "auth",
     title: "Secure Authentication System",
     label: "Full-stack · Security · LLM",
+    status: "Prototype",
     tile: "Auth + LLM",
     tileVariant: "slate",
     summary:
@@ -78,6 +99,7 @@ export const projects: Project[] = [
     id: "dex",
     title: "Dex — Web3 Decentralized Exchange",
     label: "Web3 · System design",
+    status: "Prototype",
     tile: "DEX",
     tileVariant: "light",
     summary:
@@ -91,6 +113,7 @@ export const projects: Project[] = [
     id: "agent-security",
     title: "Securing AI Agents with Tool Access",
     label: "Independent security research · Scenario-based prototype",
+    status: "Prototype",
     tile: "AI Agent Security",
     tileVariant: "slate",
     summary: "A scenario-based exploration of risks that emerge when language-model agents can use tools, with examples covering prompt injection, excessive permissions and defensive controls.",
@@ -103,6 +126,7 @@ export const projects: Project[] = [
     id: "kenyadata",
     title: "KenyaData Pro — Cultural AI & Data Platform",
     label: "Independent build · Rocket.new · Prototype",
+    status: "Prototype",
     tile: "KenyaData Pro",
     tileVariant: "teal",
     summary: "A Kenyan cultural-data platform concept exploring dataset discovery, community contribution, AI experimentation and responsible data governance through an interactive multi-section application.",
@@ -110,12 +134,14 @@ export const projects: Project[] = [
     href: "/projects/kenyadata-pro",
     hrefLabel: "View case study",
     repo: "https://github.com/MarkEddy001/kenyadata_pro",
+    repoPublic: false,
     demo: "https://kenyadata-pro-9wo279.app.builtwithrocket.new",
   },
   {
     id: "loopdrive",
     title: "LoopDrive — Electric Efficiency Concept",
     label: "Independent concept · Early exploration",
+    status: "Prototype",
     tile: "LoopDrive",
     tileVariant: "teal",
     summary: "An early concept exploring how electric mobility systems might improve energy efficiency through smarter use, recovery and management of available energy. The engineering model and feasibility remain to be researched and validated.",

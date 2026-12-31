@@ -14,6 +14,7 @@ type HomeDataCopy = {
 
 const en: HomeDataCopy = {
   projects: {
+    "stacy-nails": ["Client website · Booking, accounts and receipts", "A booking website for a Nairobi nail technician, with customer accounts, booking receipts, live availability and mobile login fixes. Payments, customer notifications and a public live URL are not confirmed from the repository."],
     sentinellab: ["Independent build · In development", "An offline-first defensive security operations prototype for asset inventory, policy-controlled agent access, event ingestion, findings and replayable Wazuh alert data."],
     afya: ["Apr 2025 – May 2025", "An end-to-end platform for healthcare providers to register clients, manage program enrollment and track records, with an API layer that exposes client profiles to external systems."],
     auth: ["Full-stack · Security · LLM", "Production-style registration, login and password reset on industry-standard security practices, plus an LLM-powered assistant that explains the API endpoints to developers."],
@@ -59,6 +60,7 @@ const en: HomeDataCopy = {
 const translations: Partial<Record<Locale, HomeDataCopy>> = {
   "zh-CN": {
     projects: {
+      "stacy-nails": ["客户网站 · 预约、账户与回执", "为内罗毕美甲师打造的预约网站，包含客户账户、预约回执、实时可用时段和移动端登录修复。仓库尚未确认支付、客户通知和公开上线地址。"],
       sentinellab: ["独立开发 · 开发中", "一款离线优先的防御性安全运营原型，涵盖资产清单、受策略控制的代理访问、事件接收、安全发现以及可重放的 Wazuh 告警数据。"],
       afya: ["2025年4月 – 2025年5月", "面向医疗服务提供者的端到端平台，可登记客户、管理项目注册并跟踪记录，并通过 API 向外部系统提供客户资料。"],
       auth: ["全栈 · 安全 · LLM", "采用行业标准安全实践实现注册、登录和密码重置，并提供由 LLM 驱动的助手，向开发者解释 API 端点。"],
@@ -84,6 +86,7 @@ const translations: Partial<Record<Locale, HomeDataCopy>> = {
   },
   ja: {
     projects: {
+      "stacy-nails":["クライアント向けサイト · 予約、アカウント、領収","ナイロビのネイル技術者向け予約サイト。顧客アカウント、予約領収、空き状況のリアルタイム表示、モバイルログイン修正を含みます。決済、顧客通知、公開URLはリポジトリから確認できていません。"],
       sentinellab:["独立開発 · 開発中","資産インベントリ、ポリシーで制御されたエージェントアクセス、イベント取り込み、検出事項、再生可能な Wazuh アラートデータを扱う、オフライン優先の防御的セキュリティ運用プロトタイプ。"],
       afya:["2025年4月 – 2025年5月","医療提供者が利用者を登録し、プログラムへの参加や記録を管理できるエンドツーエンドのプラットフォーム。API を通じて外部システムに利用者プロフィールを公開します。"],
       auth:["フルスタック · セキュリティ · LLM","業界標準のセキュリティ手法に基づく登録、ログイン、パスワード再設定と、開発者に API エンドポイントを説明する LLM アシスタントを実装。"],
@@ -109,6 +112,7 @@ const translations: Partial<Record<Locale, HomeDataCopy>> = {
   },
   ar: {
     projects:{
+      "stacy-nails":["موقع عميل · حجوزات وحسابات وإيصالات","موقع حجوزات لفنية أظافر في نيروبي، مع حسابات العملاء وإيصالات الحجز والتوفر المباشر وإصلاحات تسجيل الدخول على الجوال. لم يؤكد المستودع المدفوعات أو إشعارات العملاء أو رابطاً عاماً مباشراً."],
       sentinellab:["تطوير مستقل · قيد التطوير","نموذج أولي لعمليات الأمن الدفاعي يعمل دون اتصال أولاً، ويشمل جرد الأصول، والتحكم في وصول الوكلاء وفق السياسات، واستقبال الأحداث، والنتائج الأمنية، وبيانات تنبيهات Wazuh القابلة لإعادة التشغيل."],
       afya:["أبريل 2025 – مايو 2025","منصة متكاملة لمقدمي الرعاية الصحية لتسجيل العملاء وإدارة الالتحاق بالبرامج وتتبع السجلات، مع طبقة API تتيح ملفات العملاء للأنظمة الخارجية."],
       auth:["تطوير متكامل · أمن · LLM","تسجيل ودخول وإعادة تعيين كلمات المرور وفق ممارسات أمنية معيارية، إلى جانب مساعد مدعوم بـ LLM يشرح نقاط نهاية API للمطورين."],
@@ -134,6 +138,7 @@ const translations: Partial<Record<Locale, HomeDataCopy>> = {
   },
   es: {
     projects:{
+      "stacy-nails":["Sitio de cliente · Reservas, cuentas y recibos","Sitio de reservas para una técnica de uñas en Nairobi, con cuentas de clientes, recibos, disponibilidad en vivo y correcciones de inicio de sesión móvil. El repositorio no confirma pagos, notificaciones ni una URL pública en vivo."],
       sentinellab:["Desarrollo independiente · En desarrollo","Prototipo de operaciones de seguridad defensiva con prioridad sin conexión, inventario de activos, acceso de agentes controlado por políticas, ingesta de eventos, hallazgos y datos de alertas Wazuh reproducibles."],
       afya:["Abr 2025 – May 2025","Plataforma integral para que los proveedores sanitarios registren clientes, gestionen inscripciones a programas y consulten historiales, con una API que expone perfiles a sistemas externos."],
       auth:["Full-stack · Seguridad · LLM","Registro, inicio de sesión y restablecimiento de contraseñas con prácticas de seguridad estándar, además de un asistente LLM que explica los endpoints de API a los desarrolladores."],
@@ -159,6 +164,7 @@ const translations: Partial<Record<Locale, HomeDataCopy>> = {
   },
   fr: {
     projects:{
+      "stacy-nails":["Site client · Réservations, comptes et reçus","Site de réservation pour une technicienne ongulaire à Nairobi, avec comptes clients, reçus, disponibilités en direct et corrections de connexion mobile. Le dépôt ne confirme ni les paiements, ni les notifications, ni une URL publique."],
       sentinellab:["Développement indépendant · En cours","Prototype d’opérations de sécurité défensive conçu pour fonctionner hors ligne, avec inventaire des actifs, accès des agents contrôlé par politiques, ingestion d’événements, constats et données d’alertes Wazuh rejouables."],
       afya:["Avr. 2025 – Mai 2025","Plateforme complète permettant aux prestataires de santé d’inscrire des clients, de gérer les programmes et de suivre les dossiers, avec une API exposant les profils aux systèmes externes."],
       auth:["Full-stack · Sécurité · LLM","Inscription, connexion et réinitialisation de mot de passe fondées sur des pratiques de sécurité reconnues, avec un assistant LLM qui explique les points de terminaison API aux développeurs."],
@@ -184,6 +190,7 @@ const translations: Partial<Record<Locale, HomeDataCopy>> = {
   },
   pt: {
     projects:{
+      "stacy-nails":["Site de cliente · Marcações, contas e recibos","Site de marcações para uma técnica de unhas em Nairobi, com contas de clientes, recibos, disponibilidade em tempo real e correções de login móvel. O repositório não confirma pagamentos, notificações nem um URL público."],
       sentinellab:["Desenvolvimento independente · Em desenvolvimento","Protótipo de operações de segurança defensiva com prioridade offline, inventário de ativos, acesso de agentes controlado por políticas, ingestão de eventos, descobertas e dados de alertas Wazuh reproduzíveis."],
       afya:["Abr. 2025 – Mai. 2025","Plataforma completa para prestadores de saúde registarem clientes, gerirem inscrições em programas e acompanharem registos, com uma API que disponibiliza perfis a sistemas externos."],
       auth:["Full-stack · Segurança · LLM","Registo, início de sessão e reposição de palavra-passe com práticas de segurança padrão, além de um assistente LLM que explica os endpoints da API aos programadores."],
@@ -209,6 +216,7 @@ const translations: Partial<Record<Locale, HomeDataCopy>> = {
   },
   ko: {
     projects:{
+      "stacy-nails":["고객 웹사이트 · 예약, 계정, 영수증","나이로비 네일 기술자를 위한 예약 사이트입니다. 고객 계정, 예약 영수증, 실시간 가능 시간과 모바일 로그인 수정이 포함됩니다. 저장소에서는 결제, 고객 알림, 공개 URL이 확인되지 않았습니다."],
       sentinellab:["독립 개발 · 개발 중","자산 목록, 정책 기반 에이전트 접근 제어, 이벤트 수집, 보안 발견 사항, 재생 가능한 Wazuh 경고 데이터를 다루는 오프라인 우선 방어형 보안 운영 프로토타입입니다."],
       afya:["2025년 4월 – 2025년 5월","의료 제공자가 고객을 등록하고 프로그램 참여와 기록을 관리하며, API를 통해 외부 시스템에 고객 프로필을 제공하는 통합 플랫폼입니다."],
       auth:["풀스택 · 보안 · LLM","업계 표준 보안 관행을 적용한 가입, 로그인, 비밀번호 재설정 기능과 개발자에게 API 엔드포인트를 설명하는 LLM 기반 도우미입니다."],
@@ -234,6 +242,7 @@ const translations: Partial<Record<Locale, HomeDataCopy>> = {
   },
   de: {
     projects:{
+      "stacy-nails":["Kundenwebsite · Buchung, Konten und Belege","Buchungswebsite für eine Nageltechnikerin in Nairobi mit Kundenkonten, Buchungsbelegen, Live-Verfügbarkeit und Korrekturen für den mobilen Login. Zahlungen, Kundenbenachrichtigungen und eine öffentliche Live-URL sind im Repository nicht bestätigt."],
       sentinellab:["Eigenständige Entwicklung · In Arbeit","Offline-orientierter Prototyp für defensive Sicherheitsabläufe mit Anlageninventar, richtliniengesteuertem Agentenzugriff, Ereigniserfassung, Sicherheitsbefunden und wiederholbaren Wazuh-Warnungsdaten."],
       afya:["Apr. 2025 – Mai 2025","Eine durchgängige Plattform für Gesundheitsdienstleister zur Registrierung von Klienten, Verwaltung von Programmteilnahmen und Nachverfolgung von Datensätzen. Eine API stellt Profile externen Systemen bereit."],
       auth:["Full-Stack · Sicherheit · LLM","Registrierung, Anmeldung und Passwortzurücksetzung nach etablierten Sicherheitspraktiken sowie ein LLM-Assistent, der Entwicklern die API-Endpunkte erklärt."],
@@ -259,6 +268,7 @@ const translations: Partial<Record<Locale, HomeDataCopy>> = {
   },
   hi: {
     projects:{
+      "stacy-nails":["क्लाइंट वेबसाइट · बुकिंग, खाते और रसीदें","नैरोबी की नेल तकनीशियन के लिए बुकिंग वेबसाइट, जिसमें ग्राहक खाते, बुकिंग रसीदें, लाइव उपलब्धता और मोबाइल लॉगिन सुधार शामिल हैं। रिपॉज़िटरी से भुगतान, ग्राहक सूचनाएँ और सार्वजनिक लाइव URL की पुष्टि नहीं हुई है।"],
       sentinellab:["स्वतंत्र निर्माण · विकासाधीन","ऑफलाइन-प्रथम रक्षात्मक सुरक्षा संचालन प्रोटोटाइप, जिसमें एसेट इन्वेंटरी, नीति-नियंत्रित एजेंट एक्सेस, इवेंट इनजेशन, सुरक्षा निष्कर्ष और दोबारा चलाए जा सकने वाले Wazuh अलर्ट डेटा शामिल हैं।"],
       afya:["अप्रैल 2025 – मई 2025","स्वास्थ्य सेवा प्रदाताओं के लिए क्लाइंट पंजीकरण, कार्यक्रम नामांकन प्रबंधन और रिकॉर्ड ट्रैक करने वाला संपूर्ण प्लेटफ़ॉर्म, जिसकी API बाहरी प्रणालियों को क्लाइंट प्रोफ़ाइल उपलब्ध कराती है।"],
       auth:["फुल-स्टैक · सुरक्षा · LLM","उद्योग-मानक सुरक्षा प्रथाओं पर आधारित पंजीकरण, लॉगिन और पासवर्ड रीसेट, साथ में LLM-संचालित सहायक जो डेवलपर्स को API एंडपॉइंट समझाता है।"],
@@ -284,6 +294,7 @@ const translations: Partial<Record<Locale, HomeDataCopy>> = {
   },
   it: {
     projects:{
+      "stacy-nails":["Sito cliente · Prenotazioni, account e ricevute","Sito di prenotazione per una tecnica di unghie a Nairobi, con account clienti, ricevute, disponibilità in tempo reale e correzioni di accesso mobile. Il repository non conferma pagamenti, notifiche o un URL pubblico."],
       sentinellab:["Sviluppo indipendente · In corso","Prototipo di operazioni di sicurezza difensiva offline-first con inventario delle risorse, accesso degli agenti controllato da policy, acquisizione di eventi, risultati di sicurezza e dati di avvisi Wazuh riproducibili."],
       afya:["Apr 2025 – Mag 2025","Piattaforma completa per consentire agli operatori sanitari di registrare i clienti, gestire le iscrizioni ai programmi e seguire i record, con un'API che rende i profili accessibili ai sistemi esterni."],
       auth:["Full-stack · Sicurezza · LLM","Registrazione, accesso e reimpostazione della password basati su pratiche di sicurezza standard, oltre a un assistente LLM che spiega agli sviluppatori gli endpoint API."],

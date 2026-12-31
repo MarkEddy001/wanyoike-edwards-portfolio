@@ -8,6 +8,19 @@ import { localizeHref } from "@/lib/i18n/locale-path";
 import { englishOnlyPageMetadata } from "@/lib/i18n/seo";
 
 const details: Record<string, { eyebrow: string; headline: string; overview: string; status: string; sections: { title: string; body: string; bullets: string[] }[]; note?: string }> = {
+  "stacy-nails-ke": {
+    eyebrow: "CLIENT WEBSITE / NAIROBI NAIL STUDIO",
+    headline: "A booking site a studio can actually run.",
+    overview: "Stacy Nails KE is a website for a Nairobi nail technician. The public repository shows a React and Express application with customer accounts, booking receipts, live availability and mobile login fixes. It is presented here as a completed build whose live deployment, payments and customer notifications still need confirmation.",
+    status: "Prototype · live URL not listed in the repository",
+    sections: [
+      { title: "The studio problem", body: "A nail technician in Nairobi needs more than a gallery. Clients should be able to see treatments, request a time, receive a receipt and come back to their bookings. The repository implements that operational path rather than a brochure page alone.", bullets: ["Public studio site with services, gallery and WhatsApp booking hand-off", "Appointment request form with treatment, date and time", "Live availability lookup against booked slots", "Customer account area for receipts and booking status", "Owner dashboard for bookings, services and studio settings"] },
+      { title: "What the repository implements", body: "The application is a Vite React frontend served by an Express server, with MySQL tables for users, services, availability, bookings, slots, payments and notification events. Customer login uses Google OAuth when credentials are configured. After a booking is created, the client receives a confirmation number, receipt page and QR code.", bullets: ["Customer accounts and Google sign-in for the client area", "Booking receipts with confirmation numbers such as SN-XXXXXXXX", "Availability API that hides times already held by a booking", "Mobile client-login navigation fix recorded in the commit history", "Admin tools for booking status, service prices, deposits and studio details"] },
+      { title: "Payments and notifications", body: "The code includes a Paystack deposit adapter and webhook verification, plus queued email, WhatsApp and SMS notification events. The payment notes describe this as a prototype. Customer email, SMS and WhatsApp delivery are recorded as not configured until provider credentials are added. Studio address and some prices are still marked to be confirmed.", bullets: ["Paystack initialize and charge.success webhook handling", "Default deposit percentage stored in studio settings", "Inactive KES 1 test service for controlled payment checks", "Owner notifications through the hosting platform when configured", "Customer notification channels queued as not_configured"] },
+      { title: "Current limitations", body: "GitHub does not list a homepage URL for this repository, so this case study does not claim a public live site. Sample pricing, a placeholder studio address and unconfigured customer messaging mean the build should be treated as a working prototype until those items are confirmed.", bullets: ["No live URL published on the GitHub repository", "Payments described as prototype until Paystack keys are configured", "Customer email, SMS and WhatsApp delivery not configured in code", "Studio address listed as to be confirmed", "Frontend service list still contains sample price placeholders"] }
+    ],
+    note: "This case study is based on the public repository MarkEddy001/STACY-NAILS_KE, last pushed on 15 December 2026. It does not invent a live URL, client testimonial or payment volume. If a public site is live, that URL should be added after it is confirmed."
+  },
   "kenyadata-pro": {
     eyebrow: "INDEPENDENT PRODUCT BUILD / CULTURAL DATA & AI",
     headline: "Building a more representative foundation for AI.",
@@ -55,7 +68,8 @@ const details: Record<string, { eyebrow: string; headline: string; overview: str
     sections: [
       { title: "Project direction", body: "The project is positioned as a decentralized-exchange exploration. A complete case study should explain the user journey and distinguish implemented functionality from planned functionality.", bullets: ["Wallet connection, if present in the source", "Token selection and balances, if implemented", "Swap quote and transaction flow, if implemented", "Network and contract configuration, if present"] },
       { title: "Technology evidence", body: "The current portfolio notes identify React, JavaScript, wagmi, ethers.js, Moralis and Express as the project stack. These technologies should be checked against package.json and the source before being presented as a definitive implementation inventory.", bullets: ["Review package.json dependencies", "Identify wallet and chain integrations", "Locate contract addresses and ABI references", "Check whether swap execution is live, mocked or incomplete"] },
-      { title: "Next verification step", body: "The repository README alone is insufficient to claim a working exchange or audited smart contracts. The detailed page therefore keeps the scope transparent until the source has been reviewed.", bullets: ["Confirm frontend and backend architecture", "Identify smart-contract dependencies", "Document test coverage and network used", "Add a verified demo only after a successful test"] }
+      { title: "Next verification step", body: "The repository README alone is insufficient to claim a working exchange or audited smart contracts. The detailed page therefore keeps the scope transparent until the source has been reviewed.", bullets: ["Confirm frontend and backend architecture", "Identify smart-contract dependencies", "Document test coverage and network used", "Add a verified demo only after a successful test"] },
+      { title: "Additional repository notes", body: "A later source review of MarkEddy001/dexStarter found a React interface for wallet connection and token selection, plus a small Express price service. The public README names the project JamboSwap. These notes sit alongside the original case-study wording and do not replace it.", bullets: ["React Create React App frontend", "wagmi transaction helpers", "Moralis token-price backend", "1inch swap and allowance requests", "No published live demo in the repository"] }
     ],
     note: "This case study intentionally avoids claiming production token swaps, audited contracts or deployed on-chain functionality without repository evidence."
   },
@@ -127,12 +141,14 @@ export default async function ProjectCaseStudy({ params }: { params: Promise<{ l
       </header>
       <section className="container-narrow py-16 sm:py-24">
         <p className="font-mono text-[10px] uppercase tracking-[.16em] text-teal">{detail.eyebrow}</p>
-        <div className="mt-5 flex flex-wrap items-center gap-3"><h1 className="font-display text-[clamp(2.7rem,7vw,5.5rem)] leading-[.98] tracking-[-.06em]">{project.tile}</h1><span className="rounded-full border border-teal/40 bg-teal/10 px-3 py-1 font-mono text-[9px] uppercase tracking-wider text-teal">{detail.status}</span></div>
+        <div className="mt-5 flex flex-wrap items-center gap-3"><h1 className="font-display text-[clamp(2.7rem,7vw,5.5rem)] leading-[.98] tracking-[-.06em]">{project.tile}</h1><span className="rounded-full border border-teal/40 bg-teal/10 px-3 py-1 font-mono text-[9px] uppercase tracking-wider text-teal">{detail.status}</span><span className="rounded-full border border-line px-3 py-1 font-mono text-[9px] uppercase tracking-wider text-muted">{project.status}</span></div>
         <h2 className="mt-7 max-w-[850px] text-[clamp(1.25rem,3vw,2rem)] font-medium leading-tight tracking-[-.03em]">{detail.headline}</h2>
         <p className="mt-5 max-w-[760px] text-[14px] leading-7 text-muted">{detail.overview}</p>
         <div className="mt-8 flex flex-wrap gap-2">{project.stack.map((item) => <span key={item} className="rounded border border-line px-3 py-1.5 font-mono text-[9px] text-muted">{item}</span>)}</div>
         <div className="mt-8 flex flex-wrap gap-4 text-[12px]">
           {project.repo && <a href={project.repo} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 text-teal hover:text-fg"><Github size={15}/> Source repository <ArrowUpRight size={13}/></a>}
+          {project.repoPublic === false && <span className="text-muted">Source repository is private</span>}
+          {!project.repo && <span className="text-muted">Public source repository not listed</span>}
           {project.demo && <a href={project.demo} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 text-teal hover:text-fg"><ExternalLink size={14}/> Open project <ArrowUpRight size={13}/></a>}
           {project.presentation && <a href={project.presentation} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 text-teal hover:text-fg">Presentation <ArrowUpRight size={13}/></a>}
         </div>

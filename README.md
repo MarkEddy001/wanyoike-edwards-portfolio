@@ -2,6 +2,10 @@
 
 A Next.js 15 portfolio for software engineering, AI, automation and ICT systems work.
 
+## What makes this portfolio distinctive
+
+This site is a Nairobi-based software and ICT portfolio that combines a public professional profile with working interface pieces already in the code: a per-letter rotating name, an interactive 3D systems globe, a flipping technology showcase, locale-prefixed pages for 11 languages including Arabic RTL, honest project status labels, two role-specific CV downloads, and a contact form that can deliver through Resend or fall back to the visitor’s email app.
+
 ## Stack
 
 - Next.js 15 App Router, React 18 and TypeScript
@@ -57,7 +61,7 @@ If Resend is not configured, the contact form falls back to opening the visitor'
 
 ## Languages
 
-The floating language control supports English, Simplified Chinese, Japanese, Traditional Chinese, Spanish, French, Portuguese, Korean, German, Hindi and Italian. The current static dictionary localizes shared navigation, key homepage headings, the hero statement, contact labels and floating controls. Detailed project/experience narratives and downloadable CV files still require their own translated copy before the site can be described as fully translated.
+The floating language control supports English, Simplified Chinese, Japanese, Spanish, French, Portuguese, Korean, German, Hindi and Italian. The current static dictionary localizes shared navigation, key homepage headings, the hero statement, contact labels and floating controls. Detailed project/experience narratives and downloadable CV files still require their own translated copy before the site can be described as fully translated.
 
 Language preference is stored in the visitor's browser.
 

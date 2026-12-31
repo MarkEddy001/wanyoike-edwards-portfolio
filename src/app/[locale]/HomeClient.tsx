@@ -12,6 +12,12 @@ import { AnnouncementBar } from "@/components/site/AnnouncementBar";
 import { Navbar } from "@/components/site/Navbar";
 import { Reveal } from "@/components/site/Reveal";
 import { LogoFlipShowcase } from "@/components/site/LogoFlipShowcase";
+import { WorldGlobe } from "@/components/site/WorldGlobe";
+import { NameLetterFlip } from "@/components/site/NameLetterFlip";
+import { PortfolioQr } from "@/components/site/PortfolioQr";
+import { CoffeeTip } from "@/components/site/CoffeeTip";
+import { TranslatedCvLinks } from "@/components/site/TranslatedCvLinks";
+import { getAdditionsCopy } from "@/components/i18n/additions-content";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { useLanguage } from "@/components/i18n/LanguageProvider";
 import { localizeHref } from "@/lib/i18n/locale-path";
@@ -20,6 +26,7 @@ import { getHomeUiCopy } from "@/components/i18n/home-ui-content";
 import { getHomeExtraCopy, getHomeResearchSource } from "@/components/i18n/home-extra-content";
 import { getHomeLayoutCopy } from "@/components/i18n/home-layout-content";
 import { getHomeControlsCopy } from "@/components/i18n/home-controls-content";
+import { engineeringSteps, services, stackCategories } from "@/lib/homepage-content";
 
 const sectionClass = "container-narrow";
 const mono = "font-mono text-[11px] uppercase tracking-[.12em] text-muted";
@@ -158,11 +165,7 @@ function RotatingName() {
   }, []);
   const renderWord = (word: string, line: number) => (
     <span className={"name-slot " + (line === 1 ? "text-muted" : "")} aria-hidden="true">
-      <span className="name-letter-row" key={word}>
-        {Array.from(word).map((letter, position) => (
-          <span key={word + "-" + position} className="name-letter" style={{ animationDelay: (position * 38) + "ms" }}>{letter}</span>
-        ))}
-      </span>
+      <NameLetterFlip text={word} />
     </span>
   );
   return (
@@ -335,6 +338,7 @@ export default function Home() {
   const extra = getHomeExtraCopy(locale);
   const layout = getHomeLayoutCopy(locale);
   const controls = getHomeControlsCopy(locale);
+  const additions = getAdditionsCopy(locale);
   const [contactStatus, setContactStatus] = useState("");
   const [timelineFilter, setTimelineFilter] = useState<"all" | "work" | "learning">("all");
   const [activeTimeline, setActiveTimeline] = useState("nssf");
@@ -382,7 +386,7 @@ export default function Home() {
 
       <section className={sectionClass + " pb-16 pt-14 sm:pb-24 sm:pt-24"}>
         <div className="mb-7 flex flex-wrap items-center gap-2">
-          <a href="#contact" className="hero-meta-chip inline-flex items-center gap-2 rounded-full border border-line px-3 py-1.5 font-mono text-[10px] text-muted"><span className="h-1.5 w-1.5 rounded-full bg-teal pulse-dot"/> {layout.heroLocation} <ArrowUpRight size={11}/></a>
+          <a href="#contact" className="hero-meta-chip inline-flex items-center gap-2 rounded-full border border-line px-3 py-1.5 font-mono text-[10px] text-muted"><MapPin size={12} className="text-teal" aria-hidden="true"/><span className="h-1.5 w-1.5 rounded-full bg-teal pulse-dot"/> {layout.heroLocation} <ArrowUpRight size={11}/></a>
           <a href="#contact" className="hero-meta-chip font-mono text-[10px] text-subtle">{layout.heroAvailability} <ArrowUpRight size={10}/></a>
         </div>
         <div className="grid gap-9 md:grid-cols-[minmax(0,1fr)_minmax(300px,.82fr)] md:items-center xl:gap-12">
@@ -390,12 +394,14 @@ export default function Home() {
             <p className={mono}>{t("footer.descriptor")}</p>
             <RotatingName />
             <p className="mt-6 max-w-[520px] text-[16px] leading-7 text-muted">{t("home.tagline")}</p>
+            <p className="mt-3 max-w-[520px] text-[13px] leading-6 text-muted">{t("identityLead")}</p>
             <div className="mt-7 flex flex-wrap gap-3">
               <a href="#work" className="pill-primary">Explore my work <ArrowUpRight size={15}/></a>
               <a href={profile.cvAi} download className="pill-outline py-2.5">{t("nav.aiSoftwareCv")} <Download size={14}/></a>
               <a href={profile.cvIct} download className="pill-outline py-2.5">{t("nav.ictSupportCv")} <Download size={14}/></a>
               <a href="#contact" className="pill-outline py-2.5">{t("home.startConversation")} <ArrowUpRight size={14}/></a>
             </div>
+            <TranslatedCvLinks />
           </div>
           <div className="min-w-0 w-full max-w-[420px] justify-self-center md:justify-self-end">
             <NetworkVisual />
@@ -408,34 +414,62 @@ export default function Home() {
 
       <LogoFlipShowcase />
 
+      <section id="systems" className="border-y border-line bg-elev/35 py-16 sm:py-20">
+        <div className={sectionClass}>
+          <Reveal><SectionHeading eyebrow="SYSTEMS MAP" title={t("systemsTitle")} description={t("systemsDescription")} /></Reveal>
+          <WorldGlobe />
+        </div>
+      </section>
+
       <section className="border-y border-line bg-elev/45 py-16 sm:py-20">
         <div className={sectionClass}>
           <div className="mb-6 flex items-end justify-between gap-4"><div><span className={mono}>{t("methodEyebrow")}</span><h2 className="mt-2 font-display text-[clamp(1.8rem,5vw,3rem)] leading-tight tracking-[-.04em]">{t("methodTitle")}</h2></div><span className="hidden font-mono text-[10px] text-muted sm:block">{layout.processFigure}</span></div>
           <AgentPreview />
           <p className="mt-4 max-w-[650px] text-[12px] leading-6 text-muted">{t("methodDescription")}</p>
+          <div className="mt-8 grid gap-3 md:grid-cols-2 lg:grid-cols-3">
+            {engineeringSteps.map((step, index) => <Reveal key={step.title} delay={index * 35}>
+              <article className="h-full rounded-[4px] border border-line bg-bg p-5">
+                <div className="font-mono text-[10px] text-teal">0{index + 1}</div>
+                <h3 className="mt-3 text-[14px] font-semibold">{step.title}</h3>
+                <p className="mt-2 text-[12px] leading-6 text-muted">{step.body}</p>
+              </article>
+            </Reveal>)}
+          </div>
         </div>
       </section>
 
       <section id="work" className={sectionClass + " py-16 sm:py-20"}>
         <Reveal><SectionHeading eyebrow={layout.eyebrows[0]} title={t("section.projects")} description={t("projectsDescription")} /></Reveal>
+        <p className="mb-5 max-w-[720px] text-[12px] leading-6 text-muted">{t("projectsDescriptionExtra")}</p>
         <div className="grid gap-3">
           {projects.map((project, index) => { const [projectLabel, projectSummary] = dataCopy.projects[project.id] ?? [project.label, project.summary]; return <Reveal key={project.id} delay={index * 70}>
-            <article className="group grid gap-5 rounded-[4px] border border-line bg-elev/55 p-4 transition-colors hover:bg-elev sm:grid-cols-[.78fr_1.22fr] sm:items-center sm:p-5">
+            <article
+              className="project-card group relative grid gap-5 overflow-hidden rounded-[4px] border border-line bg-elev/55 p-4 transition-colors hover:bg-elev sm:grid-cols-[.78fr_1.22fr] sm:items-center sm:p-5"
+              onPointerMove={(event) => {
+                const rect = event.currentTarget.getBoundingClientRect();
+                event.currentTarget.style.setProperty("--spot-x", `${event.clientX - rect.left}px`);
+                event.currentTarget.style.setProperty("--spot-y", `${event.clientY - rect.top}px`);
+              }}
+            >
               <div className={"project-tile tile-" + project.tileVariant}>
                 <div className="relative z-10 flex h-full flex-col justify-between p-4">
                   <div className="flex items-center justify-between"><span className="font-mono text-[10px] uppercase tracking-widest opacity-60">PROJECT / 0{index + 1}</span><ArrowUpRight size={16}/></div>
                   <div><div className="font-display text-[clamp(2rem,5vw,3.5rem)] tracking-[-.05em]">{project.tile}</div><div className="mt-1 font-mono text-[9px] uppercase tracking-[.15em] opacity-60">{project.stack.slice(0,3).join(" · ")}</div></div>
+                  <p className="mt-3 font-mono text-[8px] uppercase tracking-wider opacity-70">TODO: verified project image not supplied</p>
                 </div>
               </div>
               <div className="py-1">
-                <div className={mono}>{projectLabel}</div><h3 className="mt-2 text-[17px] font-semibold tracking-tight">{project.title}</h3><p className="mt-2 text-[13px] leading-6 text-muted">{projectSummary}</p>
+                <div className="flex flex-wrap items-center gap-2"><span className="rounded-full border border-teal/40 bg-teal/10 px-2.5 py-1 font-mono text-[9px] uppercase tracking-wider text-teal">{project.status === "Deployed" ? t("statusDeployed") : project.status === "In development" ? t("statusInDevelopment") : t("statusPrototype")}</span><span className={mono}>{projectLabel}</span></div><h3 className="mt-2 text-[17px] font-semibold tracking-tight">{project.title}</h3><p className="mt-2 text-[13px] leading-6 text-muted">{projectSummary}</p>
                 <div className="mt-4 flex flex-wrap gap-1.5">{project.stack.map((tech) => <span key={tech} className="rounded-[3px] border border-line px-2 py-1 font-mono text-[9px] text-muted">{tech}</span>)}</div>
                 <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2">
                   {project.href && <a className="link-accent text-[12px]" href={localizeHref(locale, project.href)} target={project.href.startsWith("/") ? undefined : "_blank"} rel={project.href.startsWith("/") ? undefined : "noreferrer"}>{project.hrefLabel || t("actionOpenProject")} <ArrowUpRight size={13}/></a>}
                   {project.demo && <a className="link-accent text-[12px]" href={project.demo} target="_blank" rel="noreferrer">{t("actionLiveDemo")} <ArrowUpRight size={13}/></a>}
                   {project.repo && <a className="link-accent text-[12px]" href={project.repo} target="_blank" rel="noreferrer"><Github size={13}/> {t("actionSourceCode")} <ArrowUpRight size={13}/></a>}
+                  {project.repoPublic === false && <span className="text-[12px] text-muted">{t("privateRepoNote")}</span>}
                   {project.presentation && <a className="link-accent text-[12px]" href={project.presentation} target="_blank" rel="noreferrer">{t("actionPresentation")} <ArrowUpRight size={13}/></a>}
+                  {!project.presentation && <span className="text-[12px] text-muted">TODO: presentation link not supplied</span>}
                   {project.video && <a className="link-accent text-[12px]" href={project.video} target="_blank" rel="noreferrer">{t("actionDemoVideo")} <ArrowUpRight size={13}/></a>}
+                  {!project.video && <span className="text-[12px] text-muted">TODO: demo video not supplied</span>}
                 </div>
               </div>
             </article>
@@ -446,6 +480,7 @@ export default function Home() {
       <section id="capabilities" className="border-y border-line bg-elev/35 py-16 sm:py-20">
         <div className={sectionClass}>
           <Reveal><SectionHeading eyebrow={layout.eyebrows[1]} title={t("section.capabilities")} description={t("capabilitiesDescription")} /></Reveal>
+          <p className="mb-5 max-w-[720px] text-[12px] leading-6 text-muted">{t("capabilitiesDescriptionExtra")}</p>
           <div className="divide-y divide-line border-y border-line">
             {capabilities.map((item, i) => { const [title, body] = dataCopy.capabilities[i] ?? [item.title.join(" "), item.body]; return <Reveal key={i} delay={i * 35} className="grid gap-2 py-5 sm:grid-cols-[.65fr_1.35fr] sm:gap-8"><div className="flex items-start gap-3"><span className="font-mono text-[10px] text-teal">0{i+1}</span><h3 className="text-[14px] font-semibold">{title}</h3></div><p className="text-[13px] leading-6 text-muted">{body}</p></Reveal>; })}
           </div>
@@ -497,8 +532,37 @@ export default function Home() {
               </div>)}
             </div>
           </div>
-          <div className="mt-7">
+          <div className="mt-10 border-t border-line pt-8">
+            <Reveal>
+              <SectionHeading
+                eyebrow="SERVICES / KENYAN BUSINESSES AND TEAMS"
+                title={t("servicesTitle")}
+                description={t("servicesDescription")}
+              />
+            </Reveal>
+            <div className="grid gap-3 md:grid-cols-2">
+              {services.map((service, index) => <Reveal key={service.id} delay={index * 45}>
+                <article id={service.id} data-service-path={service.futurePath} className="h-full rounded-[4px] border border-line bg-bg p-5 transition-all duration-300 hover:-translate-y-1 hover:border-teal/50">
+                  <div className="mb-6 flex items-center justify-between">
+                    <span className="font-mono text-[9px] text-muted">0{index + 1} / 06</span>
+                  </div>
+                  <h3 className="text-[15px] font-semibold">{service.title}</h3>
+                  <dl className="mt-3 space-y-2 text-[12px] leading-6 text-muted">
+                    <div><dt className="font-mono text-[9px] uppercase tracking-wider text-teal">Problem</dt><dd>{service.problem}</dd></div>
+                    <div><dt className="font-mono text-[9px] uppercase tracking-wider text-teal">Solution</dt><dd>{service.solution}</dd></div>
+                    <div><dt className="font-mono text-[9px] uppercase tracking-wider text-teal">Business value</dt><dd>{service.value}</dd></div>
+                  </dl>
+                  <div className="mt-5 flex flex-wrap gap-1.5">
+                    {service.tags.map((tag) => <span key={tag} className="rounded-[3px] border border-line px-2 py-1 font-mono text-[9px] text-muted">{tag}</span>)}
+                  </div>
+                  <a href="#contact" className="mt-4 inline-flex items-center gap-1 text-[11px] text-teal hover:text-fg">{t("discussService")} <ArrowUpRight size={12}/></a>
+                </article>
+              </Reveal>)}
+            </div>
+          </div>
+          <div className="mt-7 flex flex-wrap gap-3">
             <a href="#contact" className="pill-primary">Discuss a project <ArrowUpRight size={14}/></a>
+            <a href={localizeHref(locale, "/services")} className="pill-outline py-2.5">Open services page <ArrowUpRight size={14}/></a>
           </div>
         </div>
       </section>
@@ -509,6 +573,7 @@ export default function Home() {
           {impact.map((row, index) => <ImpactMetric key={row.label} row={{ ...row, label: dataCopy.impact[index]?.[0] ?? row.label, sub: dataCopy.impact[index]?.[1] ?? row.sub, resultNote: row.resultNote && locale !== "en" ? (locale === "zh-CN" ? "区域站点" : locale === "ja" ? "地域拠点" : locale === "ar" ? "موقع إقليمي" : locale === "es" ? "sede regional" : locale === "fr" ? "site régional" : locale === "pt" ? "local regional" : locale === "ko" ? "지역 거점" : locale === "de" ? "regionaler Standort" : locale === "hi" ? "क्षेत्रीय साइट" : "sede regionale") : row.resultNote }} />)}
         </div>
         <p className="mt-4 text-[10px] leading-5 text-muted">{t("impactNote")}</p>
+        <p className="mt-2 text-[10px] leading-5 text-muted">{t("impactNoteExtra")}</p>
       </section>
 
       <section id="timeline" className="border-y border-line bg-elev/35 py-16 sm:py-20">
@@ -545,6 +610,9 @@ export default function Home() {
             {icon: Code2,title:"Full-stack engineering",desc:"Web applications, APIs, data models and deployment workflows.",tags:["Python","FastAPI","React","TypeScript"]},
             {icon: Database,title:"Enterprise & data systems",desc:"ERP/CRM support, SAP workflows, data quality, documentation and training.",tags:["SAP","SQL","Postman","Data QA"]},
           ].map((card,i) => <Reveal key={card.title} delay={i*50}><article className="h-full rounded-[4px] border border-line bg-elev/60 p-5"><div className="mb-7 flex items-center justify-between"><card.icon size={19} className="text-teal"/><span className={mono}>0{i+1} / 04</span></div><h3 className="text-[15px] font-semibold">{layout.stackCards[i]?.[0] ?? card.title}</h3><p className="mt-2 min-h-[48px] text-[12px] leading-6 text-muted">{layout.stackCards[i]?.[1] ?? card.desc}</p><div className="mt-5 flex flex-wrap gap-1.5">{card.tags.map(t=><span key={t} className="rounded-[3px] bg-elev-2 px-2 py-1 font-mono text-[9px] text-muted">{t}</span>)}</div></article></Reveal>)}
+        </div>
+        <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {stackCategories.map((card,i) => <Reveal key={card.title} delay={i*50}><article className="h-full rounded-[4px] border border-line bg-elev/60 p-5"><div className="mb-7 flex items-center justify-between"><span className={mono}>0{i+1} / 06</span></div><h3 className="text-[15px] font-semibold">{card.title}</h3><p className="mt-2 min-h-[48px] text-[12px] leading-6 text-muted">{card.detail}</p><div className="mt-5 flex flex-wrap gap-1.5">{card.items.map(item=><span key={item} className="rounded-[3px] bg-elev-2 px-2 py-1 font-mono text-[9px] text-muted">{item}</span>)}</div></article></Reveal>)}
         </div>
       </section>
 
@@ -630,7 +698,7 @@ export default function Home() {
               {icon:Code2,title:"Software engineering",desc:"Reliable application architecture, maintainable APIs, testing, developer experience and full-stack product delivery.",tags:["Python","TypeScript","FastAPI"]},
               {icon:Workflow,title:"DevOps & automation",desc:"Connecting development and operations through repeatable workflows, CI/CD, observability and supervised automation.",tags:["CI/CD","AIOps","Workflows"]},
               {icon:Database,title:"Data & digital infrastructure",desc:"Information systems, data quality, interoperability and technology that helps essential services operate more reliably.",tags:["Data systems","APIs","Integration"]},
-            ].map((item,i)=><Reveal key={item.title} delay={i*35}><article className="h-full rounded-[4px] border border-line bg-bg p-5 transition-all duration-300 hover:-translate-y-1 hover:border-teal/50 hover:shadow-[0_14px_36px_-28px_var(--teal)]"><div className="flex items-center justify-between"><item.icon size={18} className="text-teal"/><span className="font-mono text-[9px] text-muted">0{i+1} / 06</span></div><h3 className="mt-5 text-[14px] font-semibold">{extra.beyondCode[i]?.[0] ?? item.title}</h3><p className="mt-2 min-h-[76px] text-[11px] leading-6 text-muted">{extra.beyondCode[i]?.[1] ?? item.desc}</p><div className="mt-4 flex flex-wrap gap-1.5">{item.tags.map(tag=><span key={tag} className="rounded border border-line px-2 py-1 font-mono text-[8px] text-muted">{tag}</span>)}</div></article></Reveal>)}
+            ].map((item,i)=><Reveal key={item.title} delay={i*35}><article className="beyond-card h-full rounded-[4px] border border-line bg-bg p-5 transition-all duration-300 hover:-translate-y-1 hover:border-teal/50 hover:shadow-[0_14px_36px_-28px_var(--teal)]"><div className="flex items-center justify-between"><item.icon size={18} className="beyond-icon text-teal"/><span className="font-mono text-[9px] text-muted">0{i+1} / 06</span></div><h3 className="mt-5 text-[14px] font-semibold">{extra.beyondCode[i]?.[0] ?? item.title}</h3><p className="mt-2 min-h-[76px] text-[11px] leading-6 text-muted">{extra.beyondCode[i]?.[1] ?? item.desc}</p><div className="mt-4 flex flex-wrap gap-1.5">{item.tags.map(tag=><span key={tag} className="rounded border border-line px-2 py-1 font-mono text-[8px] text-muted">{tag}</span>)}</div></article></Reveal>)}
           </div>
           <Accordion type="single" collapsible className="border-t border-line">
             {[[ui.faq1q,ui.faq1a],[ui.faq2q,ui.faq2a],[ui.faq3q,ui.faq3a],[ui.faq4q,ui.faq4a]].map(([q,a],i)=><AccordionItem key={q} value={"item-"+i} className="border-line"><AccordionTrigger className="text-left text-[13px] hover:no-underline">{q}</AccordionTrigger><AccordionContent className="max-w-[650px] text-[12px] leading-6 text-muted">{a}</AccordionContent></AccordionItem>)}
@@ -657,11 +725,22 @@ export default function Home() {
                 <div className="mt-5 font-mono text-[9px] uppercase tracking-[.12em] text-muted">{getHomeResearchSource(locale, i)}</div>
                 <h3 className="mt-2 text-[17px] font-semibold tracking-tight">{extra.research[i]?.[0] ?? item.title}</h3>
                 <p className="mt-3 flex-1 text-[12px] leading-6 text-muted">{extra.research[i]?.[1] ?? item.desc}</p>
+                <div className="mt-4 rounded border border-line bg-elev/40 p-3" aria-hidden="true">
+                  <svg viewBox="0 0 220 46" className="h-10 w-full text-teal">
+                    <circle cx="18" cy="23" r="6" fill="currentColor" opacity=".85"/>
+                    <circle cx="110" cy="23" r="6" fill="currentColor" opacity=".55"/>
+                    <circle cx="202" cy="23" r="6" fill="currentColor" opacity=".85"/>
+                    <path d="M24 23 H104 M116 23 H196" stroke="currentColor" strokeWidth="1.2" opacity=".45"/>
+                  </svg>
+                  <p className="mt-1 font-mono text-[8px] uppercase tracking-wider text-muted">Source → portfolio note → original publisher</p>
+                </div>
+                <p className="mt-3 text-[11px] leading-5 text-muted">Portfolio note: this card summarises the linked publisher update. It is not an original research paper and does not add findings beyond the source.</p>
                 <a href={item.url} target="_blank" rel="noreferrer" className="mt-5 inline-flex w-fit items-center gap-2 border-t border-line pt-3 font-mono text-[9px] uppercase tracking-wider text-teal transition-colors hover:text-fg">{t("actionReadSource")} <ArrowUpRight size={12}/></a>
               </article>
             </Reveal>)}
           </div>
           <p className="mt-5 text-[10px] leading-5 text-muted">{t("researchEditorialNote")}</p>
+          <p className="mt-2 text-[10px] leading-5 text-muted">TODO: a live research feed is not connected. These four entries remain the dated, source-linked updates already published on this portfolio. No newer confirmed updates have been added.</p>
         </div>
       </section>
 
@@ -672,6 +751,7 @@ export default function Home() {
             <div>
               <h2 className="max-w-[560px] font-display text-[clamp(2.3rem,6vw,4.1rem)] leading-[1.02] tracking-[-.05em]">{t("home.haveSystem")}</h2>
               <p className="mt-4 max-w-[520px] text-[14px] leading-7 text-muted">{t("contactIntro")}</p>
+              <p className="mt-3 max-w-[520px] text-[13px] leading-6 text-muted">{t("contactIntroExtra")}</p>
               <form className="contact-form mt-7 space-y-4" onSubmit={handleContactSubmit} onFocus={() => setContactFocused(true)} onBlur={() => setContactFocused(false)}>
                 <label className="sr-only" aria-hidden="true">{layout.honeypotLabel}<input type="text" name="website" tabIndex={-1} autoComplete="off"/></label>
                 <div className="grid gap-4 sm:grid-cols-2">
@@ -688,6 +768,11 @@ export default function Home() {
             <aside className={"contact-companion flex min-h-[260px] flex-col items-center justify-center rounded-[5px] border border-line bg-bg px-5 py-7 text-center " + (contactFocused ? "is-focused " : "") + (contactMessage.trim() ? "has-message" : "")} aria-live="polite">
               <div className="contact-art relative flex h-[190px] w-full max-w-[290px] items-center justify-center">
                 <div className="contact-art-halo" aria-hidden="true"/>
+                <svg viewBox="0 0 80 90" className="contact-walker absolute left-2 top-8 z-20 h-[72px] w-[64px] text-teal" aria-hidden="true">
+                  <circle cx="40" cy="16" r="8" fill="none" stroke="currentColor" strokeWidth="2"/>
+                  <path d="M40 24 V52 M40 34 L26 46 M40 34 L54 46 M40 52 L28 74 M40 52 L54 74" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/>
+                </svg>
+                <p className="absolute bottom-1 left-2 right-2 z-20 text-center font-mono text-[8px] uppercase tracking-wider text-muted">TODO: Lottie file not supplied · walking figure is a local SVG stand-in</p>
                 <svg viewBox="0 0 280 190" role="img" aria-label={ui.contactArtAlt} className="relative z-10 h-full w-full overflow-visible">
                   <path className="contact-flight-path" d="M28 42 C76 4 198 4 244 56 C273 90 234 146 185 145" fill="none" stroke="currentColor" strokeWidth="1.2" strokeDasharray="3 6" opacity=".35"/>
                   <g className="contact-plane"><path d="M198 39 L254 18 L233 72 L220 52 Z" fill="var(--bg-elev-2)" stroke="var(--fg-muted)" strokeWidth="1.4" strokeLinejoin="round"/><path d="M220 52 L254 18" fill="none" stroke="var(--fg-muted)" strokeWidth="1.2"/><path d="M220 52 L218 66 L229 58" fill="none" stroke="var(--fg-muted)" strokeWidth="1.2" strokeLinejoin="round"/></g>
@@ -714,17 +799,19 @@ export default function Home() {
             <a href={profile.github} target="_blank" rel="noreferrer" aria-label={ui.visitGitHub} title={ui.visitGitHub} className="contact-social-icon"><Github size={19}/></a>
             <a href={"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(profile.location)} target="_blank" rel="noreferrer" aria-label={layout.heroLocation} title={profile.location} className="contact-social-icon"><MapPin size={19}/></a>
           </div>
+          <CoffeeTip />
         </div>
       </section>
 
       <footer className="border-t border-line py-7">
         <div className={sectionClass + " flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between"}>
-          <div className="order-1"><div className="font-display text-[15px] uppercase tracking-wide">WANYOIKE EDWARDS</div><p className="mt-1 font-mono text-[9px] text-muted">{t("footer.descriptor")}</p></div>
+          <div className="order-1"><div className="font-display text-[15px] uppercase tracking-wide"><NameLetterFlip text="WANYOIKE EDWARDS" /></div><p className="mt-1 font-mono text-[9px] text-muted">{t("footer.descriptor")}</p></div>
           <div className="order-2 flex flex-wrap items-center gap-4">
             <a href={profile.github} target="_blank" rel="noreferrer" aria-label={ui.visitGitHub} title={ui.visitGitHub} className="footer-social-icon"><Github size={18}/></a>
             <a href={profile.linkedin} target="_blank" rel="noreferrer" aria-label={ui.visitLinkedIn} title={ui.visitLinkedIn} className="footer-social-icon"><Linkedin size={18}/></a>
-
+            <Link href={localizeHref(locale, "/about")} className="font-mono text-[9px] uppercase tracking-wider text-muted hover:text-fg">{additions.about}</Link>
           </div>
+          <PortfolioQr caption={additions.qrCaption} alt={additions.qrAlt} />
           <p className="order-3 font-mono text-[9px] text-muted">© {new Date().getFullYear()} WANYOIKE MARK EDWARDS</p>
         </div>
       </footer>
