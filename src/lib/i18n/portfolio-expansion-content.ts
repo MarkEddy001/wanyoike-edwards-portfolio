@@ -5,8 +5,6 @@ export type PortfolioExpansion = {
     metricsTitle: string;
     timelineTitle: string;
     architectureTitle: string;
-    architectureIntro: string;
-    technologyLabel: string;
     engineeringLogTitle: string;
     projectAtlasTitle: string;
     commandTrailTitle: string;
@@ -21,8 +19,6 @@ export type PortfolioExpansion = {
   };
   services: {
     evidenceTitle: string;
-    examplesLabel: string;
-    evidenceLabel: string;
     processTitle: string;
     directionsTitle: string;
     offers: { title: string; description: string; examples: string[]; evidence: string }[];
@@ -34,8 +30,6 @@ export type PortfolioExpansion = {
 const translations: Record<Locale, PortfolioExpansion> = {
   en: {
     story: {
-      architectureIntro: "Una aplicación conectada: presentación, rutas, contenido estructurado, integraciones y controles de calidad automatizados funcionan como un solo sistema.",
-      technologyLabel: "Tecnologías",
       architectureIntro: "A connected application: presentation, routing, structured content, service integrations and automated quality checks work as one system.",
       technologyLabel: "Technology stack",
       metricsTitle: "The work, measured",
@@ -100,8 +94,6 @@ const translations: Record<Locale, PortfolioExpansion> = {
       ]
     },
     services: {
-      examplesLabel: "Ejemplos",
-      evidenceLabel: "Evidencia",
       examplesLabel: "Examples",
       evidenceLabel: "Evidence",
       evidenceTitle: "Services grounded in practical work",
@@ -422,6 +414,8 @@ const translations: Record<Locale, PortfolioExpansion> = {
   },
   es: {
     story: {
+      architectureIntro: "Una aplicación conectada: presentación, rutas, contenido estructurado, integraciones y controles de calidad automatizados funcionan como un solo sistema.",
+      technologyLabel: "Tecnologías",
       metricsTitle: "El trabajo, en cifras",
       timelineTitle: "De los primeros archivos a un portafolio funcional",
       architectureTitle: "Cómo está construido el sistema",
@@ -484,6 +478,8 @@ const translations: Record<Locale, PortfolioExpansion> = {
       ]
     },
     services: {
+      examplesLabel: "Ejemplos",
+      evidenceLabel: "Evidencia",
       evidenceTitle: "Servicios respaldados por trabajo práctico",
       processTitle: "Un proceso claro de entrega",
       directionsTitle: "Productos e investigación del laboratorio",
