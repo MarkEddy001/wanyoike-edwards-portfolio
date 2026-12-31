@@ -69,7 +69,6 @@ export function Navbar() {
   useEffect(() => {
     const path = window.location.pathname;
     const homePath = `/${locale}`;
-    const experiencePath = localizeHref(locale, "/experience");
     const interiorPaths = ["/experience", "/services", "/build-story", "/research"];
     const activeInterior = interiorPaths.find((route) => path === localizeHref(locale, route));
     if (activeInterior) setActiveHref(localizeHref(locale, activeInterior));

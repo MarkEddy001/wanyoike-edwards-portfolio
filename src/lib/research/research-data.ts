@@ -23,7 +23,7 @@ export type ResearchTopic = {
 export const researchAsOf = "2026-12-31";
 export const researchEditorialNote = "Exactly ten selected developments, organized as a technical research library rather than a popularity ranking. Sources are primary project releases, specifications, model documentation, original research or institutional guidance. Dates explicitly distinguish package publication, announcement, model release and documentation update; undated pages are labeled rather than assigned guessed dates. No item is claimed to be the latest. A release or GA label is not a guarantee of reliability, interoperability, regional availability or contractual support. Maturity statements are engineering assessments; historical launch/preview labels and point-in-time SDK reports are not automatically December 2026 availability claims. Vendor benchmark results are not independent validation. Portfolio experiments are proposed, use synthetic or appropriately licensed/consented data, and must measure Kiswahili/English quality, local hardware/network constraints and cost rather than assume Kenyan adoption. Bun/TypeScript is included under orchestration instead of displacing a stronger AI topic. Older foundational sources are explicitly identified; none is presented as a 2025–2026 release. This brief is not a legal-compliance assessment.";
 
-export const researchTopics = [
+export const researchTopics: ResearchTopic[] = [
   {
     "id": "track-1",
     "title": "Durable agent orchestration, with Bun/TypeScript at the application boundary",
@@ -606,4 +606,4 @@ export const researchTopics = [
     ],
     "confidence": "High for the dated release facts and cited feature descriptions. Moderate for the workflow synthesis. Low for integrated-gate effectiveness, Kenyan fit, language-specific risk, adoption, incidence or production safety; the sources do not measure those properties."
   }
-] satisfies ResearchTopic[];
+];
