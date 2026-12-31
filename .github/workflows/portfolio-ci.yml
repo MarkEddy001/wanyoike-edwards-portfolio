@@ -4,7 +4,7 @@ on:
   push:
     branches: [main, redesign/visual-foundation]
   pull_request:
-    branches: [main]
+    branches: [main, redesign/visual-foundation]
 
 jobs:
   build:
