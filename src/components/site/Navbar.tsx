@@ -32,7 +32,8 @@ const NAV: NavItem[] = [
       { label: "Across the stack", href: "#stack" },
     ],
   },
-  { label: "Services", href: "#services" },
+  { label: "Services", href: "/services" },
+  { label: "Build Story", href: "/build-story" },
   { label: "Experience", href: "/experience" },
   { label: "Impact", href: "#impact" },
   { label: "Research", href: "#research" },
@@ -50,7 +51,7 @@ const NAV: NavItem[] = [
 export function Navbar() {
   const { t, locale } = useLanguage();
   const labelKeys: Record<string, MessageKey> = {
-    "Work":"nav.work","Capabilities":"nav.capabilities","Experience":"nav.experience","Impact":"nav.impact","Research":"nav.research","Credentials":"nav.credentials","Resume":"nav.resume",
+    "Work":"nav.work","Services":"nav.services","Build Story":"nav.buildStory","Capabilities":"nav.capabilities","Experience":"nav.experience","Impact":"nav.impact","Research":"nav.research","Credentials":"nav.credentials","Resume":"nav.resume",
     "Selected projects":"nav.selectedProjects","Timeline":"nav.timeline","AI & automation":"nav.aiAutomation","Infrastructure":"nav.infrastructure","Enterprise systems":"nav.enterpriseSystems","Across the stack":"nav.acrossStack","AI & Software CV":"nav.aiSoftwareCv","ICT Support CV":"nav.ictSupportCv","Download CV":"nav.downloadCv"
   };
   const label = (value: string) => labelKeys[value] ? t(labelKeys[value]) : value;

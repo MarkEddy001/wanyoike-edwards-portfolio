@@ -1,6 +1,6 @@
 # New portfolio project — content checklist
 
-Use this checklist when adding a project to `src/lib/data.ts` and its matching case-study entry in `src/app/projects/[slug]/page.tsx`.
+Use this checklist when adding a project to `src/lib/data.ts` and its matching case-study entry in `src/app/[locale]/projects/[slug]/page.tsx`.
 
 ## Project card
 

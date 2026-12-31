@@ -9,7 +9,7 @@ export type { Locale } from "@/lib/i18n/locales";
 import { homeContentTranslations, type HomeContentKey } from "./home-content";
 
 export type MessageKey = HomeContentKey
-  | "nav.work" | "nav.capabilities" | "nav.experience" | "nav.impact" | "nav.research" | "nav.credentials" | "nav.resume"
+  | "nav.work" | "nav.services" | "nav.buildStory" | "nav.capabilities" | "nav.experience" | "nav.impact" | "nav.research" | "nav.credentials" | "nav.resume"
   | "nav.selectedProjects" | "nav.timeline" | "nav.aiAutomation" | "nav.infrastructure" | "nav.enterpriseSystems" | "nav.acrossStack"
   | "nav.aiSoftwareCv" | "nav.ictSupportCv" | "nav.downloadCv"
   | "controls.language" | "controls.backToTop" | "controls.goToBottom"
@@ -27,7 +27,7 @@ type CoreMessageKey = Exclude<MessageKey, HomeContentKey>;
 const en: Record<CoreMessageKey, string> = {
 
 
-  "nav.work":"Work","nav.capabilities":"Capabilities","nav.experience":"Experience","nav.impact":"Impact","nav.research":"Research","nav.credentials":"Credentials","nav.resume":"Resume",
+  "nav.work":"Work","nav.services":"Services","nav.buildStory":"Build Story","nav.capabilities":"Capabilities","nav.experience":"Experience","nav.impact":"Impact","nav.research":"Research","nav.credentials":"Credentials","nav.resume":"Resume",
   "nav.selectedProjects":"Selected projects","nav.timeline":"Timeline","nav.aiAutomation":"AI & automation","nav.infrastructure":"Infrastructure","nav.enterpriseSystems":"Enterprise systems","nav.acrossStack":"Across the stack",
   "nav.aiSoftwareCv":"AI & Software CV","nav.ictSupportCv":"ICT Support CV","nav.downloadCv":"Download CV",
   "controls.language":"Choose language","controls.backToTop":"Back to top","controls.goToBottom":"Go to bottom",
@@ -97,7 +97,7 @@ const en: Record<CoreMessageKey, string> = {
 
 const dictionaries: Partial<Record<Locale, Partial<Record<MessageKey, string>>>> = {
   "zh-CN": {
-    "nav.work":"作品","nav.capabilities":"专业能力","nav.experience":"工作经历","nav.impact":"成果","nav.research":"研究","nav.credentials":"资历","nav.resume":"简历",
+    "nav.services":"服务","nav.buildStory":"构建历程","nav.work":"作品","nav.capabilities":"专业能力","nav.experience":"工作经历","nav.impact":"成果","nav.research":"研究","nav.credentials":"资历","nav.resume":"简历",
     "nav.selectedProjects":"精选项目","nav.timeline":"经历时间线","nav.aiAutomation":"人工智能与自动化","nav.infrastructure":"基础设施","nav.enterpriseSystems":"企业系统","nav.acrossStack":"全栈技术",
     "nav.aiSoftwareCv":"人工智能与软件简历","nav.ictSupportCv":"信息通信技术支持简历","nav.downloadCv":"下载简历",
     "controls.language":"选择语言","controls.backToTop":"返回顶部","controls.goToBottom":"前往底部",
@@ -106,7 +106,7 @@ const dictionaries: Partial<Record<Locale, Partial<Record<MessageKey, string>>>>
     "footer.descriptor":"软件 · 系统 · 自动化"
   },
   ja: {
-    "nav.work":"制作実績","nav.capabilities":"スキル","nav.experience":"職務経験","nav.impact":"成果","nav.research":"リサーチ","nav.credentials":"資格","nav.resume":"履歴書",
+    "nav.services":"サービス","nav.buildStory":"制作の記録","nav.work":"制作実績","nav.capabilities":"スキル","nav.experience":"職務経験","nav.impact":"成果","nav.research":"リサーチ","nav.credentials":"資格","nav.resume":"履歴書",
     "nav.selectedProjects":"主なプロジェクト","nav.timeline":"経歴タイムライン","nav.aiAutomation":"AI・自動化","nav.infrastructure":"インフラ","nav.enterpriseSystems":"エンタープライズシステム","nav.acrossStack":"幅広い技術領域",
     "nav.aiSoftwareCv":"AI・ソフトウェア履歴書","nav.ictSupportCv":"ICTサポート履歴書","nav.downloadCv":"履歴書をダウンロード",
     "controls.language":"言語を選択","controls.backToTop":"ページ上部へ","controls.goToBottom":"ページ下部へ",
@@ -115,7 +115,7 @@ const dictionaries: Partial<Record<Locale, Partial<Record<MessageKey, string>>>>
     "footer.descriptor":"ソフトウェア · システム · 自動化"
   },
   ar: {
-    "nav.work":"المشاريع","nav.capabilities":"المهارات","nav.experience":"الخبرة","nav.impact":"الإنجازات","nav.research":"البحث","nav.credentials":"المؤهلات","nav.resume":"السيرة الذاتية",
+    "nav.services":"الخدمات","nav.buildStory":"قصة البناء","nav.work":"المشاريع","nav.capabilities":"المهارات","nav.experience":"الخبرة","nav.impact":"الإنجازات","nav.research":"البحث","nav.credentials":"المؤهلات","nav.resume":"السيرة الذاتية",
     "nav.selectedProjects":"مشاريع مختارة","nav.timeline":"المسار المهني","nav.aiAutomation":"الذكاء الاصطناعي والأتمتة","nav.infrastructure":"البنية التحتية","nav.enterpriseSystems":"أنظمة المؤسسات","nav.acrossStack":"عبر التقنيات",
     "nav.aiSoftwareCv":"السيرة الذاتية للذكاء الاصطناعي والبرمجيات","nav.ictSupportCv":"السيرة الذاتية لدعم تقنية المعلومات","nav.downloadCv":"تنزيل السيرة الذاتية",
     "controls.language":"اختر اللغة","controls.backToTop":"العودة إلى الأعلى","controls.goToBottom":"الانتقال إلى الأسفل",
@@ -124,7 +124,7 @@ const dictionaries: Partial<Record<Locale, Partial<Record<MessageKey, string>>>>
     "footer.descriptor":"البرمجيات · الأنظمة · الأتمتة"
   },
   es: {
-    "nav.work":"Proyectos","nav.capabilities":"Competencias","nav.experience":"Experiencia","nav.impact":"Resultados","nav.research":"Investigación","nav.credentials":"Credenciales","nav.resume":"Currículum",
+    "nav.services":"Servicios","nav.buildStory":"Historia de construcción","nav.work":"Proyectos","nav.capabilities":"Competencias","nav.experience":"Experiencia","nav.impact":"Resultados","nav.research":"Investigación","nav.credentials":"Credenciales","nav.resume":"Currículum",
     "nav.selectedProjects":"Proyectos destacados","nav.timeline":"Trayectoria","nav.aiAutomation":"IA y automatización","nav.infrastructure":"Infraestructura","nav.enterpriseSystems":"Sistemas empresariales","nav.acrossStack":"Tecnologías integrales",
     "nav.aiSoftwareCv":"CV de IA y software","nav.ictSupportCv":"CV de soporte TIC","nav.downloadCv":"Descargar CV",
     "controls.language":"Elegir idioma","controls.backToTop":"Volver arriba","controls.goToBottom":"Ir al final",
@@ -133,7 +133,7 @@ const dictionaries: Partial<Record<Locale, Partial<Record<MessageKey, string>>>>
     "footer.descriptor":"SOFTWARE · SISTEMAS · AUTOMATIZACIÓN"
   },
   fr: {
-    "nav.work":"Projets","nav.capabilities":"Compétences","nav.experience":"Expérience","nav.impact":"Résultats","nav.research":"Recherche","nav.credentials":"Qualifications","nav.resume":"CV",
+    "nav.services":"Services","nav.buildStory":"Parcours de création","nav.work":"Projets","nav.capabilities":"Compétences","nav.experience":"Expérience","nav.impact":"Résultats","nav.research":"Recherche","nav.credentials":"Qualifications","nav.resume":"CV",
     "nav.selectedProjects":"Projets sélectionnés","nav.timeline":"Parcours","nav.aiAutomation":"IA et automatisation","nav.infrastructure":"Infrastructure","nav.enterpriseSystems":"Systèmes d’entreprise","nav.acrossStack":"Compétences transversales",
     "nav.aiSoftwareCv":"CV IA et logiciel","nav.ictSupportCv":"CV support TIC","nav.downloadCv":"Télécharger le CV",
     "controls.language":"Choisir la langue","controls.backToTop":"Retour en haut","controls.goToBottom":"Aller en bas",
@@ -142,7 +142,7 @@ const dictionaries: Partial<Record<Locale, Partial<Record<MessageKey, string>>>>
     "footer.descriptor":"LOGICIEL · SYSTÈMES · AUTOMATISATION"
   },
   pt: {
-    "nav.work":"Projetos","nav.capabilities":"Competências","nav.experience":"Experiência","nav.impact":"Resultados","nav.research":"Pesquisa","nav.credentials":"Credenciais","nav.resume":"Currículo",
+    "nav.services":"Serviços","nav.buildStory":"História da construção","nav.work":"Projetos","nav.capabilities":"Competências","nav.experience":"Experiência","nav.impact":"Resultados","nav.research":"Pesquisa","nav.credentials":"Credenciais","nav.resume":"Currículo",
     "nav.selectedProjects":"Projetos selecionados","nav.timeline":"Trajetória","nav.aiAutomation":"IA e automação","nav.infrastructure":"Infraestrutura","nav.enterpriseSystems":"Sistemas empresariais","nav.acrossStack":"Tecnologias integradas",
     "nav.aiSoftwareCv":"CV de IA e software","nav.ictSupportCv":"CV de suporte TIC","nav.downloadCv":"Baixar currículo",
     "controls.language":"Escolher idioma","controls.backToTop":"Voltar ao topo","controls.goToBottom":"Ir para o final",
@@ -151,7 +151,7 @@ const dictionaries: Partial<Record<Locale, Partial<Record<MessageKey, string>>>>
     "footer.descriptor":"SOFTWARE · SISTEMAS · AUTOMAÇÃO"
   },
   ko: {
-    "nav.work":"작업","nav.capabilities":"역량","nav.experience":"경력","nav.impact":"성과","nav.research":"연구","nav.credentials":"자격","nav.resume":"이력서",
+    "nav.services":"서비스","nav.buildStory":"제작 과정","nav.work":"작업","nav.capabilities":"역량","nav.experience":"경력","nav.impact":"성과","nav.research":"연구","nav.credentials":"자격","nav.resume":"이력서",
     "nav.selectedProjects":"주요 프로젝트","nav.timeline":"경력 타임라인","nav.aiAutomation":"AI 및 자동화","nav.infrastructure":"인프라","nav.enterpriseSystems":"엔터프라이즈 시스템","nav.acrossStack":"전체 기술 스택",
     "nav.aiSoftwareCv":"AI 및 소프트웨어 이력서","nav.ictSupportCv":"ICT 지원 이력서","nav.downloadCv":"이력서 다운로드",
     "controls.language":"언어 선택","controls.backToTop":"맨 위로","controls.goToBottom":"맨 아래로",
@@ -160,7 +160,7 @@ const dictionaries: Partial<Record<Locale, Partial<Record<MessageKey, string>>>>
     "footer.descriptor":"소프트웨어 · 시스템 · 자동화"
   },
   de: {
-    "nav.work":"Projekte","nav.capabilities":"Kompetenzen","nav.experience":"Erfahrung","nav.impact":"Ergebnisse","nav.research":"Forschung","nav.credentials":"Qualifikationen","nav.resume":"Lebenslauf",
+    "nav.services":"Leistungen","nav.buildStory":"Entstehungsgeschichte","nav.work":"Projekte","nav.capabilities":"Kompetenzen","nav.experience":"Erfahrung","nav.impact":"Ergebnisse","nav.research":"Forschung","nav.credentials":"Qualifikationen","nav.resume":"Lebenslauf",
     "nav.selectedProjects":"Ausgewählte Projekte","nav.timeline":"Werdegang","nav.aiAutomation":"KI und Automatisierung","nav.infrastructure":"Infrastruktur","nav.enterpriseSystems":"Unternehmenssysteme","nav.acrossStack":"Technologieübergreifend",
     "nav.aiSoftwareCv":"Lebenslauf KI & Software","nav.ictSupportCv":"Lebenslauf ICT-Support","nav.downloadCv":"Lebenslauf herunterladen",
     "controls.language":"Sprache auswählen","controls.backToTop":"Nach oben","controls.goToBottom":"Nach unten",
@@ -169,7 +169,7 @@ const dictionaries: Partial<Record<Locale, Partial<Record<MessageKey, string>>>>
     "footer.descriptor":"SOFTWARE · SYSTEME · AUTOMATISIERUNG"
   },
   hi: {
-    "nav.work":"कार्य","nav.capabilities":"क्षमताएँ","nav.experience":"अनुभव","nav.impact":"परिणाम","nav.research":"अनुसंधान","nav.credentials":"योग्यताएँ","nav.resume":"रिज़्यूमे",
+    "nav.services":"सेवाएँ","nav.buildStory":"निर्माण की कहानी","nav.work":"कार्य","nav.capabilities":"क्षमताएँ","nav.experience":"अनुभव","nav.impact":"परिणाम","nav.research":"अनुसंधान","nav.credentials":"योग्यताएँ","nav.resume":"रिज़्यूमे",
     "nav.selectedProjects":"चुनिंदा परियोजनाएँ","nav.timeline":"कार्य-यात्रा","nav.aiAutomation":"AI और स्वचालन","nav.infrastructure":"इन्फ्रास्ट्रक्चर","nav.enterpriseSystems":"एंटरप्राइज़ सिस्टम","nav.acrossStack":"तकनीकी स्टैक",
     "nav.aiSoftwareCv":"AI और सॉफ़्टवेयर CV","nav.ictSupportCv":"ICT सपोर्ट CV","nav.downloadCv":"CV डाउनलोड करें",
     "controls.language":"भाषा चुनें","controls.backToTop":"ऊपर जाएँ","controls.goToBottom":"नीचे जाएँ",
@@ -178,7 +178,7 @@ const dictionaries: Partial<Record<Locale, Partial<Record<MessageKey, string>>>>
     "footer.descriptor":"सॉफ्टवेयर · सिस्टम · ऑटोमेशन"
   },
   it: {
-    "nav.work":"Progetti","nav.capabilities":"Competenze","nav.experience":"Esperienza","nav.impact":"Risultati","nav.research":"Ricerca","nav.credentials":"Credenziali","nav.resume":"Curriculum",
+    "nav.services":"Servizi","nav.buildStory":"Storia del progetto","nav.work":"Progetti","nav.capabilities":"Competenze","nav.experience":"Esperienza","nav.impact":"Risultati","nav.research":"Ricerca","nav.credentials":"Credenziali","nav.resume":"Curriculum",
     "nav.selectedProjects":"Progetti selezionati","nav.timeline":"Percorso","nav.aiAutomation":"IA e automazione","nav.infrastructure":"Infrastruttura","nav.enterpriseSystems":"Sistemi aziendali","nav.acrossStack":"Competenze trasversali",
     "nav.aiSoftwareCv":"CV IA e software","nav.ictSupportCv":"CV supporto ICT","nav.downloadCv":"Scarica CV",
     "controls.language":"Scegli la lingua","controls.backToTop":"Torna all’inizio","controls.goToBottom":"Vai in fondo",

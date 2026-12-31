@@ -33,7 +33,7 @@ For a project update:
 
 1. Add or update its title, status label, summary, stack and links in `projects`.
 2. Keep the project status accurate (for example, prototype, in development or deployed).
-3. For a detailed case study, add the matching slug to the `details` map in `src/app/projects/[slug]/page.tsx`.
+3. For a detailed case study, add the matching slug to the `details` map in `src/app/[locale]/projects/[slug]/page.tsx`.
 4. Use a project URL that matches the case-study slug, such as `/projects/example-project`.
 5. Add verified screenshots and a working demo or repository link where available.
 6. Run `bun run typecheck` and `bun run build`, then review the Vercel Preview deployment before merging.
@@ -57,7 +57,7 @@ If Resend is not configured, the contact form falls back to opening the visitor'
 
 ## Languages
 
-The floating language control supports English, Simplified Chinese, Japanese, Traditional Chinese, Spanish, French, Portuguese, Korean, German, Hindi and Italian. The current static dictionary localizes shared navigation, key homepage headings, the hero statement, contact labels and floating controls. Detailed project/experience narratives and downloadable CV files still require their own translated copy before the site can be described as fully translated.
+The floating language control supports English, Simplified Chinese, Japanese, Spanish, French, Portuguese, Korean, German, Hindi and Italian. The current static dictionary localizes shared navigation, key homepage headings, the hero statement, contact labels and floating controls. Detailed project/experience narratives and downloadable CV files still require their own translated copy before the site can be described as fully translated.
 
 Language preference is stored in the visitor's browser.
 

@@ -4,7 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { FormEvent } from "react";
 import Link from "next/link";
 import {
-  ArrowUpRight, Bot, Braces, Check, Code2, Database, Download, Github, Linkedin,
+  ArrowUpRight, Bot, Braces, Check, Code2, Database, Github, Linkedin,
   GraduationCap, Mail, MapPin, MessageCircle, Network, ShieldCheck, Terminal, Workflow,
 } from "lucide-react";
 import { profile, projects, capabilities, impact, timeline, experience, education, certifications, ciscoBadges, interests } from "@/lib/data";
@@ -34,13 +34,18 @@ const skillGroups = [
   { id: "security", title: "Security & cryptography", detail: "Security fundamentals, secure application practices and foundational cryptography concepts.", items: ["Cybersecurity fundamentals", "API security", "Hashing concepts", "RSA concepts"], evidence: "Explore SentinelLab AI and security credentials", evidenceHref: "/projects/sentinellab-ai" },
   { id: "web3", title: "Web3 & digital assets", detail: "A project-based introduction to decentralized application patterns.", items: ["ERC-20", "DEX prototype", "Smart-contract integration concepts"], evidence: "Explore selected projects", evidenceHref: "#work" },
 ];
+const stableCoordinate = (value: number) => Number(value.toFixed(6));
+
 const networkNodes = [
   { x: 50, y: 50 },
   ...[6, 10, 12, 13].flatMap((count, ringIndex) =>
     Array.from({ length: count }, (_, i) => {
       const angle = (i / count) * Math.PI * 2 + ringIndex * 0.16;
       const radius = [13, 24, 35, 45][ringIndex];
-      return { x: 50 + Math.cos(angle) * radius, y: 50 + Math.sin(angle) * radius };
+      return {
+        x: stableCoordinate(50 + Math.cos(angle) * radius),
+        y: stableCoordinate(50 + Math.sin(angle) * radius),
+      };
     }),
   ),
 ];
@@ -67,7 +72,10 @@ function NetworkVisual() {
     const distance = Math.hypot(dx, dy) || 1;
     const influence = Math.max(0, 1 - distance / 22);
     const movement = influence * 2.5;
-    return { x: node.x + (dx / distance) * movement, y: node.y + (dy / distance) * movement };
+    return {
+      x: stableCoordinate(node.x + (dx / distance) * movement),
+      y: stableCoordinate(node.y + (dy / distance) * movement),
+    };
   });
   const selected = localizedSkillGroups.find((group) => group.id === selectedSkill);
   const route = "M50 5 A45 45 0 1 1 49.99 5";
@@ -392,8 +400,6 @@ export default function Home() {
             <p className="mt-6 max-w-[520px] text-[16px] leading-7 text-muted">{t("home.tagline")}</p>
             <div className="mt-7 flex flex-wrap gap-3">
               <a href="#work" className="pill-primary">Explore my work <ArrowUpRight size={15}/></a>
-              <a href={profile.cvAi} download className="pill-outline py-2.5">{t("nav.aiSoftwareCv")} <Download size={14}/></a>
-              <a href={profile.cvIct} download className="pill-outline py-2.5">{t("nav.ictSupportCv")} <Download size={14}/></a>
               <a href="#contact" className="pill-outline py-2.5">{t("home.startConversation")} <ArrowUpRight size={14}/></a>
             </div>
           </div>
