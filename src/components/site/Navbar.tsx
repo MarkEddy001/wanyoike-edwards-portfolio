@@ -8,6 +8,8 @@ import { Logo } from "./Logo";
 import { useLanguage } from "@/components/i18n/LanguageProvider";
 import type { MessageKey } from "@/components/i18n/LanguageProvider";
 import { localizeHref } from "@/lib/i18n/locale-path";
+import { getAdditionsCopy } from "@/components/i18n/additions-content";
+import { translatedCvPath } from "@/lib/cv-files";
 
 type NavChild = { label: string; href: string; download?: boolean };
 type NavItem = { label: string; href: string; children?: NavChild[] };
@@ -38,6 +40,7 @@ const NAV: NavItem[] = [
   { label: "Impact", href: "#impact" },
   { label: "Research", href: "#research" },
   { label: "Credentials", href: "#foundation" },
+  { label: "About", href: "/about" },
   {
     label: "Resume",
     href: profile.cvAi,
@@ -50,11 +53,21 @@ const NAV: NavItem[] = [
 
 export function Navbar() {
   const { t, locale } = useLanguage();
+  const additions = getAdditionsCopy(locale);
+  const translatedAi = translatedCvPath("ai", locale);
+  const translatedIct = translatedCvPath("ict", locale);
+  const navItems: NavItem[] = NAV.map((item) => {
+    if (item.label !== "Resume") return item;
+    const extra: NavChild[] = [];
+    if (translatedAi) extra.push({ label: additions.machineTranslatedAi, href: translatedAi, download: true });
+    if (translatedIct) extra.push({ label: additions.machineTranslatedIct, href: translatedIct, download: true });
+    return { ...item, children: [...(item.children ?? []), ...extra] };
+  });
   const labelKeys: Record<string, MessageKey> = {
     "Work":"nav.work","Capabilities":"nav.capabilities","Experience":"nav.experience","Impact":"nav.impact","Research":"nav.research","Credentials":"nav.credentials","Resume":"nav.resume",
     "Selected projects":"nav.selectedProjects","Timeline":"nav.timeline","AI & automation":"nav.aiAutomation","Infrastructure":"nav.infrastructure","Enterprise systems":"nav.enterpriseSystems","Across the stack":"nav.acrossStack","AI & Software CV":"nav.aiSoftwareCv","ICT Support CV":"nav.ictSupportCv","Download CV":"nav.downloadCv"
   };
-  const label = (value: string) => labelKeys[value] ? t(labelKeys[value]) : value;
+  const label = (value: string) => value === "About" ? additions.aboutNav : labelKeys[value] ? t(labelKeys[value]) : value;
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [activeHref, setActiveHref] = useState("");
@@ -114,7 +127,7 @@ export function Navbar() {
 
         {/* Desktop center links */}
         <ul className="absolute left-1/2 hidden -translate-x-1/2 items-center lg:flex">
-          {NAV.map((item) => (
+          {navItems.map((item) => (
             <li key={label(item.label)} className="group relative">
               <a
                 href={localizeHref(locale, item.href)}
@@ -196,7 +209,7 @@ export function Navbar() {
         )}
       >
         <ul className="divide-y divide-line border-y border-line">
-          {NAV.map((item) => (
+          {navItems.map((item) => (
             <li key={label(item.label)} className="py-3">
               <a
                 href={localizeHref(locale, item.href)}

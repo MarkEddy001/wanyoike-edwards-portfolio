@@ -13,6 +13,11 @@ import { Navbar } from "@/components/site/Navbar";
 import { Reveal } from "@/components/site/Reveal";
 import { LogoFlipShowcase } from "@/components/site/LogoFlipShowcase";
 import { WorldGlobe } from "@/components/site/WorldGlobe";
+import { NameLetterFlip } from "@/components/site/NameLetterFlip";
+import { PortfolioQr } from "@/components/site/PortfolioQr";
+import { CoffeeTip } from "@/components/site/CoffeeTip";
+import { TranslatedCvLinks } from "@/components/site/TranslatedCvLinks";
+import { getAdditionsCopy } from "@/components/i18n/additions-content";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { useLanguage } from "@/components/i18n/LanguageProvider";
 import { localizeHref } from "@/lib/i18n/locale-path";
@@ -160,11 +165,7 @@ function RotatingName() {
   }, []);
   const renderWord = (word: string, line: number) => (
     <span className={"name-slot " + (line === 1 ? "text-muted" : "")} aria-hidden="true">
-      <span className="name-letter-row" key={word}>
-        {Array.from(word).map((letter, position) => (
-          <span key={word + "-" + position} className="name-letter" style={{ animationDelay: (position * 38) + "ms" }}>{letter}</span>
-        ))}
-      </span>
+      <NameLetterFlip text={word} />
     </span>
   );
   return (
@@ -337,6 +338,7 @@ export default function Home() {
   const extra = getHomeExtraCopy(locale);
   const layout = getHomeLayoutCopy(locale);
   const controls = getHomeControlsCopy(locale);
+  const additions = getAdditionsCopy(locale);
   const [contactStatus, setContactStatus] = useState("");
   const [timelineFilter, setTimelineFilter] = useState<"all" | "work" | "learning">("all");
   const [activeTimeline, setActiveTimeline] = useState("nssf");
@@ -399,6 +401,7 @@ export default function Home() {
               <a href={profile.cvIct} download className="pill-outline py-2.5">{t("nav.ictSupportCv")} <Download size={14}/></a>
               <a href="#contact" className="pill-outline py-2.5">{t("home.startConversation")} <ArrowUpRight size={14}/></a>
             </div>
+            <TranslatedCvLinks />
           </div>
           <div className="min-w-0 w-full max-w-[420px] justify-self-center md:justify-self-end">
             <NetworkVisual />
@@ -796,17 +799,19 @@ export default function Home() {
             <a href={profile.github} target="_blank" rel="noreferrer" aria-label={ui.visitGitHub} title={ui.visitGitHub} className="contact-social-icon"><Github size={19}/></a>
             <a href={"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(profile.location)} target="_blank" rel="noreferrer" aria-label={layout.heroLocation} title={profile.location} className="contact-social-icon"><MapPin size={19}/></a>
           </div>
+          <CoffeeTip />
         </div>
       </section>
 
       <footer className="border-t border-line py-7">
         <div className={sectionClass + " flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between"}>
-          <div className="order-1"><div className="font-display text-[15px] uppercase tracking-wide">WANYOIKE EDWARDS</div><p className="mt-1 font-mono text-[9px] text-muted">{t("footer.descriptor")}</p></div>
+          <div className="order-1"><div className="font-display text-[15px] uppercase tracking-wide"><NameLetterFlip text="WANYOIKE EDWARDS" /></div><p className="mt-1 font-mono text-[9px] text-muted">{t("footer.descriptor")}</p></div>
           <div className="order-2 flex flex-wrap items-center gap-4">
             <a href={profile.github} target="_blank" rel="noreferrer" aria-label={ui.visitGitHub} title={ui.visitGitHub} className="footer-social-icon"><Github size={18}/></a>
             <a href={profile.linkedin} target="_blank" rel="noreferrer" aria-label={ui.visitLinkedIn} title={ui.visitLinkedIn} className="footer-social-icon"><Linkedin size={18}/></a>
-
+            <Link href={localizeHref(locale, "/about")} className="font-mono text-[9px] uppercase tracking-wider text-muted hover:text-fg">{additions.about}</Link>
           </div>
+          <PortfolioQr caption={additions.qrCaption} alt={additions.qrAlt} />
           <p className="order-3 font-mono text-[9px] text-muted">© {new Date().getFullYear()} WANYOIKE MARK EDWARDS</p>
         </div>
       </footer>
