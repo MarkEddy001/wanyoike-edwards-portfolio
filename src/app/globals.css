@@ -1514,3 +1514,45 @@ html[dir="rtl"] .language-switcher-menu {
   .story-visual-stack { animation: none; transform: none; }
   .story-visual-tab, .story-issue-plus { transition: none; }
 }
+
+
+/* ---------- Theme-aware Build Story and Services surfaces ---------- */
+.portfolio-interior { background: var(--bg); color: var(--fg); }
+.portfolio-interior header, .portfolio-interior footer { border-color: var(--line); }
+.portfolio-interior a { color: inherit; }
+.portfolio-interior a:hover { color: var(--fg); }
+.story-metric-card, .story-project-card, .story-service-card, .story-process-card, .story-direction-card {
+  border-color: var(--line-strong);
+  background: color-mix(in srgb, var(--bg-elev) 88%, transparent);
+  color: var(--fg);
+}
+.story-metric-card strong, .story-metric-card h3, .story-timeline-copy h3,
+.story-visual-layer-name, .story-visual-detail strong, .story-issue summary { color: var(--fg); }
+.story-metric-card p, .story-project-card p, .story-service-card p,
+.story-process-card p, .story-direction-card p, .story-timeline-copy p,
+.story-visual-detail p, .story-issue-body p { color: var(--fg-muted); }
+.story-tech-chip, .story-visual-tab, .story-issue {
+  border-color: var(--line-strong);
+  background: var(--bg-elev);
+  color: var(--fg-muted);
+}
+.story-visual-shell {
+  border-color: var(--line-strong);
+  background: radial-gradient(ellipse at 48% 42%, color-mix(in srgb, var(--teal) 13%, transparent), transparent 55%), linear-gradient(145deg, var(--bg-elev), var(--bg-elev-2));
+}
+.story-visual-grid { background-image: linear-gradient(color-mix(in srgb, var(--fg) 6%, transparent) 1px, transparent 1px), linear-gradient(90deg, color-mix(in srgb, var(--fg) 6%, transparent) 1px, transparent 1px); }
+.story-visual-heading, .story-visual-caption, .story-visual-layer-index, .story-project-index { color: var(--fg-subtle); }
+.story-visual-layer { border-color: var(--line-strong); background: var(--bg-elev); }
+.story-visual-layer.is-active, .story-visual-tab.is-active { border-color: color-mix(in srgb, var(--teal) 65%, var(--line-strong)); background: var(--bg-inset); color: var(--fg); }
+.story-visual-caption, .story-visual-detail { border-color: var(--line); }
+.story-issue summary { color: var(--fg); }
+.story-issue-body strong, .story-service-mark, .story-visual-live, .story-visual-caption strong { color: var(--teal); }
+.story-project-status, .story-direction-status { border-color: color-mix(in srgb, var(--teal) 38%, var(--line)); background: color-mix(in srgb, var(--teal) 9%, var(--bg-elev)); color: var(--teal); }
+.story-timeline-marker { border-color: color-mix(in srgb, var(--teal) 55%, var(--line-strong)); background: var(--bg-elev); color: var(--teal); }
+.story-timeline::before { background: linear-gradient(to bottom, var(--teal), var(--line-strong) 80%, transparent); }
+.story-visual-layer-mark { border-color: var(--teal); }
+.story-visual-detail { border-color: var(--line); }
+.story-visual-tab:hover, .story-issue:hover { border-color: color-mix(in srgb, var(--teal) 45%, var(--line-strong)); }
+@media (prefers-reduced-motion: reduce) {
+  .story-visual-stack { animation: none; transform: none; }
+}
