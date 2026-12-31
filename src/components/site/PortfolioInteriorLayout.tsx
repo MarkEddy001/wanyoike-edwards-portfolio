@@ -27,15 +27,15 @@ export default function PortfolioInteriorLayout({
   ];
 
   return (
-    <main className="min-h-screen bg-[#f8f7f4] text-[#29251f]">
-      <header className="border-b border-[#dedbd4]">
+    <main className="portfolio-interior min-h-screen bg-bg text-fg">
+      <header className="border-b border-line">
         <nav className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-5 px-6 py-5">
           <Link href={`/${locale}`} className="text-sm font-semibold tracking-[0.12em]">
             WANYOIKE MARK EDWARDS
           </Link>
-          <div className="flex flex-wrap gap-x-6 gap-y-3 text-sm text-[#625d54]">
+          <div className="flex flex-wrap gap-x-6 gap-y-3 text-sm text-muted">
             {links.map((link) => (
-              <Link key={link.href} href={link.href} className="transition hover:text-black">
+              <Link key={link.href} href={link.href} className="transition-colors hover:text-fg">
                 {link.label}
               </Link>
             ))}
@@ -44,13 +44,13 @@ export default function PortfolioInteriorLayout({
       </header>
 
       <section className="mx-auto max-w-6xl px-6 pb-16 pt-20 md:pb-24 md:pt-28">
-        <p className="mb-5 text-xs font-semibold uppercase tracking-[0.22em] text-[#827767]">
+        <p className="mb-5 text-xs font-semibold uppercase tracking-[0.22em] text-subtle">
           {eyebrow}
         </p>
         <h1 className="max-w-4xl text-4xl font-semibold leading-tight tracking-tight md:text-6xl">
           {title}
         </h1>
-        <p className="mt-7 max-w-3xl text-lg leading-8 text-[#686258]">
+        <p className="mt-7 max-w-3xl text-lg leading-8 text-muted">
           {description}
         </p>
       </section>
@@ -59,10 +59,10 @@ export default function PortfolioInteriorLayout({
         {children}
       </div>
 
-      <footer className="border-t border-[#dedbd4]">
-        <div className="mx-auto flex max-w-6xl flex-wrap justify-between gap-4 px-6 py-8 text-sm text-[#777065]">
+      <footer className="border-t border-line">
+        <div className="mx-auto flex max-w-6xl flex-wrap justify-between gap-4 px-6 py-8 text-sm text-subtle">
           <span>SOFTWARE · SYSTEMS · AUTOMATION</span>
-          <a href="mailto:Markeddy254@gmail.com" className="hover:text-black">
+          <a href="mailto:Markeddy254@gmail.com" className="hover:text-fg">
             Markeddy254@gmail.com
           </a>
           <span>Nairobi, Kenya</span>
