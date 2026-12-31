@@ -72,6 +72,77 @@ const details: Record<string, { eyebrow: string; headline: string; overview: str
     ],
     note: "The README describes this as a live-lab repository for an AI security session. The portfolio does not claim that it is a production security product."
   },
+  "stacy-nails": {
+    eyebrow: "CLIENT WEBSITE / BEAUTY SERVICES / BOOKING WORKFLOW",
+    headline: "A premium digital storefront connected to practical booking operations.",
+    overview: "Stacy Nails is a website and booking-platform build for a Nairobi nail-artistry business. The experience brings the brand, treatment menu, nail-art gallery and appointment request journey together, with a server-backed foundation for managing bookings and studio information.",
+    status: "Website and booking-system implementation · External services require owner configuration",
+    sections: [
+      {
+        title: "Brand experience and customer journey",
+        body: "The frontend is designed around a restrained editorial beauty direction: strong typography, generous spacing, nail-art imagery and a clear path from discovery to booking. The site is structured to help visitors understand the studio, explore treatments and styles, and start an appointment request without navigating a complicated interface.",
+        bullets: [
+          "Responsive landing page with studio positioning and Nairobi context",
+          "Treatment menu for gel polish, builder gel, custom nail art, extensions, manicure and pedicure",
+          "Filterable nail-art gallery with image detail modal",
+          "Interactive style finder with six design directions",
+          "Booking panel and WhatsApp contact links",
+          "Client account entry point and booking confirmation presentation"
+        ]
+      },
+      {
+        title: "Booking and business workflows",
+        body: "The Express backend exposes booking and availability endpoints and persists business records in MySQL. Booking requests include customer contact details, selected treatment, preferred style, date, time and notes. The database schema models users, services, availability rules, bookings, reserved time slots, payments and notification events.",
+        bullets: [
+          "Date-based availability lookup and appointment-slot reservation",
+          "Booking creation with a confirmation reference and QR receipt value",
+          "Customer booking lookup and status endpoints",
+          "Owner dashboard endpoints for booking status, services and business settings",
+          "Service pricing, duration and deposit configuration",
+          "Database-backed records using MySQL and mysql2"
+        ]
+      },
+      {
+        title: "Technology and implementation",
+        body: "The customer-facing application uses React and Vite, with custom CSS for the visual system and responsive layouts. An Express server provides the API and serves the production frontend. MySQL stores application records; JOSE handles signed session tokens, cookie utilities support session handling, and Docker provides a Node 22 container build.",
+        bullets: [
+          "React, JavaScript ES modules, Vite and the Vite React plugin",
+          "Custom CSS and lucide-react interface icons",
+          "Node.js and Express REST-style endpoints",
+          "MySQL with mysql2/promise and a versioned SQL schema",
+          "JOSE for JWT signing and verification; cookie for session-cookie handling",
+          "qrcode.react for booking receipt QR codes",
+          "Paystack server-side payment initialization and signed webhook handling",
+          "Docker multi-stage build using Node.js 22"
+        ]
+      },
+      {
+        title: "Security and operational boundaries",
+        body: "The implementation includes owner-route checks, signed session cookies, a Google OAuth path, server-side payment initialization and Paystack webhook signature verification. These mechanisms still depend on correctly configured deployment secrets, OAuth credentials, database access and provider settings. The repository's payment notes describe a Paystack Kenya deposit flow, including mobile-money channels, but the prototype's payment test service is inactive by default.",
+        bullets: [
+          "Owner-only API routes guarded by an authenticated admin check",
+          "JWT session verification and secure, HTTP-only cookie settings",
+          "Google OAuth support when the required client credentials are configured",
+          "Paystack charge-success webhook verification using an HMAC signature",
+          "Customer email, WhatsApp and SMS notifications are represented in the event model but marked not configured",
+          "Live payment, authentication and notification behavior must be verified in the deployed environment before being described as operational"
+        ]
+      },
+      {
+        title: "Engineering lessons",
+        body: "This project connects visual product design with real operational data and third-party service boundaries. It demonstrates how a small-business website can grow beyond a static brochure into a structured workflow while keeping external integrations explicit and configurable.",
+        bullets: [
+          "Designing a clear customer journey around a real service business",
+          "Separating the React interface from backend routes and persistence",
+          "Modelling bookings, availability, payments and notifications as related records",
+          "Handling session state and owner permissions on the server",
+          "Integrating payment and identity providers without hard-coding secrets",
+          "Distinguishing implemented code from integrations that still need live credentials and end-to-end testing"
+        ]
+      }
+    ],
+    note: "The source repository confirms the frontend, Express API, MySQL schema, Docker build, Paystack initialization and webhook code. It does not by itself prove that a production database, OAuth provider, Paystack account, email/SMS delivery or live deployment is fully configured. Those integrations should be labelled as implemented or configuration-dependent until verified in the running environment."
+  },
   "loopdrive": {
     eyebrow: "INDEPENDENT CONCEPT / ELECTRIC MOBILITY",
     headline: "Exploring efficiency as a systems-design problem.",
