@@ -351,33 +351,15 @@ export default function Home() {
   const [contactEmail, setContactEmail] = useState("");
   const [contactMessage, setContactMessage] = useState("");
 
-  const handleContactSubmit = async (event: FormEvent<HTMLFormElement>) => {
+  const handleContactSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const form = event.currentTarget;
     const website = (new FormData(form).get("website") ?? "").toString();
     if (website) return;
-    setContactStatus(t("contactSending"));
-    try {
-      const response = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name: contactName.trim(), email: contactEmail.trim(), message: contactMessage.trim(), website }),
-      });
-      if (response.ok) {
-        setContactStatus(t("contactSent"));
-        setContactName("");
-        setContactEmail("");
-        setContactMessage("");
-        form.reset();
-        return;
-      }
-      if (response.status === 503) setContactStatus(t("contactFallback"));
-      else throw new Error("Message delivery is temporarily unavailable.");
-    } catch {
-      setContactStatus(t("contactFallback"));
-    }
+
     const subject = `${layout.mailSubject} ${contactName.trim()}`;
     const body = `${layout.mailName}: ${contactName.trim()}\n${layout.mailEmail}: ${contactEmail.trim()}\n\n${contactMessage.trim()}`;
+    setContactStatus(t("contactFallback"));
     window.location.href = `mailto:${profile.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   };
   const filteredTimeline = useMemo(() => timeline.filter((item) => timelineFilter === "all" || item.kind === timelineFilter), [timelineFilter]);
