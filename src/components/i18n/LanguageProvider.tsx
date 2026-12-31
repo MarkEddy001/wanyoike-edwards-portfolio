@@ -35,7 +35,7 @@ const en: Record<CoreMessageKey, string> = {
   "contact.yourName":"Your name","contact.email":"Email address","contact.message":"Your message","contact.prepare":"Prepare message","contact.mailHint":"Opens your email app with the message ready to send.",
   "error.notFoundTitle":"Not found.","error.notFoundDescription":"This page may have moved, or the address may be incorrect. Head back to the portfolio and continue exploring.","error.backToPortfolio":"Back to portfolio",
   "footer.descriptor":"SOFTWARE ENGINEER · ICT SYSTEMS PROFESSIONAL",
-  "home.tagline":"I build practical software, AI-assisted workflows and dependable ICT systems for businesses, teams and organisations.",
+  "home.tagline":"I connect software engineering, AI-enabled automation and ICT operations to solve practical problems with reliable, maintainable systems.",
   "section.projects":"Projects built to solve real problems.","section.capabilities":"Built for software and the systems around it.","section.impact":"Evidence over adjectives.","section.timeline":"A path across support, systems and software.","section.stack":"Technology is useful when it connects.","section.experience":"Experience across people, platforms and infrastructure.","section.foundation":"Education, credentials and continued learning.","section.beyondCode":"A practical, curious builder.","section.research":"Research, grounded in primary sources.",
 
   "experience.back": "Back to portfolio",

@@ -11,16 +11,17 @@ export type HomeContentKey =
   | "researchDescription" | "researchEditorialNote"
   | "identityLead" | "exploreWork" | "systemsTitle" | "systemsDescription"
   | "directionTitle" | "directionDescription" | "servicesTitle" | "servicesDescription"
-  | "discussService" | "processViewTitle" | "statusPrototype" | "statusInDevelopment" | "statusDeployed" | "privateRepoNote";
+  | "discussService" | "processViewTitle" | "statusPrototype" | "statusInDevelopment" | "statusDeployed" | "privateRepoNote"
+  | "projectsDescriptionExtra" | "capabilitiesDescriptionExtra" | "impactNoteExtra" | "contactIntroExtra";
 
 export const homeContentTranslations: Partial<Record<Locale, Partial<Record<HomeContentKey, string>>>> = {
   en: {
     methodEyebrow:"A working method", methodTitle:"From a messy problem to a working system.", methodDescription:"I start by understanding the people, process and technical environment. Then I map the workflow, build the smallest useful solution, and verify it through testing, review and clear documentation.",
-    projectsDescription:"Selected builds across client websites, defensive security, health information, application security, Web3 and cultural data. Each card shows the current status: Prototype, In development or Deployed.",
-    capabilitiesDescription:"I work across software, AI automation, ICT operations and defensive security—building websites, supervised workflows and systems that Kenyan businesses and teams can actually run.",
-    impactNote:"These figures are reported work outcomes from my CVs and role records, including 3,000+ NSSF registrations, 100+ CMC Motors users and a reported 20% SAP productivity gain. They are not independently audited benchmarks. Select any metric to replay its count-up animation.",
+    projectsDescription:"Selected builds across health information, application security, defensive security, Web3 and cultural data—showing the problem, the approach and the current state of each project.",
+    capabilitiesDescription:"I work across software, AI-enabled workflows, infrastructure and enterprise operations—connecting applications to the systems, processes and people that keep work moving.",
+    impactNote:"Figures reflect the experience and project details supplied in the CVs; they are not independently audited benchmarks. Select any metric to replay its count-up animation.",
     timelineAll:"All milestones", timelineWork:"Work", timelineLearning:"Learning",
-    contactIntro:"If you need a website build or redesign, AI automation, a website security check, or you are hiring for software, AI or ICT work, share the role, problem or outcome you have in mind. I work from Nairobi with Kenyan businesses and with teams hiring for software and systems roles.",
+    contactIntro:"If you are hiring for software engineering, AI and automation, or ICT systems—or you need help improving a workflow—share the role, problem or outcome you have in mind. I welcome thoughtful conversations with teams and organizations.",
     contactNamePlaceholder:"How should I address you?", contactMessagePlaceholder:"A little context about what you have in mind...",
     contactSending:"Sending your message…", contactSent:"Your message has been sent. Thank you.", contactFallback:"Direct delivery is unavailable. Opening your email app.",
     contactPreviewTitle:"A message is taking shape.", contactPreviewDesc:"Add any final details, then prepare your message.", contactPreviewFollowing:"I’m following along.", contactPreviewStart:"A good conversation starts here.", contactPreviewAdd:"Add any final details, then prepare your message.", contactPreviewSmall:"A small note is enough to get the conversation moving.",
@@ -40,13 +41,17 @@ export const homeContentTranslations: Partial<Record<Locale, Partial<Record<Home
     statusPrototype:"Prototype",
     statusInDevelopment:"In development",
     statusDeployed:"Deployed",
-    privateRepoNote:"Source repository is private"
+    privateRepoNote:"Source repository is private",
+    projectsDescriptionExtra:"Each card also shows a current status of Prototype, In development or Deployed. Stacy Nails KE is included as an additional client website case study.",
+    capabilitiesDescriptionExtra:"Additional notes for Kenyan businesses and teams: website builds and redesigns, supervised AI automation, and authorised website security checks sit alongside the original capability descriptions.",
+    impactNoteExtra:"These figures are reported work outcomes from the CVs and role records, including 3,000+ NSSF registrations, 100+ CMC Motors users and a reported 20% SAP productivity gain.",
+    contactIntroExtra:"If you need a website build or redesign, AI automation, or a website security check, you can share that alongside a hiring or workflow enquiry. I work from Nairobi with Kenyan businesses and with teams hiring for software and systems roles."
   },
   "zh-CN": {
     methodEyebrow:"工作方法", methodTitle:"从复杂问题到可运行的系统。", methodDescription:"这是我处理技术工作的示意流程：了解现有环境、制定计划、谨慎实施，然后验证并记录。这是作品集中的示意图，并非正在运行的智能体会话。",
     projectsDescription:"展示我在文化人工智能、健康信息、应用安全、Web3、防御性安全和能源效率系统方面的独立开发与探索。",
     capabilitiesDescription:"结合工程、基础设施和运营经验，将应用层与依赖它的人员及流程连接起来。",
-    impactNote:"这些数字是简历和岗位记录中报告的工作成果，包括 3,000+ 次 NSSF 登记、100+ 名 CMC Motors 用户，以及报告中的 20% SAP 生产力提升。它们并非经过独立审计的基准。选择任一指标可重新播放数字动画。",
+    impactNote:"数据来自简历和项目资料中提供的经历与成果，并非经过独立审计的基准。选择任一指标可重新播放数字动画。",
     timelineAll:"全部经历", timelineWork:"工作", timelineLearning:"学习",
     contactIntro:"告诉我你正在做什么、遇到了哪些困难，以及理想的成果是什么。我关注软件、人工智能、自动化和系统领域中有意义的工作。",
     contactNamePlaceholder:"我该如何称呼您？", contactMessagePlaceholder:"简单介绍一下您的想法……",
@@ -68,13 +73,17 @@ export const homeContentTranslations: Partial<Record<Locale, Partial<Record<Home
     statusPrototype:"原型",
     statusInDevelopment:"开发中",
     statusDeployed:"已部署",
-    privateRepoNote:"源码仓库为私有"
+    privateRepoNote:"源码仓库为私有",
+    projectsDescriptionExtra:"每张卡片还会显示当前状态：原型、开发中或已部署。Stacy Nails KE 作为额外的客户网站案例加入。",
+    capabilitiesDescriptionExtra:"面向肯尼亚企业与团队的补充说明：网站建设与改版、受监督的 AI 自动化，以及经授权的网站安全检查，与原有能力描述并列展示。",
+    impactNoteExtra:"这些数字是简历和岗位记录中报告的工作成果，包括 3,000+ 次 NSSF 登记、100+ 名 CMC Motors 用户，以及报告中的 20% SAP 生产力提升。",
+    contactIntroExtra:"如果你需要网站建设或改版、AI 自动化或网站安全检查，也可以一并说明。我在内罗毕与肯尼亚企业以及招聘软件和系统岗位的团队合作。"
   },
   ja: {
     methodEyebrow:"仕事の進め方", methodTitle:"複雑な課題から、動くシステムへ。", methodDescription:"技術的な仕事への取り組み方を示す図です。既存環境を理解し、計画を立て、慎重に実装し、検証して記録します。これはポートフォリオ上のイメージであり、実際に稼働中のエージェントではありません。",
     projectsDescription:"文化分野のAI、医療情報、アプリケーションセキュリティ、Web3、防御的セキュリティ、エネルギー効率に関する個人開発と探究を紹介します。",
     capabilitiesDescription:"エンジニアリング、インフラ、運用の経験を組み合わせ、アプリケーション層と、それに依存する人々や業務プロセスをつなぎます。",
-    impactNote:"これらの数値はCVと職務記録で報告された成果であり、NSSFの登録3,000件超、CMC Motorsの利用者100名超、報告されたSAP生産性20%向上を含みます。独立監査済みの指標ではありません。各指標を選択するとカウントアップを再生できます。",
+    impactNote:"数値はCVとプロジェクト資料で提供された経験・実績を反映したもので、独立監査済みの指標ではありません。各指標を選択するとカウントアップを再生できます。",
     timelineAll:"すべて", timelineWork:"職務", timelineLearning:"学習",
     contactIntro:"取り組んでいること、難しいと感じていること、実現したい成果を教えてください。ソフトウェア、AI、自動化、システムに関する意義ある仕事に関心があります。",
     contactNamePlaceholder:"どのようにお呼びすればよいですか？", contactMessagePlaceholder:"考えていることを少し教えてください……",
@@ -96,13 +105,17 @@ export const homeContentTranslations: Partial<Record<Locale, Partial<Record<Home
     statusPrototype:"プロトタイプ",
     statusInDevelopment:"開発中",
     statusDeployed:"デプロイ済み",
-    privateRepoNote:"ソースリポジトリは非公開です"
+    privateRepoNote:"ソースリポジトリは非公開です",
+    projectsDescriptionExtra:"各カードには、プロトタイプ、開発中、デプロイ済みの現在ステータスも表示します。Stacy Nails KE を追加のクライアントサイト事例として掲載しています。",
+    capabilitiesDescriptionExtra:"ケニアの企業とチーム向けの補足です。ウェブサイト制作とリニューアル、監督付きの AI 自動化、許可を得たセキュリティ確認を、元の能力説明と並べて示します。",
+    impactNoteExtra:"これらの数値は CV と職務記録で報告された成果であり、NSSF の登録 3,000 件超、CMC Motors の利用者 100 名超、報告された SAP 生産性 20% 向上を含みます。",
+    contactIntroExtra:"ウェブサイト制作やリニューアル、AI 自動化、セキュリティ確認が必要な場合も、採用や業務改善の相談とあわせて共有できます。ナイロビからケニアの企業と、ソフトウェアおよびシステム職を採用するチームと仕事をしています。"
   },
   ar: {
     methodEyebrow:"منهجية العمل", methodTitle:"من مشكلة معقدة إلى نظام يعمل.", methodDescription:"تصوّر مرئي لطريقتي في العمل التقني: فهم البيئة الحالية، ووضع خطة، والتنفيذ بعناية، ثم التحقق والتوثيق. هذا رسم توضيحي في ملف الأعمال وليس جلسة وكيل تعمل مباشرة.",
     projectsDescription:"مجموعة من المشاريع والتجارب المستقلة في الذكاء الاصطناعي الثقافي، والمعلومات الصحية، وأمن التطبيقات، وWeb3، والأمن الدفاعي، وأنظمة كفاءة الطاقة.",
     capabilitiesDescription:"مزيج عملي من الخبرة الهندسية والبنية التحتية والعمليات، يربط طبقة التطبيقات بالأشخاص والعمليات التي تعتمد عليها.",
-    impactNote:"هذه الأرقام نتائج عمل مُبلَّغ عنها في السير الذاتية وسجلات الأدوار، بما في ذلك أكثر من 3,000 تسجيل لدى NSSF، وأكثر من 100 مستخدم لدى CMC Motors، وتحسّن إنتاجية SAP بنسبة 20% كما ورد في السجل. وهي ليست مؤشرات مدققة بشكل مستقل. اختر أي مؤشر لإعادة تشغيل حركة العد.",
+    impactNote:"تعكس الأرقام الخبرات وتفاصيل المشاريع الواردة في السير الذاتية؛ وهي ليست مؤشرات خضعت لتدقيق مستقل. اختر أي مؤشر لإعادة تشغيل حركة العد.",
     timelineAll:"كل المحطات", timelineWork:"العمل", timelineLearning:"التعلّم",
     contactIntro:"أخبرني بما تعمل عليه، وما الذي يبدو صعباً، وما النتيجة المفيدة التي تتطلع إليها. أهتم بالأعمال الهادفة في البرمجيات والذكاء الاصطناعي والأتمتة والأنظمة.",
     contactNamePlaceholder:"كيف تفضّل أن أخاطبك؟", contactMessagePlaceholder:"أضف بعض السياق حول ما تفكر فيه…",
@@ -124,13 +137,17 @@ export const homeContentTranslations: Partial<Record<Locale, Partial<Record<Home
     statusPrototype:"نموذج أولي",
     statusInDevelopment:"قيد التطوير",
     statusDeployed:"منشور",
-    privateRepoNote:"مستودع المصدر خاص"
+    privateRepoNote:"مستودع المصدر خاص",
+    projectsDescriptionExtra:"تعرض كل بطاقة أيضاً الحالة الحالية: نموذج أولي أو قيد التطوير أو منشور. أُضيف Stacy Nails KE كدراسة حالة إضافية لموقع عميل.",
+    capabilitiesDescriptionExtra:"ملاحظات إضافية للشركات والفرق في كينيا: بناء المواقع وإعادة تصميمها، وأتمتة الذكاء الاصطناعي الخاضعة للإشراف، وفحوصات أمن المواقع المصرح بها، إلى جانب أوصاف القدرات الأصلية.",
+    impactNoteExtra:"هذه الأرقام نتائج عمل مُبلَّغ عنها في السير الذاتية وسجلات الأدوار، بما في ذلك أكثر من 3,000 تسجيل لدى NSSF، وأكثر من 100 مستخدم لدى CMC Motors، وتحسّن إنتاجية SAP بنسبة 20% كما ورد في السجل.",
+    contactIntroExtra:"إذا كنت تحتاج إلى بناء موقع أو إعادة تصميمه أو أتمتة بالذكاء الاصطناعي أو فحص أمني للموقع، يمكنك ذكر ذلك إلى جانب استفسار التوظيف أو تحسين سير العمل. أعمل من نيروبي مع شركات كينية ومع فرق توظّف لأدوار البرمجيات والأنظمة."
   },
   es: {
     methodEyebrow:"Método de trabajo", methodTitle:"De un problema complejo a un sistema funcional.", methodDescription:"Un esquema visual de cómo abordo el trabajo técnico: comprender el entorno existente, planificar, implementar con cuidado y después verificar y documentar. Es una ilustración del portafolio, no una sesión activa de un agente.",
     projectsDescription:"Una selección de desarrollos y exploraciones independientes en IA cultural, información sanitaria, seguridad de aplicaciones, Web3, seguridad defensiva y eficiencia energética.",
     capabilitiesDescription:"Una combinación práctica de ingeniería, infraestructura y operaciones que conecta la capa de aplicación con las personas y procesos que dependen de ella.",
-    impactNote:"Estas cifras son resultados de trabajo declarados en mis CV y registros de puesto, incluidos más de 3.000 registros de NSSF, más de 100 usuarios de CMC Motors y una mejora de productividad SAP del 20% según el registro. No son métricas auditadas de forma independiente. Selecciona una cifra para repetir su animación.",
+    impactNote:"Las cifras reflejan la experiencia y los detalles de proyectos incluidos en los CV; no son métricas auditadas de forma independiente. Selecciona una cifra para repetir su animación.",
     timelineAll:"Todos los hitos", timelineWork:"Trabajo", timelineLearning:"Aprendizaje",
     contactIntro:"Cuéntame en qué estás trabajando, qué te resulta difícil y cómo sería un resultado útil. Me interesan los proyectos con propósito en software, IA, automatización y sistemas.",
     contactNamePlaceholder:"¿Cómo debería dirigirme a ti?", contactMessagePlaceholder:"Cuéntame un poco qué tienes en mente…",
@@ -152,13 +169,17 @@ export const homeContentTranslations: Partial<Record<Locale, Partial<Record<Home
     statusPrototype:"Prototipo",
     statusInDevelopment:"En desarrollo",
     statusDeployed:"Desplegado",
-    privateRepoNote:"El repositorio de código es privado"
+    privateRepoNote:"El repositorio de código es privado",
+    projectsDescriptionExtra:"Cada tarjeta también muestra el estado actual: Prototipo, En desarrollo o Desplegado. Stacy Nails KE se incluye como un caso adicional de sitio para un cliente.",
+    capabilitiesDescriptionExtra:"Notas adicionales para empresas y equipos de Kenia: creación y rediseño de sitios, automatización con IA supervisada y revisiones de seguridad autorizadas, junto a las descripciones originales de capacidades.",
+    impactNoteExtra:"Estas cifras son resultados de trabajo informados en los CV y registros de puestos, incluidos más de 3.000 registros de NSSF, más de 100 usuarios de CMC Motors y una mejora de productividad SAP del 20% según el registro.",
+    contactIntroExtra:"Si necesitas crear o rediseñar un sitio, automatización con IA o una revisión de seguridad, puedes indicarlo junto a una consulta de contratación o de flujo de trabajo. Trabajo desde Nairobi con empresas kenianas y con equipos que contratan para roles de software y sistemas."
   },
   fr: {
     methodEyebrow:"Méthode de travail", methodTitle:"D’un problème complexe à un système opérationnel.", methodDescription:"Une représentation visuelle de ma méthode : comprendre l’environnement existant, planifier, mettre en œuvre avec soin, puis vérifier et documenter. Il s’agit d’une illustration du portfolio, pas d’une session d’agent en direct.",
     projectsDescription:"Une sélection de réalisations et d’explorations indépendantes autour de l’IA culturelle, de l’information de santé, de la sécurité applicative, du Web3, de la sécurité défensive et de l’efficacité énergétique.",
     capabilitiesDescription:"Une combinaison concrète d’ingénierie, d’infrastructure et d’expérience opérationnelle, reliant la couche applicative aux personnes et aux processus qui en dépendent.",
-    impactNote:"Ces chiffres sont des résultats de travail déclarés dans mes CV et dossiers de poste, notamment plus de 3 000 inscriptions NSSF, plus de 100 utilisateurs chez CMC Motors et un gain de productivité SAP de 20 % selon le dossier. Ils ne constituent pas des indicateurs audités de manière indépendante. Sélectionnez une valeur pour relancer son animation.",
+    impactNote:"Les chiffres reflètent les expériences et les projets décrits dans les CV ; ils ne constituent pas des indicateurs audités de manière indépendante. Sélectionnez une valeur pour relancer son animation.",
     timelineAll:"Toutes les étapes", timelineWork:"Travail", timelineLearning:"Formation",
     contactIntro:"Parlez-moi de votre projet, de ce qui vous semble difficile et du résultat utile que vous recherchez. Je m’intéresse aux projets réfléchis dans les domaines du logiciel, de l’IA, de l’automatisation et des systèmes.",
     contactNamePlaceholder:"Comment puis-je vous appeler ?", contactMessagePlaceholder:"Donnez un peu de contexte sur votre idée…",
@@ -180,13 +201,17 @@ export const homeContentTranslations: Partial<Record<Locale, Partial<Record<Home
     statusPrototype:"Prototype",
     statusInDevelopment:"En développement",
     statusDeployed:"Déployé",
-    privateRepoNote:"Le dépôt source est privé"
+    privateRepoNote:"Le dépôt source est privé",
+    projectsDescriptionExtra:"Chaque carte affiche aussi le statut actuel : Prototype, En développement ou Déployé. Stacy Nails KE est ajouté comme étude de cas supplémentaire de site client.",
+    capabilitiesDescriptionExtra:"Notes supplémentaires pour les entreprises et équipes au Kenya : création et refonte de sites, automatisation IA supervisée et contrôles de sécurité autorisés, à côté des descriptions de compétences d’origine.",
+    impactNoteExtra:"Ces chiffres sont des résultats de travail rapportés dans les CV et les fiches de poste, notamment plus de 3 000 inscriptions NSSF, plus de 100 utilisateurs CMC Motors et un gain de productivité SAP de 20 % selon le dossier.",
+    contactIntroExtra:"Si vous avez besoin d’un site, d’une refonte, d’une automatisation IA ou d’un contrôle de sécurité, vous pouvez l’indiquer avec une demande de recrutement ou d’amélioration de processus. Je travaille depuis Nairobi avec des entreprises kényanes et des équipes qui recrutent pour des postes logiciels et systèmes."
   },
   pt: {
     methodEyebrow:"Método de trabalho", methodTitle:"De um problema complexo a um sistema funcional.", methodDescription:"Uma representação visual de como abordo o trabalho técnico: compreender o ambiente atual, planejar, implementar com cuidado e depois verificar e documentar. É uma ilustração do portfólio, não uma sessão ativa de agente.",
     projectsDescription:"Uma seleção de projetos e explorações independentes em IA cultural, informação de saúde, segurança de aplicações, Web3, segurança defensiva e eficiência energética.",
     capabilitiesDescription:"Uma combinação prática de engenharia, infraestrutura e experiência operacional, conectando a camada da aplicação às pessoas e aos processos que dependem dela.",
-    impactNote:"Estes números são resultados de trabalho relatados nos meus CVs e registos de função, incluindo mais de 3.000 registos da NSSF, mais de 100 utilizadores da CMC Motors e um ganho de produtividade SAP de 20% segundo o registo. Não são métricas auditadas de forma independente. Selecione um indicador para repetir sua animação.",
+    impactNote:"Os números refletem experiências e detalhes de projetos informados nos CVs; não são métricas auditadas de forma independente. Selecione um indicador para repetir sua animação.",
     timelineAll:"Todos os marcos", timelineWork:"Trabalho", timelineLearning:"Aprendizagem",
     contactIntro:"Conte-me no que está trabalhando, o que parece difícil e qual seria um resultado útil. Tenho interesse em projetos relevantes de software, IA, automação e sistemas.",
     contactNamePlaceholder:"Como devo chamar você?", contactMessagePlaceholder:"Conte um pouco sobre o que tem em mente…",
@@ -208,13 +233,17 @@ export const homeContentTranslations: Partial<Record<Locale, Partial<Record<Home
     statusPrototype:"Protótipo",
     statusInDevelopment:"Em desenvolvimento",
     statusDeployed:"Implementado",
-    privateRepoNote:"O repositório de código é privado"
+    privateRepoNote:"O repositório de código é privado",
+    projectsDescriptionExtra:"Cada cartão também mostra o estado atual: Protótipo, Em desenvolvimento ou Implementado. Stacy Nails KE entra como um estudo de caso adicional de site para cliente.",
+    capabilitiesDescriptionExtra:"Notas adicionais para empresas e equipas no Quénia: criação e redesenho de sites, automação com IA supervisionada e verificações de segurança autorizadas, ao lado das descrições originais de capacidades.",
+    impactNoteExtra:"Estes números são resultados de trabalho reportados nos CVs e registos de funções, incluindo mais de 3.000 registos da NSSF, mais de 100 utilizadores da CMC Motors e um ganho de produtividade SAP de 20% segundo o registo.",
+    contactIntroExtra:"Se precisar de criar ou redesenhar um site, automação com IA ou uma verificação de segurança, pode indicá-lo juntamente com um pedido de contratação ou de fluxo de trabalho. Trabalho a partir de Nairobi com empresas quenianas e com equipas que contratam para funções de software e sistemas."
   },
   ko: {
     methodEyebrow:"작업 방식", methodTitle:"복잡한 문제에서 작동하는 시스템으로.", methodDescription:"기술 업무를 진행하는 방식을 시각화한 개념도입니다. 현재 환경을 이해하고, 계획을 세우고, 신중하게 구현한 뒤 검증하고 문서화합니다. 실제 에이전트 세션이 아닌 포트폴리오용 설명 이미지입니다.",
     projectsDescription:"문화 분야 AI, 건강 정보, 애플리케이션 보안, Web3, 방어 보안 및 에너지 효율 시스템에 관한 독립 프로젝트와 탐구를 소개합니다.",
     capabilitiesDescription:"엔지니어링, 인프라 및 운영 경험을 결합해 애플리케이션 계층과 이를 사용하는 사람 및 프로세스를 연결합니다.",
-    impactNote:"이 수치는 CV와 직무 기록에 보고된 업무 성과이며, NSSF 등록 3,000건 이상, CMC Motors 사용자 100명 이상, 기록상 SAP 생산성 20% 향상을 포함합니다. 독립적으로 감사된 지표는 아닙니다. 지표를 선택하면 숫자 애니메이션을 다시 재생합니다.",
+    impactNote:"수치는 CV와 프로젝트 자료에 제공된 경험과 세부 내용을 반영하며 독립적으로 감사된 지표는 아닙니다. 지표를 선택하면 숫자 애니메이션을 다시 재생합니다.",
     timelineAll:"전체 이력", timelineWork:"업무", timelineLearning:"학습",
     contactIntro:"현재 진행 중인 일, 어려운 점, 원하는 결과를 알려주세요. 소프트웨어, AI, 자동화 및 시스템 분야의 의미 있는 작업에 관심이 있습니다.",
     contactNamePlaceholder:"어떻게 불러드리면 될까요?", contactMessagePlaceholder:"생각하고 계신 내용을 간단히 알려주세요…",
@@ -236,13 +265,17 @@ export const homeContentTranslations: Partial<Record<Locale, Partial<Record<Home
     statusPrototype:"프로토타입",
     statusInDevelopment:"개발 중",
     statusDeployed:"배포됨",
-    privateRepoNote:"소스 저장소는 비공개입니다"
+    privateRepoNote:"소스 저장소는 비공개입니다",
+    projectsDescriptionExtra:"각 카드에는 프로토타입, 개발 중, 배포됨의 현재 상태도 표시됩니다. Stacy Nails KE는 추가 고객 웹사이트 사례로 포함됩니다.",
+    capabilitiesDescriptionExtra:"케냐 기업과 팀을 위한 추가 설명입니다. 웹사이트 제작과 리디자인, 감독되는 AI 자동화, 허가된 웹사이트 보안 점검을 원래 역량 설명과 함께 보여 줍니다.",
+    impactNoteExtra:"이 수치는 CV와 직무 기록에 보고된 성과이며, NSSF 등록 3,000건 이상, CMC Motors 사용자 100명 이상, 기록된 SAP 생산성 20% 향상을 포함합니다.",
+    contactIntroExtra:"웹사이트 제작이나 리디자인, AI 자동화, 웹사이트 보안 점검이 필요하면 채용 또는 업무 흐름 문의와 함께 알려 주세요. 나이로비에서 케냐 기업 및 소프트웨어와 시스템 직무를 채용하는 팀과 일합니다."
   },
   de: {
     methodEyebrow:"Arbeitsweise", methodTitle:"Vom komplexen Problem zum funktionierenden System.", methodDescription:"Eine visuelle Darstellung meines technischen Vorgehens: die bestehende Umgebung verstehen, planen, sorgfältig umsetzen und anschließend prüfen und dokumentieren. Dies ist eine Portfolio-Illustration und keine laufende Agentensitzung.",
     projectsDescription:"Eine Auswahl unabhängiger Entwicklungen und Erkundungen zu kultureller KI, Gesundheitsinformationen, Anwendungssicherheit, Web3, defensiver Sicherheit und Energieeffizienz.",
     capabilitiesDescription:"Eine praktische Verbindung aus Engineering, Infrastruktur und Betriebserfahrung, die die Anwendungsebene mit den Menschen und Prozessen verbindet, die darauf angewiesen sind.",
-    impactNote:"Diese Zahlen sind berichtete Arbeitsergebnisse aus meinen Lebensläufen und Tätigkeitsnachweisen, darunter mehr als 3.000 NSSF-Registrierungen, mehr als 100 CMC-Motors-Nutzer und eine berichtete SAP-Produktivitätssteigerung von 20 %. Sie sind keine unabhängig geprüften Kennzahlen. Wählen Sie einen Wert, um die Zählanimation erneut abzuspielen.",
+    impactNote:"Die Zahlen spiegeln die in den Lebensläufen angegebenen Erfahrungen und Projektdetails wider; sie sind keine unabhängig geprüften Kennzahlen. Wählen Sie einen Wert, um die Zählanimation erneut abzuspielen.",
     timelineAll:"Alle Meilensteine", timelineWork:"Arbeit", timelineLearning:"Lernen",
     contactIntro:"Erzählen Sie mir, woran Sie arbeiten, was schwierig ist und wie ein hilfreiches Ergebnis aussehen würde. Mich interessieren durchdachte Aufgaben in Software, KI, Automatisierung und Systemen.",
     contactNamePlaceholder:"Wie darf ich Sie ansprechen?", contactMessagePlaceholder:"Geben Sie mir etwas Kontext zu Ihrer Idee …",
@@ -264,13 +297,17 @@ export const homeContentTranslations: Partial<Record<Locale, Partial<Record<Home
     statusPrototype:"Prototyp",
     statusInDevelopment:"In Entwicklung",
     statusDeployed:"Bereitgestellt",
-    privateRepoNote:"Das Quellrepository ist privat"
+    privateRepoNote:"Das Quellrepository ist privat",
+    projectsDescriptionExtra:"Jede Karte zeigt zusätzlich den aktuellen Status: Prototyp, In Entwicklung oder Bereitgestellt. Stacy Nails KE ist als zusätzliche Kundenwebsite-Fallstudie enthalten.",
+    capabilitiesDescriptionExtra:"Zusätzliche Hinweise für kenianische Unternehmen und Teams: Website-Erstellung und Redesign, überwachte KI-Automatisierung und autorisierte Sicherheitsprüfungen stehen neben den ursprünglichen Kompetenzbeschreibungen.",
+    impactNoteExtra:"Diese Zahlen sind berichtete Arbeitsergebnisse aus den Lebensläufen und Rollenunterlagen, darunter mehr als 3.000 NSSF-Registrierungen, mehr als 100 CMC-Motors-Nutzer und eine berichtete SAP-Produktivitätssteigerung von 20 %.",
+    contactIntroExtra:"Wenn Sie eine Website, ein Redesign, KI-Automatisierung oder eine Sicherheitsprüfung benötigen, können Sie das neben einer Einstellungs- oder Prozessanfrage nennen. Ich arbeite von Nairobi aus mit kenianischen Unternehmen und Teams, die Software- und Systemrollen besetzen."
   },
   hi: {
     methodEyebrow:"काम करने का तरीका", methodTitle:"जटिल समस्या से काम करने वाले सिस्टम तक।", methodDescription:"तकनीकी काम के प्रति मेरे दृष्टिकोण का दृश्य रूप: मौजूदा माहौल को समझना, योजना बनाना, सावधानी से लागू करना, फिर जाँच और दस्तावेज़ तैयार करना। यह पोर्टफोलियो का चित्रण है, कोई लाइव एजेंट सत्र नहीं।",
     projectsDescription:"सांस्कृतिक AI, स्वास्थ्य जानकारी, एप्लिकेशन सुरक्षा, Web3, रक्षात्मक सुरक्षा और ऊर्जा दक्षता प्रणालियों से जुड़े स्वतंत्र निर्माण और प्रयोग।",
     capabilitiesDescription:"इंजीनियरिंग, इन्फ्रास्ट्रक्चर और संचालन के अनुभव का व्यावहारिक मेल, जो एप्लिकेशन परत को उस पर निर्भर लोगों और प्रक्रियाओं से जोड़ता है।",
-    impactNote:"ये आँकड़े मेरे CV और भूमिका रिकॉर्ड में बताए गए कार्य परिणाम हैं, जिनमें 3,000+ NSSF पंजीकरण, 100+ CMC Motors उपयोगकर्ता और रिकॉर्ड में दर्ज 20% SAP उत्पादकता वृद्धि शामिल है। ये स्वतंत्र रूप से ऑडिट किए गए मानक नहीं हैं। किसी भी आँकड़े को चुनकर उसकी गिनती का एनीमेशन दोबारा चलाएँ।",
+    impactNote:"आँकड़े CV और परियोजना विवरणों में दी गई जानकारी पर आधारित हैं; ये स्वतंत्र रूप से ऑडिट किए गए मानक नहीं हैं। किसी भी आँकड़े को चुनकर उसकी गिनती का एनीमेशन दोबारा चलाएँ।",
     timelineAll:"सभी पड़ाव", timelineWork:"कार्य", timelineLearning:"सीखना",
     contactIntro:"बताएँ कि आप किस पर काम कर रहे हैं, क्या कठिन लग रहा है और उपयोगी परिणाम कैसा होगा। मुझे सॉफ़्टवेयर, AI, ऑटोमेशन और सिस्टम से जुड़े सार्थक काम में रुचि है।",
     contactNamePlaceholder:"मैं आपको किस नाम से संबोधित करूँ?", contactMessagePlaceholder:"अपने विचार के बारे में थोड़ा संदर्भ दें…",
@@ -292,13 +329,17 @@ export const homeContentTranslations: Partial<Record<Locale, Partial<Record<Home
     statusPrototype:"प्रोटोटाइप",
     statusInDevelopment:"विकासाधीन",
     statusDeployed:"तैनात",
-    privateRepoNote:"स्रोत रिपॉज़िटरी निजी है"
+    privateRepoNote:"स्रोत रिपॉज़िटरी निजी है",
+    projectsDescriptionExtra:"प्रत्येक कार्ड वर्तमान स्थिति भी दिखाता है: प्रोटोटाइप, विकास में, या तैनात। Stacy Nails KE को अतिरिक्त क्लाइंट वेबसाइट केस स्टडी के रूप में जोड़ा गया है।",
+    capabilitiesDescriptionExtra:"केन्याई व्यवसायों और टीमों के लिए अतिरिक्त टिप्पणियाँ: वेबसाइट निर्माण और रीडिज़ाइन, पर्यवेक्षित AI ऑटोमेशन, और अधिकृत सुरक्षा जाँच मूल क्षमता विवरण के साथ दिखाई जाती हैं।",
+    impactNoteExtra:"ये आँकड़े CV और भूमिका रिकॉर्ड में रिपोर्ट किए गए कार्य परिणाम हैं, जिनमें 3,000+ NSSF पंजीकरण, 100+ CMC Motors उपयोगकर्ता और रिकॉर्ड में दर्ज 20% SAP उत्पादकता वृद्धि शामिल है।",
+    contactIntroExtra:"यदि आपको वेबसाइट निर्माण या रीडिज़ाइन, AI ऑटोमेशन या वेबसाइट सुरक्षा जाँच चाहिए, तो उसे भर्ती या वर्कफ़्लो पूछताछ के साथ बता सकते हैं। मैं नैरोबी से केन्याई व्यवसायों और सॉफ़्टवेयर तथा सिस्टम भूमिकाओं के लिए भर्ती करने वाली टीमों के साथ काम करता हूँ।"
   },
   it: {
     methodEyebrow:"Metodo di lavoro", methodTitle:"Da un problema complesso a un sistema funzionante.", methodDescription:"Una rappresentazione visiva del mio approccio al lavoro tecnico: comprendere l’ambiente esistente, pianificare, implementare con attenzione, quindi verificare e documentare. È un’illustrazione del portfolio, non una sessione attiva di un agente.",
     projectsDescription:"Una selezione di progetti ed esplorazioni indipendenti su IA culturale, informazioni sanitarie, sicurezza delle applicazioni, Web3, sicurezza difensiva ed efficienza energetica.",
     capabilitiesDescription:"Un mix concreto di ingegneria, infrastruttura ed esperienza operativa che collega il livello applicativo alle persone e ai processi che ne dipendono.",
-    impactNote:"Questi dati sono risultati di lavoro dichiarati nei CV e nei registri di ruolo, tra cui oltre 3.000 registrazioni NSSF, oltre 100 utenti CMC Motors e un aumento di produttività SAP del 20% secondo il record. Non sono metriche verificate in modo indipendente. Seleziona un valore per riprodurre l’animazione del conteggio.",
+    impactNote:"I dati riflettono le esperienze e i dettagli dei progetti indicati nei CV; non sono metriche verificate in modo indipendente. Seleziona un valore per riprodurre l’animazione del conteggio.",
     timelineAll:"Tutte le tappe", timelineWork:"Lavoro", timelineLearning:"Formazione",
     contactIntro:"Raccontami a cosa stai lavorando, cosa trovi difficile e quale sarebbe un risultato utile. Mi interessano progetti significativi in software, IA, automazione e sistemi.",
     contactNamePlaceholder:"Come preferisci che ti chiami?", contactMessagePlaceholder:"Aggiungi qualche dettaglio su ciò che hai in mente…",
@@ -320,6 +361,10 @@ export const homeContentTranslations: Partial<Record<Locale, Partial<Record<Home
     statusPrototype:"Prototipo",
     statusInDevelopment:"In sviluppo",
     statusDeployed:"Distribuito",
-    privateRepoNote:"Il repository del codice è privato"
+    privateRepoNote:"Il repository del codice è privato",
+    projectsDescriptionExtra:"Ogni scheda mostra anche lo stato attuale: Prototipo, In sviluppo o Distribuito. Stacy Nails KE è incluso come ulteriore caso di sito per un cliente.",
+    capabilitiesDescriptionExtra:"Note aggiuntive per imprese e team in Kenya: realizzazione e redesign di siti, automazione IA supervisionata e controlli di sicurezza autorizzati, accanto alle descrizioni originali delle capacità.",
+    impactNoteExtra:"Questi dati sono risultati di lavoro riportati nei CV e nei registri di ruolo, inclusi oltre 3.000 registrazioni NSSF, oltre 100 utenti CMC Motors e un aumento di produttività SAP del 20% secondo il registro.",
+    contactIntroExtra:"Se ti serve un sito, un redesign, automazione IA o un controllo di sicurezza, puoi indicarlo insieme a una richiesta di assunzione o di flusso di lavoro. Lavoro da Nairobi con imprese keniote e con team che assumono per ruoli software e di sistema."
   }
 };

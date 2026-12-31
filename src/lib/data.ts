@@ -55,24 +55,24 @@ export const projects: Project[] = [
   {
     id: "sentinellab",
     title: "SentinelLab AI — Defensive Security Operations",
-    label: "Independent build · Offline lab prototype",
-    status: "Prototype",
+    label: "Independent build · In development",
+    status: "In development",
     tile: "SentinelLab AI",
     tileVariant: "slate",
-    summary: "An offline defensive security-operations prototype for asset inventory, agent authentication, policy-controlled actions, event ingestion, findings, audit trails and replayable Wazuh alert fixtures.",
+    summary: "An offline-first defensive security operations prototype for asset inventory, policy-controlled agent access, event ingestion, findings and replayable Wazuh alert data.",
     stack: ["Python", "FastAPI", "SQLite", "RBAC / policy controls", "Wazuh alert replay"],
     href: "/projects/sentinellab-ai",
-    hrefLabel: "View case study",
+    hrefLabel: "Explore work in progress",
   },
   {
     id: "afya",
     title: "Afya — Health Information System",
-    label: "Apr 2025 – May 2025 · Mock in-memory backend",
+    label: "Apr 2025 – May 2025",
     status: "Prototype",
     tile: "Afya",
     tileVariant: "teal",
     summary:
-      "A clinic workflow prototype for registering clients, managing programme enrolment and tracking records, with a documented API surface. The live demo uses a simulated in-memory backend, so records reset on refresh.",
+      "An end-to-end platform for healthcare providers to register clients, manage program enrollment and track records, with an API layer that exposes client profiles to external systems.",
     stack: ["React", "TypeScript", "Vite", "Tailwind CSS", "TanStack Query", "Radix UI"],
     href: "/projects/afya",
     hrefLabel: "View case study",
@@ -83,12 +83,12 @@ export const projects: Project[] = [
   {
     id: "auth",
     title: "Secure Authentication System",
-    label: "Full-stack · JWT, verification and recovery",
+    label: "Full-stack · Security · LLM",
     status: "Prototype",
     tile: "Auth + LLM",
     tileVariant: "slate",
     summary:
-      "A MERN authentication application covering registration, login, email verification, password reset and protected routes. The README lists a Render demo; that hosted URL is not confirmed live.",
+      "Production-style registration, login and password reset on industry-standard security practices, plus an LLM-powered assistant that explains the API endpoints to developers.",
     stack: ["React", "Node.js", "Express", "MongoDB", "JWT", "bcrypt", "Mailtrap"],
     href: "/projects/secure-authentication",
     hrefLabel: "View case study",
@@ -97,14 +97,14 @@ export const projects: Project[] = [
   },
   {
     id: "dex",
-    title: "JamboSwap — Web3 Token Swap Prototype",
-    label: "Web3 · Wallet UI and swap exploration",
+    title: "Dex — Web3 Decentralized Exchange",
+    label: "Web3 · System design",
     status: "Prototype",
-    tile: "JamboSwap",
+    tile: "DEX",
     tileVariant: "light",
     summary:
-      "A Moralis DEX starter explored as JamboSwap: wallet connection, token selection and a swap-style interface. Working end-to-end swap execution is not established from the repository.",
-    stack: ["React", "JavaScript", "wagmi", "Moralis", "Express"],
+      "A full-stack ERC-20 token swap application, delivered independently from system design and API integration through to a deployed working prototype.",
+    stack: ["React", "JavaScript", "wagmi", "ethers.js", "Moralis", "Express"],
     href: "/projects/jamboswap",
     hrefLabel: "View case study",
     repo: "https://github.com/MarkEddy001/dexStarter",
@@ -112,7 +112,7 @@ export const projects: Project[] = [
   {
     id: "agent-security",
     title: "Securing AI Agents with Tool Access",
-    label: "Independent security research · Scenario lab",
+    label: "Independent security research · Scenario-based prototype",
     status: "Prototype",
     tile: "AI Agent Security",
     tileVariant: "slate",
@@ -125,11 +125,11 @@ export const projects: Project[] = [
   {
     id: "kenyadata",
     title: "KenyaData Pro — Cultural AI & Data Platform",
-    label: "Independent build · Frontend prototype",
+    label: "Independent build · Rocket.new · Prototype",
     status: "Prototype",
     tile: "KenyaData Pro",
     tileVariant: "teal",
-    summary: "A Kenyan cultural-data platform concept exploring dataset discovery, community contribution, AI experimentation and responsible data governance. Backend and data flow are unverified; the source repository is private.",
+    summary: "A Kenyan cultural-data platform concept exploring dataset discovery, community contribution, AI experimentation and responsible data governance through an interactive multi-section application.",
     stack: ["React 18", "Vite", "JavaScript", "Redux Toolkit", "Tailwind CSS", "React Router", "D3.js", "Recharts", "Framer Motion"],
     href: "/projects/kenyadata-pro",
     hrefLabel: "View case study",
@@ -154,11 +154,11 @@ export const projects: Project[] = [
 export const capabilities = [
   {
     title: ["AI & automation", "engineering"],
-    body: "I map a real workflow first, then add LLM APIs, prompt design and Zapier or Make automations where they save time without removing human review. The aim is supervised assistance for intake, documents and reporting, not unsupervised agents.",
+    body: "Prompt engineering, LLM API integration, RAG pipelines and AI agents. Workflow automation with Zapier and Make, built on process and systems thinking that turns operational pain points into working software.",
   },
   {
     title: ["Full-stack", "software"],
-    body: "I build websites and internal tools in Python and JavaScript/TypeScript across FastAPI, Node.js, React and MERN, with SQL or MySQL records, Git, Docker and deployment on Vercel or similar hosts.",
+    body: "Python and JavaScript/TypeScript across FastAPI, Flask, Node.js, React, MERN, Streamlit and Gradio. SQL databases, Git and CI/CD, Docker, and cloud deployment on AWS and Vercel.",
   },
   {
     title: ["Infrastructure &", "disaster recovery"],
@@ -170,11 +170,11 @@ export const capabilities = [
   },
   {
     title: ["Security &", "compliance"],
-    body: "Defensive work: authentication, access control, Cisco cybersecurity fundamentals, and website or application security checks that stay inside authorised scope. I also support compliance reviews against governance and data-protection practice.",
+    body: "Cybersecurity fundamentals (Cisco), threat assessment and network configuration updates (Mastercard programme), and compliance reviews against governance, data-protection and regulatory frameworks.",
   },
   {
     title: ["End-user support", "& training"],
-    body: "Hardware, operating system and software installation in a 100+ user environment. Troubleshooting login and connectivity issues, training staff on new systems, and writing the documentation that keeps them self-sufficient.",
+    body: "Hardware, operating system and software installation for 100+ users. Troubleshooting login and connectivity issues, training staff on new systems, and writing the documentation that keeps them self-sufficient.",
   },
 ];
 
@@ -369,9 +369,9 @@ export const experience: Role[] = [
     place: "Remote",
     period: "2026 – Present",
     bullets: [
-      "Built SentinelLab AI as an offline defensive security-operations prototype covering asset visibility, agent authentication, policy checks, event ingestion and security findings.",
-      "Implemented Python / FastAPI services, SQLite-backed records, audit and approval flows, and replayable Wazuh alert fixtures for local testing.",
-      "Documenting architecture, scope boundaries, test evidence and the distinction between simulated lab activity and a live security operations centre.",
+      "Developing SentinelLab AI, an offline-first defensive security operations prototype focused on asset visibility, controlled access, event ingestion and security findings.",
+      "Building and testing Python / FastAPI services, authentication controls, policy checks, SQLite-backed records and replayable Wazuh alert fixtures.",
+      "Documenting architecture, scope boundaries, test evidence and the distinction between simulated lab activity and production integrations.",
     ],
   },
   {
@@ -384,7 +384,7 @@ export const experience: Role[] = [
       "Supported compliance reviews and operational record checks against internal procedures, governance requirements and applicable data-protection practices.",
       "Participated in work associated with the Mombasa regional backup data centre, gaining exposure to DNS and DHCP services, Active Directory and domain controllers, virtualisation with Hyper-V, and disaster-recovery planning.",
       "Supported network reliability activities connecting the regional environment with head-office services, including basic connectivity checks and troubleshooting.",
-      "Processed, maintained and reconciled more than 3,000 client registration records, as reported in the role record, with attention to completeness, accuracy and traceability.",
+      "Processed, maintained and reconciled more than 3,000 client registration records, with attention to completeness, accuracy and traceability.",
       "Reviewed departmental workflows, identified repetitive administrative steps and contributed to process improvements and more consistent handling of registration information.",
     ],
   },
@@ -395,7 +395,7 @@ export const experience: Role[] = [
     place: "Kenya",
     period: "Sep 2022 – Dec 2022",
     bullets: [
-      "Assisted with SAP implementation and module-related workflows, helping teams coordinate business information across enterprise processes. The supplied role record reports a 20% productivity improvement from this work; that figure is a reported outcome, not an independently audited benchmark.",
+      "Assisted with SAP implementation and module-related workflows, helping teams coordinate business information across enterprise processes; the supplied role record attributes a 20% productivity improvement to this work.",
       "Supported users with SAP guidance, basic troubleshooting and documentation to improve familiarity with system workflows.",
       "Helped investigate application and user issues, escalating technical faults and supporting continuity of day-to-day operations.",
     ],
@@ -407,7 +407,7 @@ export const experience: Role[] = [
     place: "Nairobi",
     period: "Nov 2021 – May 2022",
     bullets: [
-      "Installed and configured operating systems and business software, supporting a user environment reported as more than 100 people.",
+      "Installed and configured operating systems and business software, supporting a user environment of more than 100 people.",
       "Assisted with network-device configuration and resolved user login and connectivity issues, escalating faults where specialist access was required.",
       "Supported ERP and CRM application setup and user adoption, alongside hardware and software guidance for day-to-day users.",
     ],

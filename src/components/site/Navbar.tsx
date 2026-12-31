@@ -24,12 +24,13 @@ const NAV: NavItem[] = [
   },
   {
     label: "Capabilities",
-    href: "#systems",
+    href: "#capabilities",
     children: [
-      { label: "AI & automation", href: "#systems" },
+      { label: "AI & automation", href: "#capabilities" },
       { label: "Infrastructure", href: "#capabilities" },
       { label: "Enterprise systems", href: "#capabilities" },
       { label: "Across the stack", href: "#stack" },
+      { label: "Systems map", href: "#systems" },
     ],
   },
   { label: "Services", href: "#services" },

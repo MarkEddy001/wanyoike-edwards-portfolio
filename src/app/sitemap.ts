@@ -34,6 +34,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
         languages: languageAlternates("/experience"),
       },
     },
+    {
+      url: `${base}/${code}/services`,
+      changeFrequency: "monthly" as const,
+      priority: 0.8,
+      alternates: {
+        languages: languageAlternates("/services"),
+      },
+    },
   ]);
 
   // Project case studies remain English-only until their content is translated.

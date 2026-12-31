@@ -113,6 +113,18 @@
   .contact-link { @apply flex min-w-0 items-center gap-3 rounded-[3px] border border-line bg-bg px-3 py-3 text-[12px] text-muted transition-colors hover:border-line-strong hover:text-fg; }
   .contact-link svg:last-child { @apply ml-auto shrink-0; }
 }
+.page-transition { animation: page-enter .38s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes page-enter { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.project-card { --spot-x: 50%; --spot-y: 40%; }
+.project-card::before { content: ""; pointer-events: none; position: absolute; inset: 0; border-radius: inherit; background: radial-gradient(420px circle at var(--spot-x) var(--spot-y), color-mix(in srgb, var(--teal) 16%, transparent), transparent 42%); opacity: 0; transition: opacity .25s ease; }
+.project-card:hover::before, .project-card:focus-within::before { opacity: 1; }
+.project-tile { transition: transform .45s cubic-bezier(.2,.7,.2,1), filter .45s ease; }
+.project-card:hover .project-tile { transform: scale(1.025); filter: saturate(1.08); }
+.beyond-icon { transition: transform .35s ease, color .35s ease; }
+.beyond-card:hover .beyond-icon { transform: translateY(-3px) rotate(-6deg); color: var(--teal); }
+.contact-walker { transition: transform .45s cubic-bezier(.2,.7,.2,1); }
+.contact-companion.is-focused .contact-walker { transform: translateX(10px); }
+.contact-companion.has-message .contact-walker { transform: translateX(28px); }
 .reveal { opacity: 0; transform: translateY(14px); transition: opacity .8s cubic-bezier(.2,.7,.2,1), transform .8s cubic-bezier(.2,.7,.2,1); }
 .reveal.is-visible { opacity: 1; transform: none; }
 @keyframes fade-up { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
@@ -139,6 +151,7 @@
 .tile-slate { color: #eef1fa; background: radial-gradient(ellipse at 80% 20%, #65728e 0, transparent 48%), linear-gradient(135deg, #171b27, #30384c 60%, #151923); }
 .tile-light { color: #f7f3e9; background: radial-gradient(ellipse at 80% 20%, #a37a45 0, transparent 48%), linear-gradient(135deg, #28251f, #65513a 60%, #211d18); }
 @media (prefers-reduced-motion: reduce) {
+  .page-transition, .project-tile, .beyond-icon, .contact-walker { animation: none !important; transition: none !important; transform: none !important; }
   .reveal { opacity: 1; transform: none; transition: none; }
   .animate-fade-up, .caret, .pulse-dot, .network-route { animation: none; }
   html { scroll-behavior: auto; }
