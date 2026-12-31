@@ -48,12 +48,11 @@ export default function PortfolioEngineeringVisual({
         </div>
       </div>
 
-      <div className="story-visual-controls" role="tablist" aria-label={label}>
+      <div className="story-visual-controls" role="group" aria-label={label}>
         {layers.map((layer, index) => (
           <button
             type="button"
-            role="tab"
-            aria-selected={active === index}
+            aria-pressed={active === index}
             aria-controls="story-visual-detail"
             className={`story-visual-tab${active === index ? " is-active" : ""}`}
             key={layer.name}
@@ -64,7 +63,7 @@ export default function PortfolioEngineeringVisual({
           </button>
         ))}
       </div>
-      <div className="story-visual-detail" id="story-visual-detail" role="tabpanel">
+      <div className="story-visual-detail" id="story-visual-detail" aria-live="polite">
         <span className="story-visual-detail-dot" />
         <div>
           <strong>{selected?.name}</strong>
