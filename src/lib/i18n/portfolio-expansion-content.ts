@@ -30,6 +30,10 @@ export type PortfolioExpansion = {
 const translations: Record<Locale, PortfolioExpansion> = {
   en: {
     story: {
+      architectureIntro: "Una aplicación conectada: presentación, rutas, contenido estructurado, integraciones y controles de calidad automatizados funcionan como un solo sistema.",
+      technologyLabel: "Tecnologías",
+      architectureIntro: "A connected application: presentation, routing, structured content, service integrations and automated quality checks work as one system.",
+      technologyLabel: "Technology stack",
       metricsTitle: "The work, measured",
       timelineTitle: "From first files to a working portfolio",
       architectureTitle: "How the system is put together",
@@ -92,6 +96,10 @@ const translations: Record<Locale, PortfolioExpansion> = {
       ]
     },
     services: {
+      examplesLabel: "Ejemplos",
+      evidenceLabel: "Evidencia",
+      examplesLabel: "Examples",
+      evidenceLabel: "Evidence",
       evidenceTitle: "Services grounded in practical work",
       processTitle: "A clear delivery process",
       directionsTitle: "Products and research in the wider lab",
@@ -122,6 +130,8 @@ const translations: Record<Locale, PortfolioExpansion> = {
   },
   "zh-CN": {
     story: {
+      architectureIntro: "这是一个相互连接的应用：展示层、路由、结构化内容、服务集成和自动质量检查共同构成一个系统。",
+      technologyLabel: "技术栈",
       metricsTitle: "工程成果数据",
       timelineTitle: "从最初文件到可运行的作品集",
       architectureTitle: "系统架构",
@@ -184,6 +194,8 @@ const translations: Record<Locale, PortfolioExpansion> = {
       ]
     },
     services: {
+      examplesLabel: "示例",
+      evidenceLabel: "项目依据",
       evidenceTitle: "以实际项目为依据的服务",
       processTitle: "清晰的交付流程",
       directionsTitle: "实验室中的产品与研究方向",
@@ -214,6 +226,8 @@ const translations: Record<Locale, PortfolioExpansion> = {
   },
   ja: {
     story: {
+      architectureIntro: "表示、ルーティング、構造化コンテンツ、サービス連携、品質チェックが一体となったアプリケーションです。",
+      technologyLabel: "技術スタック",
       metricsTitle: "成果データ",
       timelineTitle: "最初のファイルから動くポートフォリオまで",
       architectureTitle: "システムの構成",
@@ -276,6 +290,8 @@ const translations: Record<Locale, PortfolioExpansion> = {
       ]
     },
     services: {
+      examplesLabel: "例",
+      evidenceLabel: "実績の根拠",
       evidenceTitle: "実際の作業に基づくサービス",
       processTitle: "明確な提供プロセス",
       directionsTitle: "ラボの製品・研究テーマ",
@@ -306,6 +322,8 @@ const translations: Record<Locale, PortfolioExpansion> = {
   },
   ar: {
     story: {
+      architectureIntro: "تطبيق مترابط تعمل فيه واجهة العرض والتوجيه والمحتوى المنظم وتكامل الخدمات وفحوص الجودة الآلية كنظام واحد.",
+      technologyLabel: "مجموعة التقنيات",
       metricsTitle: "العمل بالأرقام",
       timelineTitle: "من الملفات الأولى إلى محفظة تعمل",
       architectureTitle: "كيف يتكوّن النظام",
@@ -368,6 +386,8 @@ const translations: Record<Locale, PortfolioExpansion> = {
       ]
     },
     services: {
+      examplesLabel: "أمثلة",
+      evidenceLabel: "دليل العمل",
       evidenceTitle: "خدمات تستند إلى عمل عملي",
       processTitle: "عملية تسليم واضحة",
       directionsTitle: "المنتجات والأبحاث في المختبر الأوسع",
@@ -490,6 +510,8 @@ const translations: Record<Locale, PortfolioExpansion> = {
   },
   fr: {
     story: {
+      architectureIntro: "Une application connectée : présentation, routage, contenu structuré, intégrations et contrôles qualité automatisés fonctionnent comme un seul système.",
+      technologyLabel: "Technologies",
       metricsTitle: "Le travail en chiffres",
       timelineTitle: "Des premiers fichiers à un portfolio fonctionnel",
       architectureTitle: "Architecture du système",
@@ -552,6 +574,8 @@ const translations: Record<Locale, PortfolioExpansion> = {
       ]
     },
     services: {
+      examplesLabel: "Exemples",
+      evidenceLabel: "Éléments de preuve",
       evidenceTitle: "Des services fondés sur des réalisations pratiques",
       processTitle: "Un processus de livraison clair",
       directionsTitle: "Produits et recherches du laboratoire",
@@ -582,6 +606,8 @@ const translations: Record<Locale, PortfolioExpansion> = {
   },
   pt: {
     story: {
+      architectureIntro: "Uma aplicação integrada: apresentação, rotas, conteúdo estruturado, integrações e verificações automáticas de qualidade funcionam como um único sistema.",
+      technologyLabel: "Tecnologias",
       metricsTitle: "O trabalho em números",
       timelineTitle: "Dos primeiros ficheiros a um portefólio funcional",
       architectureTitle: "Como o sistema está organizado",
@@ -644,6 +670,8 @@ const translations: Record<Locale, PortfolioExpansion> = {
       ]
     },
     services: {
+      examplesLabel: "Exemplos",
+      evidenceLabel: "Evidência",
       evidenceTitle: "Serviços baseados em trabalho prático",
       processTitle: "Um processo claro de entrega",
       directionsTitle: "Produtos e investigação no laboratório",
@@ -674,6 +702,8 @@ const translations: Record<Locale, PortfolioExpansion> = {
   },
   ko: {
     story: {
+      architectureIntro: "표현, 라우팅, 구조화된 콘텐츠, 서비스 통합과 자동 품질 검사가 하나의 시스템으로 연결된 애플리케이션입니다.",
+      technologyLabel: "기술 스택",
       metricsTitle: "작업 성과",
       timelineTitle: "초기 파일에서 작동하는 포트폴리오까지",
       architectureTitle: "시스템 구성",
@@ -736,6 +766,8 @@ const translations: Record<Locale, PortfolioExpansion> = {
       ]
     },
     services: {
+      examplesLabel: "예시",
+      evidenceLabel: "작업 근거",
       evidenceTitle: "실제 작업에 기반한 서비스",
       processTitle: "명확한 제공 프로세스",
       directionsTitle: "확장 프로젝트 랩의 제품 및 연구",
@@ -766,6 +798,8 @@ const translations: Record<Locale, PortfolioExpansion> = {
   },
   de: {
     story: {
+      architectureIntro: "Eine vernetzte Anwendung: Darstellung, Routing, strukturierte Inhalte, Service-Integrationen und automatische Qualitätsprüfungen bilden ein gemeinsames System.",
+      technologyLabel: "Technologien",
       metricsTitle: "Die Arbeit in Zahlen",
       timelineTitle: "Von den ersten Dateien zum funktionierenden Portfolio",
       architectureTitle: "Aufbau des Systems",
@@ -828,6 +862,8 @@ const translations: Record<Locale, PortfolioExpansion> = {
       ]
     },
     services: {
+      examplesLabel: "Beispiele",
+      evidenceLabel: "Arbeitsnachweis",
       evidenceTitle: "Dienstleistungen auf Basis praktischer Arbeit",
       processTitle: "Ein klarer Lieferprozess",
       directionsTitle: "Produkte und Forschung im erweiterten Labor",
@@ -858,6 +894,8 @@ const translations: Record<Locale, PortfolioExpansion> = {
   },
   hi: {
     story: {
+      architectureIntro: "एक जुड़ा हुआ एप्लिकेशन: presentation, routing, structured content, service integrations और automated quality checks एक सिस्टम के रूप में काम करते हैं।",
+      technologyLabel: "टेक्नोलॉजी स्टैक",
       metricsTitle: "काम के आँकड़े",
       timelineTitle: "पहली फ़ाइलों से काम करने वाले पोर्टफोलियो तक",
       architectureTitle: "सिस्टम की संरचना",
@@ -920,6 +958,8 @@ const translations: Record<Locale, PortfolioExpansion> = {
       ]
     },
     services: {
+      examplesLabel: "उदाहरण",
+      evidenceLabel: "कार्य का प्रमाण",
       evidenceTitle: "व्यावहारिक काम पर आधारित सेवाएँ",
       processTitle: "स्पष्ट delivery process",
       directionsTitle: "विस्तृत लैब में उत्पाद और शोध",
@@ -950,6 +990,8 @@ const translations: Record<Locale, PortfolioExpansion> = {
   },
   it: {
     story: {
+      architectureIntro: "Un’applicazione integrata: presentazione, routing, contenuti strutturati, integrazioni e controlli automatici di qualità lavorano come un unico sistema.",
+      technologyLabel: "Tecnologie",
       metricsTitle: "Il lavoro in numeri",
       timelineTitle: "Dai primi file a un portfolio funzionante",
       architectureTitle: "Come è organizzato il sistema",
@@ -1012,6 +1054,8 @@ const translations: Record<Locale, PortfolioExpansion> = {
       ]
     },
     services: {
+      examplesLabel: "Esempi",
+      evidenceLabel: "Evidenza",
       evidenceTitle: "Servizi basati su lavoro pratico",
       processTitle: "Un processo di consegna chiaro",
       directionsTitle: "Prodotti e ricerca nel laboratorio esteso",
