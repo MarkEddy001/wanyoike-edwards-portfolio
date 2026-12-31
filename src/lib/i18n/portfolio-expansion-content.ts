@@ -5,6 +5,8 @@ export type PortfolioExpansion = {
     metricsTitle: string;
     timelineTitle: string;
     architectureTitle: string;
+    architectureIntro: string;
+    technologyLabel: string;
     engineeringLogTitle: string;
     projectAtlasTitle: string;
     commandTrailTitle: string;
@@ -19,6 +21,8 @@ export type PortfolioExpansion = {
   };
   services: {
     evidenceTitle: string;
+    examplesLabel: string;
+    evidenceLabel: string;
     processTitle: string;
     directionsTitle: string;
     offers: { title: string; description: string; examples: string[]; evidence: string }[];
