@@ -113,6 +113,18 @@ export const projects: Project[] = [
     demo: "https://kenyadata-pro-9wo279.app.builtwithrocket.new",
   },
   {
+    id: "stacy-nails",
+    title: "Stacy Nails — Premium Nail Studio Website & Booking Platform",
+    label: "Independent client project · Business website and booking system",
+    tile: "Stacy Nails",
+    tileVariant: "light",
+    summary: "A premium digital experience for a Nairobi nail-artistry business, combining a responsive visual storefront, service and gallery discovery, appointment requests, customer accounts and an owner-facing operations dashboard.",
+    stack: ["React", "Vite", "JavaScript", "CSS", "Node.js", "Express", "MySQL", "mysql2", "JOSE / JWT", "Paystack integration", "QR code receipts", "Docker"],
+    href: "/projects/stacy-nails",
+    hrefLabel: "View case study",
+    repo: "https://github.com/MarkEddy001/STACY-NAILS_KE",
+  },
+  {
     id: "loopdrive",
     title: "LoopDrive — Electric Efficiency Concept",
     label: "Independent concept · Early exploration",
