@@ -30,7 +30,7 @@ export default async function BuildStoryPage({
 
   const technologies = [
     "Next.js 15.3.7", "React 18.3.1", "TypeScript 5.8.3", "Tailwind CSS 3.4.17",
-    "Bun 1.4.5", "Python 3.14.7", "FastAPI", "SQLite", "Git", "GitHub", "Vercel Preview",
+    "Bun 1.4.5", "Python 3.14.7", "FastAPI", "SQLite", "lucide-react", "Resend", "GitHub Actions", "Git", "GitHub", "Vercel Preview",
   ];
 
   return (
@@ -85,7 +85,7 @@ export default async function BuildStoryPage({
             ))}
           </div>
         </div>
-        <PortfolioEngineeringVisual layers={story.layers} label={story.architectureTitle} architectureTag={story.technologyLabel} systemLabel="WANYOIKE / SYSTEM" />
+        <PortfolioEngineeringVisual layers={story.layers} label={story.architectureTitle} architectureTag={story.architectureTitle} systemLabel="WANYOIKE / SYSTEM" />
       </section>
 
       <section className="mt-16">
