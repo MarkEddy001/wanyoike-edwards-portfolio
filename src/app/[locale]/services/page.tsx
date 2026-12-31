@@ -45,28 +45,28 @@ export default async function ServicesPage({
                 <span className="story-service-mark" aria-hidden="true">↗</span>
               </div>
               <h3 className="mt-5 text-2xl font-semibold">{service.title}</h3>
-              <p className="mt-4 leading-7 text-[#686258]">{service.description}</p>
-              <p className="mt-6 text-xs font-semibold uppercase tracking-[.15em] text-[#827767]">{services.examplesLabel}</p>
-              <ul className="mt-3 space-y-2 text-sm text-[#514b42]">
+              <p className="mt-4 leading-7 text-muted">{service.description}</p>
+              <p className="mt-6 text-xs font-semibold uppercase tracking-[.15em] text-subtle">{services.examplesLabel}</p>
+              <ul className="mt-3 space-y-2 text-sm text-muted">
                 {service.examples.map((example) => <li key={example}>— {example}</li>)}
               </ul>
-              <div className="mt-6 border-t border-[#dedbd4] pt-4">
-                <p className="text-[11px] font-semibold uppercase tracking-[.14em] text-[#827767]">{services.evidenceLabel}</p>
-                <p className="mt-2 text-sm leading-6 text-[#686258]">{service.evidence}</p>
+              <div className="mt-6 border-t border-line pt-4">
+                <p className="text-[11px] font-semibold uppercase tracking-[.14em] text-subtle">{services.evidenceLabel}</p>
+                <p className="mt-2 text-sm leading-6 text-muted">{service.evidence}</p>
               </div>
             </article>
           ))}
         </div>
       </section>
 
-      <section className="mt-16 border-y border-[#dedbd4] py-12">
+      <section className="mt-16 border-y border-line py-12">
         <h2 className="text-2xl font-semibold">{services.processTitle}</h2>
         <div className="mt-7 grid gap-4 sm:grid-cols-2 xl:grid-cols-5">
           {services.process.map((step) => (
             <article className="story-process-card" key={step.title}>
               <span className="story-process-line" aria-hidden="true" />
               <h3 className="mt-5 font-semibold">{step.title}</h3>
-              <p className="mt-3 text-sm leading-6 text-[#686258]">{step.body}</p>
+              <p className="mt-3 text-sm leading-6 text-muted">{step.body}</p>
             </article>
           ))}
         </div>
@@ -80,19 +80,19 @@ export default async function ServicesPage({
               <span className="story-project-index">R&D / {String(index + 1).padStart(2, "0")}</span>
               <span className="story-direction-status">{direction.status}</span>
               <h3 className="mt-5 text-xl font-semibold">{direction.name}</h3>
-              <p className="mt-3 text-sm leading-6 text-[#686258]">{direction.description}</p>
+              <p className="mt-3 text-sm leading-6 text-muted">{direction.description}</p>
             </article>
           ))}
         </div>
       </section>
 
-      <section className="mt-16 border-t border-[#dedbd4] pt-12">
-        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#827767]">{page.collaboration}</p>
+      <section className="mt-16 border-t border-line pt-12">
+        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-subtle">{page.collaboration}</p>
         <h2 className="mt-4 max-w-2xl text-3xl font-semibold">{page.question}</h2>
-        <p className="mt-4 max-w-2xl leading-7 text-[#686258]">{page.invitation}</p>
+        <p className="mt-4 max-w-2xl leading-7 text-muted">{page.invitation}</p>
         <div className="mt-8 flex flex-wrap gap-5 text-sm font-medium">
-          <a className="border border-[#29251f] bg-[#29251f] px-6 py-3 text-white hover:bg-[#494238]" href="mailto:Markeddy254@gmail.com">{page.discuss}</a>
-          <Link className="border border-[#c9c3b9] px-6 py-3 hover:bg-white" href={`/${locale}#work`}>{page.projects}</Link>
+          <a className="border border-line-strong bg-btn-bg px-6 py-3 text-btn-fg hover:opacity-90" href="mailto:Markeddy254@gmail.com">{page.discuss}</a>
+          <Link className="border border-line-strong px-6 py-3 hover:bg-elev-2" href={`/${locale}#work`}>{page.projects}</Link>
         </div>
       </section>
     </PortfolioInteriorLayout>
