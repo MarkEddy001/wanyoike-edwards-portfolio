@@ -7,9 +7,13 @@ type Layer = { name: string; detail: string };
 export default function PortfolioEngineeringVisual({
   layers,
   label,
+  architectureTag,
+  systemLabel,
 }: {
   layers: Layer[];
   label: string;
+  architectureTag: string;
+  systemLabel: string;
 }) {
   const [active, setActive] = useState(0);
   const selected = layers[active] ?? layers[0];
@@ -20,8 +24,8 @@ export default function PortfolioEngineeringVisual({
       <div className="story-visual-orbit story-visual-orbit-one" aria-hidden="true" />
       <div className="story-visual-orbit story-visual-orbit-two" aria-hidden="true" />
       <div className="story-visual-heading">
-        <span className="story-visual-kicker">SYSTEM MAP / 01</span>
-        <span className="story-visual-live"><i /> MODULAR ARCHITECTURE</span>
+        <span className="story-visual-kicker">{label.toLocaleUpperCase()} / 01</span>
+        <span className="story-visual-live"><i /> {architectureTag}</span>
       </div>
 
       <div className="story-visual-stage">
@@ -39,7 +43,7 @@ export default function PortfolioEngineeringVisual({
           ))}
         </div>
         <div className="story-visual-caption">
-          <span>PORTFOLIO SYSTEM</span>
+          <span>{systemLabel}</span>
           <strong>01—05</strong>
         </div>
       </div>
