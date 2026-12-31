@@ -11,6 +11,7 @@ import { AnnouncementBar } from "@/components/site/AnnouncementBar";
 import { Navbar } from "@/components/site/Navbar";
 import { Reveal } from "@/components/site/Reveal";
 import { LogoFlipShowcase } from "@/components/site/LogoFlipShowcase";
+import { NetworkVisual } from "@/components/site/NetworkVisual";
 import { WorldGlobe } from "@/components/site/WorldGlobe";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { useLanguage } from "@/components/i18n/LanguageProvider";
@@ -264,16 +265,23 @@ export default function Home() {
 
       <section className={sectionClass + " pb-16 pt-14 sm:pb-24 sm:pt-24"}>
         <div className="mb-7 flex flex-wrap items-center gap-2">
-          <a href="#contact" className="hero-meta-chip inline-flex items-center gap-2 rounded-full border border-line px-3 py-1.5 font-mono text-[10px] text-muted"><span className="h-1.5 w-1.5 rounded-full bg-teal pulse-dot"/> {layout.heroLocation} <ArrowUpRight size={11}/></a>
+          <a href="#contact" className="hero-meta-chip inline-flex items-center gap-2 rounded-full border border-line px-3 py-1.5 font-mono text-[10px] text-muted"><MapPin size={12} className="text-teal" aria-hidden="true"/><span className="h-1.5 w-1.5 rounded-full bg-teal pulse-dot"/> {layout.heroLocation} <ArrowUpRight size={11}/></a>
           <a href="#contact" className="hero-meta-chip font-mono text-[10px] text-subtle">{layout.heroAvailability} <ArrowUpRight size={10}/></a>
         </div>
-        <p className={mono}>{t("footer.descriptor")}</p>
-        <RotatingName />
-        <p className="mt-6 max-w-[620px] text-[16px] leading-7 text-muted">{t("home.tagline")}</p>
-        <p className="mt-3 max-w-[620px] text-[13px] leading-6 text-muted">{t("identityLead")}</p>
-        <div className="mt-7 flex flex-wrap gap-3">
-          <a href="#work" className="pill-primary">{t("exploreWork")} <ArrowUpRight size={15}/></a>
-          <a href="#contact" className="pill-outline py-2.5">{t("home.startConversation")} <ArrowUpRight size={14}/></a>
+        <div className="grid gap-9 md:grid-cols-[minmax(0,1fr)_minmax(300px,.82fr)] md:items-center xl:gap-12">
+          <div className="min-w-0">
+            <p className={mono}>{t("footer.descriptor")}</p>
+            <RotatingName />
+            <p className="mt-6 max-w-[520px] text-[16px] leading-7 text-muted">{t("home.tagline")}</p>
+            <p className="mt-3 max-w-[520px] text-[13px] leading-6 text-muted">{t("identityLead")}</p>
+            <div className="mt-7 flex flex-wrap gap-3">
+              <a href="#work" className="pill-primary">{t("exploreWork")} <ArrowUpRight size={15}/></a>
+              <a href="#contact" className="pill-outline py-2.5">{t("home.startConversation")} <ArrowUpRight size={14}/></a>
+            </div>
+          </div>
+          <div className="min-w-0 w-full max-w-[420px] justify-self-center md:justify-self-end">
+            <NetworkVisual />
+          </div>
         </div>
         <div className="mt-12 grid grid-cols-2 gap-4 border-t border-line pt-5 sm:grid-cols-4">
           {layout.heroFocus.map((focus,i) => [String(i+1).padStart(2,"0"),focus]).map(([n,t]) => <div key={n} className="flex items-center gap-3"><span className="font-mono text-[10px] text-teal">{n}</span><span className="text-[12px] text-muted">{t}</span></div>)}
