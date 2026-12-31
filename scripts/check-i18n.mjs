@@ -11,6 +11,7 @@ const homeLayout = read("../src/components/i18n/home-layout-content.ts");
 const homeShowcase = read("../src/components/i18n/home-showcase-content.ts");
 const homeControls = read("../src/components/i18n/home-controls-content.ts");
 const experienceContent = read("../src/components/i18n/experience-content.ts");
+const interiorContent = read("../src/lib/i18n/interior-page-content.ts");
 
 function objectEnd(source, open) {
   let depth = 0;
@@ -66,6 +67,7 @@ const homepageModules = [
 ];
 const englishHome = keysOf(localeObject(homeTranslations, "en") ?? "");
 const englishExperience = keysOf(objectAfter(experienceContent, "const en:"));
+const interiorTranslations = objectAfter(interiorContent, "const translations:");
 
 const failures = [];
 for (const locale of languages) {
@@ -86,8 +88,10 @@ for (const locale of languages) {
     const missing = [...english].filter((key) => !translated.has(key));
     return missing.length ? [{ module: name, missing }] : [];
   });
-  if (missingCore.length || missingHome.length || missingHomepage.length || missingExperience.length) {
-    failures.push({ locale, missingCore, missingHome, missingHomepage, missingExperience });
+  const interiorKeys = keysOf(localeObject(interiorTranslations, locale) ?? "");
+  const missingInteriorPages = ["services", "story"].filter((key) => !interiorKeys.has(key));
+  if (missingCore.length || missingHome.length || missingHomepage.length || missingExperience.length || missingInteriorPages.length) {
+    failures.push({ locale, missingCore, missingHome, missingHomepage, missingExperience, missingInteriorPages });
   }
 }
 
@@ -99,4 +103,4 @@ if (failures.length) {
   console.error(JSON.stringify(failures, null, 2));
   process.exit(1);
 }
-console.log("Translation dictionaries are complete: " + languages.length + " locales, " + englishCore.size + " core keys, " + englishHome.size + " shared home keys and " + homepageModules.length + " complete homepage content modules and the experience page.");
+console.log("Translation dictionaries are complete: " + languages.length + " locales, " + englishCore.size + " core keys, " + englishHome.size + " shared home keys and " + homepageModules.length + " complete homepage content modules, the experience page and localized Services / Build Story pages.");
