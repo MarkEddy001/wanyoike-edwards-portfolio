@@ -30,7 +30,6 @@ const NAV: NavItem[] = [
       { label: "Infrastructure", href: "#capabilities" },
       { label: "Enterprise systems", href: "#capabilities" },
       { label: "Across the stack", href: "#stack" },
-      { label: "Systems map", href: "#systems" },
     ],
   },
   { label: "Services", href: "#services" },

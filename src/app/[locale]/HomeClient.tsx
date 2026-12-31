@@ -12,7 +12,6 @@ import { AnnouncementBar } from "@/components/site/AnnouncementBar";
 import { Navbar } from "@/components/site/Navbar";
 import { Reveal } from "@/components/site/Reveal";
 import { LogoFlipShowcase } from "@/components/site/LogoFlipShowcase";
-import { WorldGlobe } from "@/components/site/WorldGlobe";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { useLanguage } from "@/components/i18n/LanguageProvider";
 import { localizeHref } from "@/lib/i18n/locale-path";
@@ -410,13 +409,6 @@ export default function Home() {
       </section>
 
       <LogoFlipShowcase />
-
-      <section id="systems" className="border-y border-line bg-elev/35 py-16 sm:py-20">
-        <div className={sectionClass}>
-          <Reveal><SectionHeading eyebrow="SYSTEMS MAP" title={t("systemsTitle")} description={t("systemsDescription")} /></Reveal>
-          <WorldGlobe />
-        </div>
-      </section>
 
       <section className="border-y border-line bg-elev/45 py-16 sm:py-20">
         <div className={sectionClass}>
