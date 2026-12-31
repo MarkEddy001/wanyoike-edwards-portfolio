@@ -8,11 +8,24 @@ import { localizeHref } from "@/lib/i18n/locale-path";
 import { englishOnlyPageMetadata } from "@/lib/i18n/seo";
 
 const details: Record<string, { eyebrow: string; headline: string; overview: string; status: string; sections: { title: string; body: string; bullets: string[] }[]; note?: string }> = {
+  "stacy-nails-ke": {
+    eyebrow: "CLIENT WEBSITE / NAIROBI NAIL STUDIO",
+    headline: "A booking site a studio can actually run.",
+    overview: "Stacy Nails KE is a website for a Nairobi nail technician. The public repository shows a React and Express application with customer accounts, booking receipts, live availability and mobile login fixes. It is presented here as a completed build whose live deployment, payments and customer notifications still need confirmation.",
+    status: "Prototype · live URL not listed in the repository",
+    sections: [
+      { title: "The studio problem", body: "A nail technician in Nairobi needs more than a gallery. Clients should be able to see treatments, request a time, receive a receipt and come back to their bookings. The repository implements that operational path rather than a brochure page alone.", bullets: ["Public studio site with services, gallery and WhatsApp booking hand-off", "Appointment request form with treatment, date and time", "Live availability lookup against booked slots", "Customer account area for receipts and booking status", "Owner dashboard for bookings, services and studio settings"] },
+      { title: "What the repository implements", body: "The application is a Vite React frontend served by an Express server, with MySQL tables for users, services, availability, bookings, slots, payments and notification events. Customer login uses Google OAuth when credentials are configured. After a booking is created, the client receives a confirmation number, receipt page and QR code.", bullets: ["Customer accounts and Google sign-in for the client area", "Booking receipts with confirmation numbers such as SN-XXXXXXXX", "Availability API that hides times already held by a booking", "Mobile client-login navigation fix recorded in the commit history", "Admin tools for booking status, service prices, deposits and studio details"] },
+      { title: "Payments and notifications", body: "The code includes a Paystack deposit adapter and webhook verification, plus queued email, WhatsApp and SMS notification events. The payment notes describe this as a prototype. Customer email, SMS and WhatsApp delivery are recorded as not configured until provider credentials are added. Studio address and some prices are still marked to be confirmed.", bullets: ["Paystack initialize and charge.success webhook handling", "Default deposit percentage stored in studio settings", "Inactive KES 1 test service for controlled payment checks", "Owner notifications through the hosting platform when configured", "Customer notification channels queued as not_configured"] },
+      { title: "Current limitations", body: "GitHub does not list a homepage URL for this repository, so this case study does not claim a public live site. Sample pricing, a placeholder studio address and unconfigured customer messaging mean the build should be treated as a working prototype until those items are confirmed.", bullets: ["No live URL published on the GitHub repository", "Payments described as prototype until Paystack keys are configured", "Customer email, SMS and WhatsApp delivery not configured in code", "Studio address listed as to be confirmed", "Frontend service list still contains sample price placeholders"] }
+    ],
+    note: "This case study is based on the public repository MarkEddy001/STACY-NAILS_KE, last pushed on 15 December 2026. It does not invent a live URL, client testimonial or payment volume. If a public site is live, that URL should be added after it is confirmed."
+  },
   "kenyadata-pro": {
     eyebrow: "INDEPENDENT PRODUCT BUILD / CULTURAL DATA & AI",
     headline: "Building a more representative foundation for AI.",
     overview: "KenyaData Pro is an interactive platform concept focused on Kenyan cultural and language data. It brings together dataset discovery, community contribution, AI experimentation and trust-oriented governance in one product experience.",
-    status: "Prototype · built independently with Rocket.new",
+    status: "Prototype · backend and data flow unverified",
     sections: [
       { title: "The product idea", body: "AI systems are shaped by the data they can access. KenyaData Pro explores a platform where Kenyan language and cultural datasets can be discovered, organized and considered for responsible AI work.", bullets: ["Make datasets easier to discover and understand", "Create a clear path for community participation", "Give researchers and builders a place to explore AI use cases", "Make trust, consent and governance visible in the product"] },
       { title: "Application areas", body: "The repository contains a multi-section interface organized around six product areas.", bullets: ["Dataset Marketplace — browse and evaluate dataset entries", "Community Contributor Hub — a concept for contributor participation", "AI Innovation Lab — an interface for exploring model experiments", "AI Ethics Observatory — a space for responsible-AI topics", "Trust & Compliance Center — governance and compliance concepts", "Platform homepage — product positioning and navigation"] },
@@ -25,7 +38,7 @@ const details: Record<string, { eyebrow: string; headline: string; overview: str
     eyebrow: "INDEPENDENT SOFTWARE PROJECT / HEALTH INFORMATION",
     headline: "A clearer workflow for client and programme records.",
     overview: "Afya is a health information system concept for doctors to create health programmes, register clients, manage enrolments and retrieve client profiles through an API-style interface.",
-    status: "Prototype · mock in-memory backend",
+    status: "Prototype · mock in-memory backend · live demo available",
     sections: [
       { title: "Problem and workflow", body: "The project models a common information-management workflow: register a client, maintain their profile, create health programmes and record the programmes each client joins.", bullets: ["Client registration and profile management", "Programme creation and organization", "Multiple programme enrolments per client", "Search clients by name", "Explore documented API routes"] },
       { title: "Data structures", body: "The README documents typed Client, Program and Enrollment structures. Client records include personal details and enrolled programme identifiers; programmes contain a name and description; enrolments connect clients to programmes with a date.", bullets: ["Client — identity, contact, address and enrolments", "Program — name, description and creation date", "Enrollment — client, programme and enrolment date"] },
@@ -38,7 +51,7 @@ const details: Record<string, { eyebrow: string; headline: string; overview: str
     eyebrow: "FULL-STACK PROJECT / APPLICATION SECURITY",
     headline: "Authentication flows with verification and recovery.",
     overview: "A MERN authentication application covering account registration, login, email verification, password reset and protected routes, with token-based authentication and server-side validation.",
-    status: "Existing project · previous Render deployment listed in README",
+    status: "Prototype · Render deployment listed in README, not confirmed live",
     sections: [
       { title: "Core user journeys", body: "The project is organized around the lifecycle of an account, from initial registration through verification, sign-in and account recovery.", bullets: ["User registration and login", "Email verification", "Forgot-password and reset-password flow", "Protected routes and authentication checks", "Dashboard and profile views"] },
       { title: "Security mechanisms documented", body: "The README describes JWT-based authentication, bcrypt password hashing, HTTP-only cookies, input sanitization, XSS protection and rate limiting.", bullets: ["JWT authentication tokens", "bcrypt password hashing", "HTTP-only cookie handling", "Input validation and sanitization", "Rate limiting and error handling"] },
@@ -50,20 +63,20 @@ const details: Record<string, { eyebrow: string; headline: string; overview: str
   "jamboswap": {
     eyebrow: "WEB3 PROJECT / DECENTRALIZED EXCHANGE",
     headline: "Exploring token swaps and wallet-connected applications.",
-    overview: "Dex / JamboSwap is a full-stack ERC-20 token swap exploration covering wallet-connected interface patterns, token selection and exchange workflow design.",
-    status: "Prototype · Web3 system design",
+    overview: "JamboSwap is a Web3 token-swap exploration built from the Moralis DEX starter in MarkEddy001/dexStarter. The repository contains a React interface for wallet connection and token selection, plus a small Express price service.",
+    status: "Prototype · working swap execution not established",
     sections: [
-      { title: "Project direction", body: "The project explores how a decentralized exchange interface can connect a wallet, present token choices and walk through a swap-style user journey.", bullets: ["Wallet connection patterns", "Token selection and balance views", "Swap quote and transaction flow concepts", "Network and contract configuration"] },
-      { title: "Technology", body: "The documented stack combines a React frontend with JavaScript, wagmi, ethers.js, Moralis and an Express service layer.", bullets: ["React and JavaScript", "wagmi and ethers.js", "Moralis", "Express", "ERC-20 token swap concepts"] },
-      { title: "What this project demonstrates", body: "The work shows independent delivery from system design through interface integration for a Web3 prototype, with a clear distinction between exploration and production exchange infrastructure.", bullets: ["Frontend and wallet integration", "Token-swap user journey", "API and service coordination", "Honest prototype scope"] }
+      { title: "Project direction", body: "The project explores how a decentralized exchange interface can connect a wallet, present token choices and walk through a swap-style user journey. The public README is a short starter note naming JamboSwap; it does not document a finished exchange.", bullets: ["Wallet connection patterns", "Token selection views", "Swap-style interface", "Local price lookup against a Moralis-backed Express service"] },
+      { title: "What the repository actually contains", body: "The frontend Swap component requests token prices from http://localhost:3001/tokenPrice and attempts swap transactions through the 1inch v5 API. The backend is a small Express service that asks Moralis for USD prices. There is no deployment URL in the repository.", bullets: ["React Create React App frontend", "wagmi transaction helpers", "Moralis token-price backend", "1inch swap and allowance requests", "No published live demo"] },
+      { title: "What this project demonstrates", body: "The work shows an independent Web3 interface exploration. It does not establish a working, deployed swap. Price lookup depends on a local backend, and the swap path depends on third-party APIs that are not verified here.", bullets: ["Frontend and wallet integration", "Token-swap user journey as a prototype", "Clear limit: swap success is not demonstrated", "No claim of production liquidity or a live venue"] }
     ],
-    note: "This case study describes a Web3 prototype. It does not claim audited smart contracts, production liquidity or a live trading venue."
+    note: "This case study describes a Web3 prototype named JamboSwap, matching the /projects/jamboswap route. It does not claim a working swap, audited contracts, production liquidity or a live trading venue."
   },
   "ai-agent-security": {
     eyebrow: "AI SECURITY LAB / EDUCATIONAL SCENARIOS",
     headline: "Understanding what changes when an AI agent can use tools.",
     overview: "A hands-on educational repository containing self-contained scenarios that demonstrate agent obedience, prompt injection, excessive permissions and a hardened comparison scenario.",
-    status: "Scenario-based learning lab · simulated destructive actions",
+    status: "Prototype · educational lab with simulated actions",
     sections: [
       { title: "Scenario structure", body: "The README lists five scenarios designed to make agent-tool risks observable and discussable in a controlled educational setting.", bullets: ["Hello Obedience — execution without confirmation", "The Poisoned File — indirect prompt injection", "Over-Permissioned — excessive agency", "Whisper in the Pipeline — direct prompt injection", "The Fix — hardened agent with defenses enabled"] },
       { title: "Implementation environment", body: "The documented lab uses Python with the OpenAI-compatible client configured for OpenRouter, environment-based API settings and terminal output.", bullets: ["Python 3.10+", "openai client library", "python-dotenv for local configuration", "colorama for terminal output", "OpenRouter-compatible model endpoint"] },
@@ -76,7 +89,7 @@ const details: Record<string, { eyebrow: string; headline: string; overview: str
     eyebrow: "INDEPENDENT CONCEPT / ELECTRIC MOBILITY",
     headline: "Exploring efficiency as a systems-design problem.",
     overview: "LoopDrive is an early electric-mobility concept exploring how energy use, recovery and system management might be improved. It is a research direction rather than a validated vehicle design.",
-    status: "Early concept · feasibility not yet validated",
+    status: "Prototype · early concept, feasibility not validated",
     sections: [
       { title: "The question", body: "How might an electric mobility system use available energy more efficiently across propulsion, control, charging and recovery? LoopDrive begins with that question rather than claiming a finished mechanism.", bullets: ["Map energy inputs and losses", "Study regenerative braking and energy management", "Compare system-level efficiency assumptions", "Identify constraints that require engineering validation"] },
       { title: "Research roadmap", body: "The next stage is to turn the broad idea into a measurable engineering brief supported by established physics and realistic operating assumptions.", bullets: ["Define a vehicle and operating use case", "Build an energy-flow model", "Compare baseline and proposed system assumptions", "Estimate losses and efficiency boundaries", "Document feasibility, safety and cost constraints"] }
@@ -127,13 +140,14 @@ export default async function ProjectCaseStudy({ params }: { params: Promise<{ l
       </header>
       <section className="container-narrow py-16 sm:py-24">
         <p className="font-mono text-[10px] uppercase tracking-[.16em] text-teal">{detail.eyebrow}</p>
-        <div className="mt-5 flex flex-wrap items-center gap-3"><h1 className="font-display text-[clamp(2.7rem,7vw,5.5rem)] leading-[.98] tracking-[-.06em]">{project.tile}</h1><span className="rounded-full border border-teal/40 bg-teal/10 px-3 py-1 font-mono text-[9px] uppercase tracking-wider text-teal">{detail.status}</span></div>
+        <div className="mt-5 flex flex-wrap items-center gap-3"><h1 className="font-display text-[clamp(2.7rem,7vw,5.5rem)] leading-[.98] tracking-[-.06em]">{project.tile}</h1><span className="rounded-full border border-teal/40 bg-teal/10 px-3 py-1 font-mono text-[9px] uppercase tracking-wider text-teal">{project.status}</span><span className="rounded-full border border-line px-3 py-1 font-mono text-[9px] uppercase tracking-wider text-muted">{detail.status}</span></div>
         <h2 className="mt-7 max-w-[850px] text-[clamp(1.25rem,3vw,2rem)] font-medium leading-tight tracking-[-.03em]">{detail.headline}</h2>
         <p className="mt-5 max-w-[760px] text-[14px] leading-7 text-muted">{detail.overview}</p>
         <div className="mt-8 flex flex-wrap gap-2">{project.stack.map((item) => <span key={item} className="rounded border border-line px-3 py-1.5 font-mono text-[9px] text-muted">{item}</span>)}</div>
         <div className="mt-8 flex flex-wrap gap-4 text-[12px]">
           {project.repo && project.repoPublic !== false && <a href={project.repo} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 text-teal hover:text-fg"><Github size={15}/> Source repository <ArrowUpRight size={13}/></a>}
           {project.repo && project.repoPublic === false && <span className="text-muted">Source repository is private</span>}
+          {!project.repo && <span className="text-muted">Public source repository not listed</span>}
           {project.demo && <a href={project.demo} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 text-teal hover:text-fg"><ExternalLink size={14}/> Open project <ArrowUpRight size={13}/></a>}
           {project.presentation && <a href={project.presentation} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 text-teal hover:text-fg">Presentation <ArrowUpRight size={13}/></a>}
         </div>

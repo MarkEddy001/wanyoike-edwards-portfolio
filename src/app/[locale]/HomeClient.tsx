@@ -270,9 +270,9 @@ export default function Home() {
         <p className={mono}>{t("footer.descriptor")}</p>
         <RotatingName />
         <p className="mt-6 max-w-[620px] text-[16px] leading-7 text-muted">{t("home.tagline")}</p>
-        <p className="mt-3 max-w-[620px] text-[13px] leading-6 text-muted">Software Engineer and ICT Systems Professional helping employers, organizations and businesses build reliable software, AI-enabled workflows and dependable digital systems.</p>
+        <p className="mt-3 max-w-[620px] text-[13px] leading-6 text-muted">{t("identityLead")}</p>
         <div className="mt-7 flex flex-wrap gap-3">
-          <a href="#work" className="pill-primary">Explore my work <ArrowUpRight size={15}/></a>
+          <a href="#work" className="pill-primary">{t("exploreWork")} <ArrowUpRight size={15}/></a>
           <a href="#contact" className="pill-outline py-2.5">{t("home.startConversation")} <ArrowUpRight size={14}/></a>
         </div>
         <div className="mt-12 grid grid-cols-2 gap-4 border-t border-line pt-5 sm:grid-cols-4">
@@ -282,7 +282,7 @@ export default function Home() {
 
       <section id="systems" className="border-y border-line bg-elev/35 py-16 sm:py-20">
         <div className={sectionClass}>
-          <Reveal><SectionHeading eyebrow={layout.eyebrows[0]} title="Interactive technology systems map" description="Rotate the globe, zoom into any region and select a discipline to explore capabilities, applications and related projects." /></Reveal>
+          <Reveal><SectionHeading eyebrow={layout.eyebrows[0]} title={t("systemsTitle")} description={t("systemsDescription")} /></Reveal>
           <WorldGlobe />
         </div>
       </section>
@@ -294,8 +294,8 @@ export default function Home() {
           <Reveal>
             <SectionHeading
               eyebrow={layout.eyebrows[1]}
-              title="Build technology that makes people and organizations more capable."
-              description="The direction behind my work: practical engineering, responsible use of technology and systems that create lasting value."
+              title={t("directionTitle")}
+              description={t("directionDescription")}
             />
           </Reveal>
           <div className="grid gap-3 sm:grid-cols-2">
@@ -315,8 +315,8 @@ export default function Home() {
           <Reveal>
             <SectionHeading
               eyebrow={layout.eyebrows[2]}
-              title="Practical technology for the work that matters."
-              description="Six service pillars covering AI, software, infrastructure, security, enterprise systems and data. Each offering is structured so it can later link to a dedicated AI-as-a-Service company site."
+              title={t("servicesTitle")}
+              description={t("servicesDescription")}
             />
           </Reveal>
           <div id="capabilities" className="mb-8 divide-y divide-line border-y border-line">
@@ -337,12 +337,12 @@ export default function Home() {
                 <div className="mt-5 flex flex-wrap gap-1.5">
                   {service.tags.map((tag) => <span key={tag} className="rounded-[3px] border border-line px-2 py-1 font-mono text-[9px] text-muted">{tag}</span>)}
                 </div>
-                <a href="#contact" className="mt-4 inline-flex items-center gap-1 text-[11px] text-teal hover:text-fg">Discuss this service <ArrowUpRight size={12}/></a>
+                <a href="#contact" className="mt-4 inline-flex items-center gap-1 text-[11px] text-teal hover:text-fg">{t("discussService")} <ArrowUpRight size={12}/></a>
               </article>
             </Reveal>)}
           </div>
           <div className="mt-7">
-            <a href="#contact" className="pill-primary">Discuss a project <ArrowUpRight size={14}/></a>
+            <a href="#contact" className="pill-primary">{t("home.startConversation")} <ArrowUpRight size={14}/></a>
           </div>
         </div>
       </section>
@@ -359,7 +359,7 @@ export default function Home() {
               </article>
             </Reveal>)}
           </div>
-          <div className="mb-6 flex items-end justify-between gap-4"><div><span className={mono}>{t("methodEyebrow")}</span><h2 className="mt-2 font-display text-[clamp(1.6rem,4vw,2.4rem)] leading-tight tracking-[-.04em]">A working view of the process.</h2></div><span className="hidden font-mono text-[10px] text-muted sm:block">{layout.processFigure}</span></div>
+          <div className="mb-6 flex items-end justify-between gap-4"><div><span className={mono}>{t("methodEyebrow")}</span><h2 className="mt-2 font-display text-[clamp(1.6rem,4vw,2.4rem)] leading-tight tracking-[-.04em]">{t("processViewTitle")}</h2></div><span className="hidden font-mono text-[10px] text-muted sm:block">{layout.processFigure}</span></div>
           <AgentPreview />
         </div>
       </section>
@@ -376,13 +376,13 @@ export default function Home() {
                 </div>
               </div>
               <div className="py-1">
-                <div className={mono}>{projectLabel}</div><h3 className="mt-2 text-[17px] font-semibold tracking-tight">{project.title}</h3><p className="mt-2 text-[13px] leading-6 text-muted">{projectSummary}</p>
+                <div className="flex flex-wrap items-center gap-2"><span className="rounded-full border border-teal/40 bg-teal/10 px-2.5 py-1 font-mono text-[9px] uppercase tracking-wider text-teal">{project.status === "Deployed" ? t("statusDeployed") : project.status === "In development" ? t("statusInDevelopment") : t("statusPrototype")}</span><span className={mono}>{projectLabel}</span></div><h3 className="mt-2 text-[17px] font-semibold tracking-tight">{project.title}</h3><p className="mt-2 text-[13px] leading-6 text-muted">{projectSummary}</p>
                 <div className="mt-4 flex flex-wrap gap-1.5">{project.stack.map((tech) => <span key={tech} className="rounded-[3px] border border-line px-2 py-1 font-mono text-[9px] text-muted">{tech}</span>)}</div>
                 <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2">
                   {project.href && <a className="link-accent text-[12px]" href={localizeHref(locale, project.href)} target={project.href.startsWith("/") ? undefined : "_blank"} rel={project.href.startsWith("/") ? undefined : "noreferrer"}>{project.hrefLabel || t("actionOpenProject")} <ArrowUpRight size={13}/></a>}
                   {project.demo && <a className="link-accent text-[12px]" href={project.demo} target="_blank" rel="noreferrer">{t("actionLiveDemo")} <ArrowUpRight size={13}/></a>}
                   {project.repo && project.repoPublic !== false && <a className="link-accent text-[12px]" href={project.repo} target="_blank" rel="noreferrer"><Github size={13}/> {t("actionSourceCode")} <ArrowUpRight size={13}/></a>}
-                  {project.repo && project.repoPublic === false && <span className="text-[12px] text-muted">Source repository is private</span>}
+                  {project.repo && project.repoPublic === false && <span className="text-[12px] text-muted">{t("privateRepoNote")}</span>}
                   {project.presentation && <a className="link-accent text-[12px]" href={project.presentation} target="_blank" rel="noreferrer">{t("actionPresentation")} <ArrowUpRight size={13}/></a>}
                   {project.video && <a className="link-accent text-[12px]" href={project.video} target="_blank" rel="noreferrer">{t("actionDemoVideo")} <ArrowUpRight size={13}/></a>}
                 </div>

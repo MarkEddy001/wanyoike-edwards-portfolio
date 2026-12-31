@@ -9,7 +9,7 @@ type PageProps = {
 
 const title = "SentinelLab AI — Defensive Security Project";
 const description =
-  "An offline-first defensive security operations prototype exploring asset visibility, agent authentication, policy-controlled actions and structured security events.";
+  "An offline defensive security-operations prototype exploring asset visibility, agent authentication, policy-controlled actions, structured security events and replayable Wazuh alert fixtures.";
 
 export async function generateMetadata({
   params,

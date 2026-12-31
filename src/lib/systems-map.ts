@@ -31,8 +31,8 @@ export const disciplines: Discipline[] = [
     capabilities: ["Full-stack applications", "API design", "Testing and documentation", "Maintainable architecture"],
     applications: ["Business web apps", "Internal tools", "Service interfaces", "Product prototypes"],
     projects: [
+      { label: "Stacy Nails KE", href: "/projects/stacy-nails-ke" },
       { label: "Afya Health Information", href: "/projects/afya" },
-      { label: "Secure Authentication", href: "/projects/secure-authentication" },
     ],
   },
   {
@@ -92,7 +92,7 @@ export const disciplines: Discipline[] = [
     applications: ["Account security", "Lab security operations", "Compliance support", "Hardening reviews"],
     projects: [
       { label: "SentinelLab AI", href: "/projects/sentinellab-ai" },
-      { label: "Secure Authentication", href: "/projects/secure-authentication" },
+      { label: "AI Agent Security", href: "/projects/ai-agent-security" },
     ],
   },
   {

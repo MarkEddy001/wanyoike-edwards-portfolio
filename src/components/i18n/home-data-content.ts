@@ -14,21 +14,22 @@ type HomeDataCopy = {
 
 const en: HomeDataCopy = {
   projects: {
-    sentinellab: ["Independent build · In development", "An offline-first defensive security operations prototype for asset inventory, policy-controlled agent access, event ingestion, findings and replayable Wazuh alert data."],
-    afya: ["Apr 2025 – May 2025", "An end-to-end platform for healthcare providers to register clients, manage program enrollment and track records, with an API layer that exposes client profiles to external systems."],
-    auth: ["Full-stack · Security · LLM", "Production-style registration, login and password reset on industry-standard security practices, plus an LLM-powered assistant that explains the API endpoints to developers."],
-    dex: ["Web3 · System design", "A full-stack ERC-20 token swap application, delivered independently from system design and API integration through to a deployed working prototype."],
-    "agent-security": ["Independent security research · Scenario-based prototype", "A scenario-based exploration of risks that emerge when language-model agents can use tools, with examples covering prompt injection, excessive permissions and defensive controls."],
-    kenyadata: ["Independent build · Prototype", "A Kenyan cultural-data platform concept exploring dataset discovery, community contribution, AI experimentation and responsible data governance through an interactive multi-section application."],
+    "stacy-nails": ["Client website · Booking, accounts and receipts", "A booking website for a Nairobi nail technician, with customer accounts, booking receipts, live availability and mobile login fixes. Payments, customer notifications and a public live URL are not confirmed from the repository."],
+    sentinellab: ["Independent build · Offline lab prototype", "An offline defensive security-operations prototype for asset inventory, agent authentication, policy-controlled actions, event ingestion, findings, audit trails and replayable Wazuh alert fixtures."],
+    afya: ["Apr 2025 – May 2025 · Mock in-memory backend", "A clinic workflow prototype for registering clients, managing programme enrolment and tracking records, with a documented API surface. The live demo uses a simulated in-memory backend, so records reset on refresh."],
+    auth: ["Full-stack · JWT, verification and recovery", "A MERN authentication application covering registration, login, email verification, password reset and protected routes. The README lists a Render demo; that hosted URL is not confirmed live."],
+    dex: ["Web3 · Wallet UI and swap exploration", "A Moralis DEX starter explored as JamboSwap: wallet connection, token selection and a swap-style interface. Working end-to-end swap execution is not established from the repository."],
+    "agent-security": ["Independent security research · Scenario lab", "A scenario-based exploration of risks that emerge when language-model agents can use tools, with examples covering prompt injection, excessive permissions and defensive controls."],
+    kenyadata: ["Independent build · Frontend prototype", "A Kenyan cultural-data platform concept exploring dataset discovery, community contribution, AI experimentation and responsible data governance. Backend and data flow are unverified; the source repository is private."],
     loopdrive: ["Independent concept · Early exploration", "An early concept exploring how electric mobility systems might improve energy efficiency through smarter use, recovery and management of available energy. The engineering model and feasibility remain to be researched and validated."]
   },
   capabilities: [
-    ["AI & automation engineering", "Prompt engineering, LLM API integration, RAG pipelines and AI agents. Workflow automation with Zapier and Make, built on process and systems thinking that turns operational pain points into working software."],
-    ["Full-stack software", "Python and JavaScript/TypeScript across FastAPI, Flask, Node.js, React, MERN, Streamlit and Gradio. SQL databases, Git and CI/CD, Docker, and cloud deployment on AWS and Vercel."],
+    ["AI & automation engineering", "I map a real workflow first, then add LLM APIs, prompt design and Zapier or Make automations where they save time without removing human review. The aim is supervised assistance for intake, documents and reporting, not unsupervised agents."],
+    ["Full-stack software", "I build websites and internal tools in Python and JavaScript/TypeScript across FastAPI, Node.js, React and MERN, with SQL or MySQL records, Git, Docker and deployment on Vercel or similar hosts."],
     ["Infrastructure & disaster recovery", "Switch and router configuration, DHCP/DNS, Active Directory and domain controllers, Hyper-V and Kubernetes, with hands-on exposure from NSSF's Mombasa regional backup data centre project."],
     ["Enterprise systems", "SAP implementation and module integration, ERP/CRM rollouts, REST APIs and Postman, enterprise application support, data validation and reconciliation across high-volume records."],
-    ["Security & compliance", "Cybersecurity fundamentals (Cisco), threat assessment and network configuration updates (Mastercard programme), and compliance reviews against governance, data-protection and regulatory frameworks."],
-    ["End-user support & training", "Hardware, operating system and software installation for 100+ users. Troubleshooting login and connectivity issues, training staff on new systems, and writing the documentation that keeps them self-sufficient."]
+    ["Security & compliance", "Defensive work: authentication, access control, Cisco cybersecurity fundamentals, and website or application security checks that stay inside authorised scope. I also support compliance reviews against governance and data-protection practice."],
+    ["End-user support & training", "Hardware, operating system and software installation in a 100+ user environment. Troubleshooting login and connectivity issues, training staff on new systems, and writing the documentation that keeps them self-sufficient."]
   ],
   impact: [
     ["Client registrations", "Managed & reconciled"], ["Users kept operational", "End-user computing"], ["Team productivity", "SAP module integration"],
@@ -40,7 +41,7 @@ const en: HomeDataCopy = {
     nssf: ["IT Support Technician & Compliance Officer", "NSSF"], freelance: ["Freelance & Independent Technology Projects", "Independent projects"]
   },
   experience: {
-    freelance: ["Freelance & Independent Technology Projects", "Developing SentinelLab AI, an offline-first defensive security operations prototype focused on asset visibility, controlled access, event ingestion and security findings."],
+    freelance: ["Freelance & Independent Technology Projects", "Built SentinelLab AI as an offline defensive security-operations prototype focused on asset visibility, controlled access, event ingestion and security findings."],
     nssf: ["IT Support Technician & Compliance Officer", "Supported compliance reviews and operational record checks against internal procedures, governance requirements and applicable data-protection practices."],
     pjd: ["ICT / SAP Assistant", "Assisted with SAP implementation and module-related workflows, helping teams coordinate business information across enterprise processes; the supplied role record attributes a 20% productivity improvement to this work."],
     cmc: ["IT Support Technician", "Installed and configured operating systems and business software, supporting a user environment of more than 100 people."]
@@ -59,12 +60,13 @@ const en: HomeDataCopy = {
 const translations: Partial<Record<Locale, HomeDataCopy>> = {
   "zh-CN": {
     projects: {
-      sentinellab: ["独立开发 · 开发中", "一款离线优先的防御性安全运营原型，涵盖资产清单、受策略控制的代理访问、事件接收、安全发现以及可重放的 Wazuh 告警数据。"],
-      afya: ["2025年4月 – 2025年5月", "面向医疗服务提供者的端到端平台，可登记客户、管理项目注册并跟踪记录，并通过 API 向外部系统提供客户资料。"],
-      auth: ["全栈 · 安全 · LLM", "采用行业标准安全实践实现注册、登录和密码重置，并提供由 LLM 驱动的助手，向开发者解释 API 端点。"],
-      dex: ["Web3 · 系统设计", "独立完成的全栈 ERC-20 代币兑换应用，涵盖系统设计、API 集成和部署后的可运行原型。"],
+      "stacy-nails": ["客户网站 · 预约、账户与回执", "为内罗毕美甲师打造的预约网站，包含客户账户、预约回执、实时可用时段和移动端登录修复。仓库尚未确认支付、客户通知和公开上线地址。"],
+      sentinellab: ["独立开发 · 离线实验室原型", "一款离线防御性安全运营原型，涵盖资产清单、代理认证、受策略控制的操作、事件接收、安全发现、审计记录以及可重放的 Wazuh 告警样本。"],
+      afya: ["2025年4月 – 2025年5月 · 模拟内存后端", "面向诊所流程的原型，可登记客户、管理项目注册并跟踪记录。在线演示使用模拟内存后端，刷新后记录会重置。"],
+      auth: ["全栈 · JWT、验证与找回", "涵盖注册、登录、邮箱验证、密码重置和受保护路由的 MERN 认证应用。README 列出了 Render 演示地址，但该托管地址尚未确认在线。"],
+      dex: ["Web3 · 钱包界面与兑换探索", "基于 Moralis DEX 入门项目探索的 JamboSwap：钱包连接、代币选择和兑换式界面。仓库未能证明端到端兑换已可运行。"],
       "agent-security": ["独立安全研究 · 场景原型", "通过场景案例探索语言模型代理使用工具时产生的风险，包括提示注入、权限过度授予和防御性控制。"],
-      kenyadata: ["独立开发 · 原型", "肯尼亚文化数据平台概念，通过多模块交互式应用探索数据集发现、社区贡献、AI 实验和负责任的数据治理。"],
+      kenyadata: ["独立开发 · 前端原型", "肯尼亚文化数据平台概念，探索数据集发现、社区贡献、AI 实验和负责任的数据治理。后端与数据流尚未核实；源码仓库为私有。"],
       loopdrive: ["独立概念 · 初步探索", "探索电动出行系统如何通过更智能地使用、回收和管理可用能源来提高能效。工程模型和可行性仍需研究与验证。"]
     },
     capabilities: [
@@ -84,12 +86,13 @@ const translations: Partial<Record<Locale, HomeDataCopy>> = {
   },
   ja: {
     projects: {
-      sentinellab:["独立開発 · 開発中","資産インベントリ、ポリシーで制御されたエージェントアクセス、イベント取り込み、検出事項、再生可能な Wazuh アラートデータを扱う、オフライン優先の防御的セキュリティ運用プロトタイプ。"],
-      afya:["2025年4月 – 2025年5月","医療提供者が利用者を登録し、プログラムへの参加や記録を管理できるエンドツーエンドのプラットフォーム。API を通じて外部システムに利用者プロフィールを公開します。"],
-      auth:["フルスタック · セキュリティ · LLM","業界標準のセキュリティ手法に基づく登録、ログイン、パスワード再設定と、開発者に API エンドポイントを説明する LLM アシスタントを実装。"],
-      dex:["Web3 · システム設計","システム設計と API 統合から、デプロイ済みの動作するプロトタイプまで独立して開発したフルスタック ERC-20 トークンスワップアプリ。"],
+      "stacy-nails":["クライアント向けサイト · 予約、アカウント、領収","ナイロビのネイル技術者向け予約サイト。顧客アカウント、予約領収、空き状況のリアルタイム表示、モバイルログイン修正を含みます。決済、顧客通知、公開URLはリポジトリから確認できていません。"],
+      sentinellab:["独立開発 · オフラインラボのプロトタイプ","資産インベントリ、エージェント認証、ポリシー制御された操作、イベント取り込み、検出事項、監査記録、再生可能な Wazuh アラート標本を扱うオフラインの防御的セキュリティ運用プロトタイプ。"],
+      afya:["2025年4月 – 2025年5月 · 模擬インメモリバックエンド","利用者登録、プログラム参加、記録管理を扱うクリニック業務のプロトタイプ。ライブデモは模擬のインメモリバックエンドを使うため、再読み込みで記録がリセットされます。"],
+      auth:["フルスタック · JWT、確認、再設定","登録、ログイン、メール確認、パスワード再設定、保護ルートを扱う MERN 認証アプリ。README は Render のデモを掲載していますが、その公開 URL の稼働は確認できていません。"],
+      dex:["Web3 · ウォレット UI とスワップ探索","Moralis の DEX スターターを JamboSwap として探索。ウォレット接続、トークン選択、スワップ風 UI を含みます。リポジトリからはエンドツーエンドのスワップ実行は確認できていません。"],
       "agent-security":["独立したセキュリティ研究 · シナリオ型プロトタイプ","言語モデルエージェントがツールを使う際のリスクを、プロンプトインジェクション、過剰な権限、防御制御の事例を通じて検討。"],
-      kenyadata:["独立開発 · プロトタイプ","データセットの発見、コミュニティ参加、AI 実験、責任あるデータガバナンスを対話型の複数セクションアプリで探る、ケニア文化データ基盤の構想。"],
+      kenyadata:["独立開発 · フロントエンドのプロトタイプ","データセット発見、コミュニティ参加、AI 実験、責任あるデータガバナンスを探るケニア文化データ基盤の構想。バックエンドとデータフローは未検証で、ソースリポジトリは非公開です。"],
       loopdrive:["独立構想 · 初期検討","エネルギーの利用、回収、管理を改善することで、電動モビリティの効率を高める方法を探る初期構想。工学モデルと実現可能性は今後の調査・検証が必要です。"]
     },
     capabilities:[
@@ -109,12 +112,13 @@ const translations: Partial<Record<Locale, HomeDataCopy>> = {
   },
   ar: {
     projects:{
-      sentinellab:["تطوير مستقل · قيد التطوير","نموذج أولي لعمليات الأمن الدفاعي يعمل دون اتصال أولاً، ويشمل جرد الأصول، والتحكم في وصول الوكلاء وفق السياسات، واستقبال الأحداث، والنتائج الأمنية، وبيانات تنبيهات Wazuh القابلة لإعادة التشغيل."],
-      afya:["أبريل 2025 – مايو 2025","منصة متكاملة لمقدمي الرعاية الصحية لتسجيل العملاء وإدارة الالتحاق بالبرامج وتتبع السجلات، مع طبقة API تتيح ملفات العملاء للأنظمة الخارجية."],
-      auth:["تطوير متكامل · أمن · LLM","تسجيل ودخول وإعادة تعيين كلمات المرور وفق ممارسات أمنية معيارية، إلى جانب مساعد مدعوم بـ LLM يشرح نقاط نهاية API للمطورين."],
-      dex:["Web3 · تصميم الأنظمة","تطبيق متكامل لمبادلة رموز ERC-20، نُفذ بشكل مستقل من تصميم النظام وتكامل API إلى نموذج أولي عامل منشور."],
+      "stacy-nails":["موقع عميل · حجوزات وحسابات وإيصالات","موقع حجز لفنية أظافر في نيروبي، يتضمن حسابات العملاء وإيصالات الحجز والتوفر المباشر وإصلاحات تسجيل الدخول على الجوال. لم يؤكد المستودع المدفوعات أو إشعارات العملاء أو رابطاً عاماً مباشراً."],
+      sentinellab:["تطوير مستقل · نموذج مختبر دون اتصال","نموذج أولي لعمليات أمن دفاعي يعمل دون اتصال، ويشمل جرد الأصول ومصادقة الوكلاء والإجراءات الخاضعة للسياسات واستقبال الأحداث والنتائج وسجلات التدقيق وعينات تنبيهات Wazuh القابلة لإعادة التشغيل."],
+      afya:["أبريل 2025 – مايو 2025 · خلفية محاكاة في الذاكرة","نموذج أولي لسير عمل العيادة لتسجيل العملاء وإدارة الالتحاق بالبرامج وتتبع السجلات. يستخدم العرض المباشر خلفية محاكاة في الذاكرة، لذا تُعاد السجلات عند التحديث."],
+      auth:["تطوير متكامل · JWT والتحقق والاستعادة","تطبيق مصادقة MERN يغطي التسجيل وتسجيل الدخول والتحقق من البريد وإعادة تعيين كلمة المرور والمسارات المحمية. يذكر ملف README عرض Render، لكن لم يتم تأكيد أن ذلك الرابط يعمل حالياً."],
+      dex:["Web3 · واجهة المحفظة واستكشاف المبادلة","استكشاف JamboSwap انطلاقاً من قالب Moralis DEX: ربط المحفظة واختيار الرموز وواجهة شبيهة بالمبادلة. لم يثبت المستودع تنفيذ مبادلة كاملة من طرف إلى طرف."],
       "agent-security":["بحث أمني مستقل · نموذج قائم على سيناريوهات","استكشاف قائم على السيناريوهات للمخاطر التي تظهر عندما تستخدم وكلاء النماذج اللغوية الأدوات، مع أمثلة على حقن التعليمات والصلاحيات المفرطة والضوابط الدفاعية."],
-      kenyadata:["تطوير مستقل · نموذج أولي","مفهوم لمنصة بيانات ثقافية كينية يستكشف اكتشاف مجموعات البيانات ومساهمة المجتمع وتجارب AI وحوكمة البيانات المسؤولة عبر تطبيق تفاعلي متعدد الأقسام."],
+      kenyadata:["تطوير مستقل · نموذج واجهة أمامية","مفهوم لمنصة بيانات ثقافية كينية يستكشف اكتشاف مجموعات البيانات ومساهمة المجتمع وتجارب AI وحوكمة البيانات المسؤولة. الخلفية وتدفق البيانات غير متحقق منهما، ومستودع المصدر خاص."],
       loopdrive:["مفهوم مستقل · استكشاف أولي","مفهوم أولي لدراسة كيف يمكن لأنظمة التنقل الكهربائي تحسين كفاءة الطاقة عبر استخدام الطاقة المتاحة واستعادتها وإدارتها بذكاء أكبر. لا يزال النموذج الهندسي والجدوى بحاجة إلى البحث والتحقق."]
     },
     capabilities:[
@@ -134,12 +138,13 @@ const translations: Partial<Record<Locale, HomeDataCopy>> = {
   },
   es: {
     projects:{
-      sentinellab:["Desarrollo independiente · En desarrollo","Prototipo de operaciones de seguridad defensiva con prioridad sin conexión, inventario de activos, acceso de agentes controlado por políticas, ingesta de eventos, hallazgos y datos de alertas Wazuh reproducibles."],
-      afya:["Abr 2025 – May 2025","Plataforma integral para que los proveedores sanitarios registren clientes, gestionen inscripciones a programas y consulten historiales, con una API que expone perfiles a sistemas externos."],
-      auth:["Full-stack · Seguridad · LLM","Registro, inicio de sesión y restablecimiento de contraseñas con prácticas de seguridad estándar, además de un asistente LLM que explica los endpoints de API a los desarrolladores."],
-      dex:["Web3 · Diseño de sistemas","Aplicación full-stack de intercambio de tokens ERC-20 desarrollada de forma independiente, desde el diseño del sistema y la integración de API hasta un prototipo funcional desplegado."],
+      "stacy-nails":["Sitio de cliente · Reservas, cuentas y recibos","Sitio de reservas para una técnica de uñas en Nairobi, con cuentas de cliente, recibos de reserva, disponibilidad en vivo y correcciones de inicio de sesión en móvil. El repositorio no confirma pagos, notificaciones al cliente ni una URL pública en vivo."],
+      sentinellab:["Desarrollo independiente · Prototipo de laboratorio sin conexión","Prototipo offline de operaciones de seguridad defensiva para inventario de activos, autenticación de agentes, acciones controladas por políticas, ingesta de eventos, hallazgos, auditoría y fixtures reproducibles de alertas Wazuh."],
+      afya:["Abr 2025 – May 2025 · Backend simulado en memoria","Prototipo de flujo clínico para registrar clientes, gestionar inscripciones y seguir historiales. La demo en vivo usa un backend simulado en memoria, así que los registros se reinician al recargar."],
+      auth:["Full-stack · JWT, verificación y recuperación","Aplicación de autenticación MERN con registro, inicio de sesión, verificación de correo, restablecimiento de contraseña y rutas protegidas. El README lista una demo en Render; esa URL no está confirmada como activa."],
+      dex:["Web3 · Interfaz de wallet y exploración de swap","Exploración de JamboSwap a partir del starter DEX de Moralis: conexión de wallet, selección de tokens e interfaz de intercambio. El repositorio no demuestra un swap de extremo a extremo en funcionamiento."],
       "agent-security":["Investigación de seguridad independiente · Prototipo por escenarios","Exploración basada en escenarios de los riesgos que aparecen cuando los agentes de modelos de lenguaje usan herramientas, incluidos la inyección de instrucciones, los permisos excesivos y los controles defensivos."],
-      kenyadata:["Desarrollo independiente · Prototipo","Concepto de plataforma de datos culturales de Kenia que explora el descubrimiento de conjuntos de datos, la participación comunitaria, la experimentación con IA y la gobernanza responsable mediante una aplicación interactiva."],
+      kenyadata:["Desarrollo independiente · Prototipo de frontend","Concepto de plataforma de datos culturales de Kenia que explora descubrimiento de conjuntos de datos, participación comunitaria, experimentación con IA y gobernanza responsable. El backend y el flujo de datos no están verificados; el repositorio es privado."],
       loopdrive:["Concepto independiente · Exploración inicial","Concepto inicial sobre cómo los sistemas de movilidad eléctrica podrían mejorar la eficiencia energética mediante un uso, recuperación y gestión más inteligentes de la energía disponible. El modelo de ingeniería y su viabilidad aún requieren investigación y validación."]
     },
     capabilities:[
@@ -159,12 +164,13 @@ const translations: Partial<Record<Locale, HomeDataCopy>> = {
   },
   fr: {
     projects:{
-      sentinellab:["Développement indépendant · En cours","Prototype d’opérations de sécurité défensive conçu pour fonctionner hors ligne, avec inventaire des actifs, accès des agents contrôlé par politiques, ingestion d’événements, constats et données d’alertes Wazuh rejouables."],
-      afya:["Avr. 2025 – Mai 2025","Plateforme complète permettant aux prestataires de santé d’inscrire des clients, de gérer les programmes et de suivre les dossiers, avec une API exposant les profils aux systèmes externes."],
-      auth:["Full-stack · Sécurité · LLM","Inscription, connexion et réinitialisation de mot de passe fondées sur des pratiques de sécurité reconnues, avec un assistant LLM qui explique les points de terminaison API aux développeurs."],
-      dex:["Web3 · Conception de systèmes","Application full-stack d’échange de jetons ERC-20 réalisée de manière indépendante, de la conception du système et de l’intégration API jusqu’au prototype déployé."],
+      "stacy-nails":["Site client · Réservations, comptes et reçus","Site de réservation pour une prothésiste ongulaire à Nairobi, avec comptes clients, reçus de réservation, disponibilités en direct et corrections de connexion mobile. Le dépôt ne confirme ni les paiements, ni les notifications clients, ni une URL publique en ligne."],
+      sentinellab:["Développement indépendant · Prototype de laboratoire hors ligne","Prototype hors ligne d’opérations de sécurité défensive couvrant l’inventaire des actifs, l’authentification des agents, les actions contrôlées par politiques, l’ingestion d’événements, les constats, l’audit et des fixtures d’alertes Wazuh rejouables."],
+      afya:["Avr. 2025 – Mai 2025 · Backend simulé en mémoire","Prototype de parcours clinique pour inscrire des clients, gérer les programmes et suivre les dossiers. La démo en ligne utilise un backend simulé en mémoire, donc les dossiers se réinitialisent au rechargement."],
+      auth:["Full-stack · JWT, vérification et récupération","Application d’authentification MERN couvrant l’inscription, la connexion, la vérification d’e-mail, la réinitialisation du mot de passe et les routes protégées. Le README cite une démo Render ; cette URL n’est pas confirmée comme active."],
+      dex:["Web3 · Interface wallet et exploration de swap","Exploration de JamboSwap à partir du starter DEX Moralis : connexion de wallet, sélection de jetons et interface de type swap. Le dépôt n’établit pas un swap de bout en bout fonctionnel."],
       "agent-security":["Recherche indépendante en sécurité · Prototype par scénarios","Étude par scénarios des risques liés à l’utilisation d’outils par des agents de modèles linguistiques : injection de prompt, permissions excessives et contrôles défensifs."],
-      kenyadata:["Développement indépendant · Prototype","Concept de plateforme de données culturelles kényanes explorant la découverte de jeux de données, la contribution communautaire, l’expérimentation IA et une gouvernance responsable dans une application interactive."],
+      kenyadata:["Développement indépendant · Prototype frontend","Concept de plateforme de données culturelles kényanes explorant la découverte de jeux de données, la contribution communautaire, l’expérimentation IA et une gouvernance responsable. Le backend et le flux de données ne sont pas vérifiés ; le dépôt source est privé."],
       loopdrive:["Concept indépendant · Exploration initiale","Concept préliminaire sur l’amélioration de l’efficacité énergétique de la mobilité électrique grâce à une meilleure utilisation, récupération et gestion de l’énergie disponible. Le modèle technique et sa faisabilité restent à étudier et valider."]
     },
     capabilities:[
@@ -184,12 +190,13 @@ const translations: Partial<Record<Locale, HomeDataCopy>> = {
   },
   pt: {
     projects:{
-      sentinellab:["Desenvolvimento independente · Em desenvolvimento","Protótipo de operações de segurança defensiva com prioridade offline, inventário de ativos, acesso de agentes controlado por políticas, ingestão de eventos, descobertas e dados de alertas Wazuh reproduzíveis."],
-      afya:["Abr. 2025 – Mai. 2025","Plataforma completa para prestadores de saúde registarem clientes, gerirem inscrições em programas e acompanharem registos, com uma API que disponibiliza perfis a sistemas externos."],
-      auth:["Full-stack · Segurança · LLM","Registo, início de sessão e reposição de palavra-passe com práticas de segurança padrão, além de um assistente LLM que explica os endpoints da API aos programadores."],
-      dex:["Web3 · Design de sistemas","Aplicação full-stack de troca de tokens ERC-20 desenvolvida de forma independente, desde o desenho do sistema e integração da API até um protótipo funcional publicado."],
+      "stacy-nails":["Site de cliente · Marcações, contas e recibos","Site de marcações para uma técnica de unhas em Nairobi, com contas de cliente, recibos, disponibilidade em direto e correções de login móvel. O repositório não confirma pagamentos, notificações ao cliente nem um URL público em direto."],
+      sentinellab:["Desenvolvimento independente · Protótipo de laboratório offline","Protótipo offline de operações de segurança defensiva para inventário de ativos, autenticação de agentes, ações controladas por políticas, ingestão de eventos, descobertas, auditoria e fixtures reproduzíveis de alertas Wazuh."],
+      afya:["Abr. 2025 – Mai. 2025 · Backend simulado em memória","Protótipo de fluxo clínico para registar clientes, gerir inscrições e acompanhar registos. A demo em direto usa um backend simulado em memória, pelo que os registos reiniciam ao atualizar."],
+      auth:["Full-stack · JWT, verificação e recuperação","Aplicação de autenticação MERN com registo, início de sessão, verificação de email, reposição de palavra-passe e rotas protegidas. O README lista uma demo no Render; esse URL não está confirmado como ativo."],
+      dex:["Web3 · Interface de wallet e exploração de swap","Exploração do JamboSwap a partir do starter DEX da Moralis: ligação de wallet, seleção de tokens e interface de troca. O repositório não demonstra um swap ponta a ponta funcional."],
       "agent-security":["Investigação de segurança independente · Protótipo por cenários","Exploração baseada em cenários dos riscos que surgem quando agentes de modelos de linguagem usam ferramentas, incluindo injeção de prompts, permissões excessivas e controlos defensivos."],
-      kenyadata:["Desenvolvimento independente · Protótipo","Conceito de plataforma de dados culturais do Quénia que explora descoberta de conjuntos de dados, contribuição comunitária, experiências de IA e governação responsável através de uma aplicação interativa."],
+      kenyadata:["Desenvolvimento independente · Protótipo de frontend","Conceito de plataforma de dados culturais do Quénia que explora descoberta de conjuntos de dados, contribuição comunitária, experiências de IA e governação responsável. O backend e o fluxo de dados não estão verificados; o repositório é privado."],
       loopdrive:["Conceito independente · Exploração inicial","Conceito inicial sobre como sistemas de mobilidade elétrica podem melhorar a eficiência energética através de uma utilização, recuperação e gestão mais inteligentes da energia disponível. O modelo de engenharia e a viabilidade ainda precisam de investigação e validação."]
     },
     capabilities:[
@@ -209,12 +216,13 @@ const translations: Partial<Record<Locale, HomeDataCopy>> = {
   },
   ko: {
     projects:{
-      sentinellab:["독립 개발 · 개발 중","자산 목록, 정책 기반 에이전트 접근 제어, 이벤트 수집, 보안 발견 사항, 재생 가능한 Wazuh 경고 데이터를 다루는 오프라인 우선 방어형 보안 운영 프로토타입입니다."],
-      afya:["2025년 4월 – 2025년 5월","의료 제공자가 고객을 등록하고 프로그램 참여와 기록을 관리하며, API를 통해 외부 시스템에 고객 프로필을 제공하는 통합 플랫폼입니다."],
-      auth:["풀스택 · 보안 · LLM","업계 표준 보안 관행을 적용한 가입, 로그인, 비밀번호 재설정 기능과 개발자에게 API 엔드포인트를 설명하는 LLM 기반 도우미입니다."],
-      dex:["Web3 · 시스템 설계","시스템 설계와 API 통합부터 배포된 작동 프로토타입까지 독립적으로 구현한 풀스택 ERC-20 토큰 교환 애플리케이션입니다."],
+      "stacy-nails":["고객 웹사이트 · 예약, 계정, 영수증","나이로비 네일 기술자를 위한 예약 웹사이트입니다. 고객 계정, 예약 영수증, 실시간 가능 시간, 모바일 로그인 수정이 포함됩니다. 저장소만으로는 결제, 고객 알림, 공개 라이브 URL이 확인되지 않습니다."],
+      sentinellab:["독립 개발 · 오프라인 랩 프로토타입","자산 목록, 에이전트 인증, 정책 기반 작업, 이벤트 수집, 보안 발견 사항, 감사 기록, 재생 가능한 Wazuh 경고 픽스처를 다루는 오프라인 방어형 보안 운영 프로토타입입니다."],
+      afya:["2025년 4월 – 2025년 5월 · 메모리 모의 백엔드","고객 등록, 프로그램 참여, 기록 관리를 다루는 클리닉 업무 프로토타입입니다. 라이브 데모는 모의 인메모리 백엔드를 사용하므로 새로고침하면 기록이 초기화됩니다."],
+      auth:["풀스택 · JWT, 인증, 복구","가입, 로그인, 이메일 인증, 비밀번호 재설정, 보호된 경로를 다루는 MERN 인증 앱입니다. README는 Render 데모를 안내하지만 해당 호스팅 URL의 실제 가동은 확인되지 않았습니다."],
+      dex:["Web3 · 지갑 UI와 스왑 탐색","Moralis DEX 스타터를 JamboSwap으로 탐색한 프로젝트입니다. 지갑 연결, 토큰 선택, 스왑형 인터페이스를 포함합니다. 저장소만으로는 종단 간 스왑 실행이 확인되지 않습니다."],
       "agent-security":["독립 보안 연구 · 시나리오 기반 프로토타입","언어 모델 에이전트가 도구를 사용할 때 발생하는 위험을 프롬프트 인젝션, 과도한 권한, 방어 통제 사례로 살펴봅니다."],
-      kenyadata:["독립 개발 · 프로토타입","데이터셋 탐색, 커뮤니티 참여, AI 실험, 책임 있는 데이터 거버넌스를 대화형 다중 섹션 앱으로 탐구하는 케냐 문화 데이터 플랫폼 개념입니다."],
+      kenyadata:["독립 개발 · 프론트엔드 프로토타입","데이터셋 탐색, 커뮤니티 참여, AI 실험, 책임 있는 데이터 거버넌스를 탐구하는 케냐 문화 데이터 플랫폼 개념입니다. 백엔드와 데이터 흐름은 검증되지 않았고 소스 저장소는 비공개입니다."],
       loopdrive:["독립 개념 · 초기 탐색","가용 에너지의 사용, 회수, 관리를 개선해 전기 모빌리티 시스템의 에너지 효율을 높이는 방법을 탐구하는 초기 개념입니다. 엔지니어링 모델과 실현 가능성은 추가 연구와 검증이 필요합니다."]
     },
     capabilities:[
@@ -234,12 +242,13 @@ const translations: Partial<Record<Locale, HomeDataCopy>> = {
   },
   de: {
     projects:{
-      sentinellab:["Eigenständige Entwicklung · In Arbeit","Offline-orientierter Prototyp für defensive Sicherheitsabläufe mit Anlageninventar, richtliniengesteuertem Agentenzugriff, Ereigniserfassung, Sicherheitsbefunden und wiederholbaren Wazuh-Warnungsdaten."],
-      afya:["Apr. 2025 – Mai 2025","Eine durchgängige Plattform für Gesundheitsdienstleister zur Registrierung von Klienten, Verwaltung von Programmteilnahmen und Nachverfolgung von Datensätzen. Eine API stellt Profile externen Systemen bereit."],
-      auth:["Full-Stack · Sicherheit · LLM","Registrierung, Anmeldung und Passwortzurücksetzung nach etablierten Sicherheitspraktiken sowie ein LLM-Assistent, der Entwicklern die API-Endpunkte erklärt."],
-      dex:["Web3 · Systemdesign","Eine eigenständig entwickelte Full-Stack-Anwendung zum Tausch von ERC-20-Token – vom Systemdesign und der API-Integration bis zum bereitgestellten funktionsfähigen Prototyp."],
+      "stacy-nails":["Kundenwebsite · Buchung, Konten und Belege","Buchungswebsite für eine Nageltechnikerin in Nairobi mit Kundenkonten, Buchungsbelegen, Live-Verfügbarkeit und Korrekturen am mobilen Login. Zahlungen, Kundenbenachrichtigungen und eine öffentliche Live-URL sind aus dem Repository nicht bestätigt."],
+      sentinellab:["Eigenständige Entwicklung · Offline-Laborprototyp","Offline-Prototyp für defensive Sicherheitsabläufe mit Anlageninventar, Agentenauthentifizierung, richtliniengesteuerten Aktionen, Ereigniserfassung, Befunden, Audit und wiederholbaren Wazuh-Warnungsfixtures."],
+      afya:["Apr. 2025 – Mai 2025 · Simuliertes In-Memory-Backend","Klinik-Prototyp zur Registrierung von Klienten, Verwaltung von Programmteilnahmen und Nachverfolgung von Datensätzen. Die Live-Demo nutzt ein simuliertes In-Memory-Backend, daher werden Datensätze beim Neuladen zurückgesetzt."],
+      auth:["Full-Stack · JWT, Verifizierung und Wiederherstellung","MERN-Authentifizierungsanwendung mit Registrierung, Anmeldung, E-Mail-Bestätigung, Passwortzurücksetzung und geschützten Routen. Die README nennt eine Render-Demo; diese URL ist nicht als live bestätigt."],
+      dex:["Web3 · Wallet-UI und Swap-Erkundung","Erkundung von JamboSwap auf Basis des Moralis-DEX-Starters: Wallet-Verbindung, Token-Auswahl und swap-ähnliche Oberfläche. Das Repository belegt keinen funktionierenden End-to-End-Swap."],
       "agent-security":["Unabhängige Sicherheitsforschung · Szenariobasierter Prototyp","Szenariobasierte Untersuchung der Risiken, die entstehen, wenn Sprachmodell-Agenten Werkzeuge nutzen, darunter Prompt Injection, übermäßige Berechtigungen und defensive Kontrollen."],
-      kenyadata:["Eigenständige Entwicklung · Prototyp","Konzept einer kenianischen Kulturdatenplattform zur Erkundung von Datensatzsuche, Community-Beiträgen, KI-Experimenten und verantwortungsvoller Datenverwaltung in einer interaktiven Anwendung."],
+      kenyadata:["Eigenständige Entwicklung · Frontend-Prototyp","Konzept einer kenianischen Kulturdatenplattform zu Datensatzsuche, Community-Beiträgen, KI-Experimenten und verantwortungsvoller Datenverwaltung. Backend und Datenfluss sind ungeprüft; das Quellrepository ist privat."],
       loopdrive:["Eigenständiges Konzept · Erste Erkundung","Frühes Konzept zur Verbesserung der Energieeffizienz elektrischer Mobilität durch intelligentere Nutzung, Rückgewinnung und Verwaltung verfügbarer Energie. Das technische Modell und die Machbarkeit müssen noch erforscht und validiert werden."]
     },
     capabilities:[
@@ -259,12 +268,13 @@ const translations: Partial<Record<Locale, HomeDataCopy>> = {
   },
   hi: {
     projects:{
-      sentinellab:["स्वतंत्र निर्माण · विकासाधीन","ऑफलाइन-प्रथम रक्षात्मक सुरक्षा संचालन प्रोटोटाइप, जिसमें एसेट इन्वेंटरी, नीति-नियंत्रित एजेंट एक्सेस, इवेंट इनजेशन, सुरक्षा निष्कर्ष और दोबारा चलाए जा सकने वाले Wazuh अलर्ट डेटा शामिल हैं।"],
-      afya:["अप्रैल 2025 – मई 2025","स्वास्थ्य सेवा प्रदाताओं के लिए क्लाइंट पंजीकरण, कार्यक्रम नामांकन प्रबंधन और रिकॉर्ड ट्रैक करने वाला संपूर्ण प्लेटफ़ॉर्म, जिसकी API बाहरी प्रणालियों को क्लाइंट प्रोफ़ाइल उपलब्ध कराती है।"],
-      auth:["फुल-स्टैक · सुरक्षा · LLM","उद्योग-मानक सुरक्षा प्रथाओं पर आधारित पंजीकरण, लॉगिन और पासवर्ड रीसेट, साथ में LLM-संचालित सहायक जो डेवलपर्स को API एंडपॉइंट समझाता है।"],
-      dex:["Web3 · सिस्टम डिज़ाइन","ERC-20 टोकन स्वैप करने वाला फुल-स्टैक एप्लिकेशन, जिसे सिस्टम डिज़ाइन और API एकीकरण से लेकर तैनात कार्यशील प्रोटोटाइप तक स्वतंत्र रूप से बनाया गया।"],
+      "stacy-nails":["क्लाइंट वेबसाइट · बुकिंग, खाते और रसीदें","नैरोबी की नेल तकनीशियन के लिए बुकिंग वेबसाइट, जिसमें ग्राहक खाते, बुकिंग रसीदें, लाइव उपलब्धता और मोबाइल लॉगिन सुधार शामिल हैं। रिपॉज़िटरी से भुगतान, ग्राहक सूचनाएँ और सार्वजनिक लाइव URL की पुष्टि नहीं होती।"],
+      sentinellab:["स्वतंत्र निर्माण · ऑफ़लाइन लैब प्रोटोटाइप","ऑफ़लाइन रक्षात्मक सुरक्षा संचालन प्रोटोटाइप, जिसमें एसेट इन्वेंटरी, एजेंट प्रमाणीकरण, नीति-नियंत्रित क्रियाएँ, इवेंट इनजेशन, निष्कर्ष, ऑडिट और दोबारा चलाए जा सकने वाले Wazuh अलर्ट फ़िक्स्चर शामिल हैं।"],
+      afya:["अप्रैल 2025 – मई 2025 · सिम्युलेटेड इन-मेमोरी बैकएंड","क्लाइंट पंजीकरण, कार्यक्रम नामांकन और रिकॉर्ड ट्रैक करने वाला क्लिनिक वर्कफ़्लो प्रोटोटाइप। लाइव डेमो सिम्युलेटेड इन-मेमोरी बैकएंड उपयोग करता है, इसलिए रीफ़्रेश पर रिकॉर्ड रीसेट हो जाते हैं।"],
+      auth:["फुल-स्टैक · JWT, सत्यापन और पुनर्प्राप्ति","पंजीकरण, लॉगिन, ईमेल सत्यापन, पासवर्ड रीसेट और सुरक्षित रूट वाला MERN प्रमाणीकरण ऐप। README में Render डेमो दिया गया है; उस होस्टेड URL के लाइव होने की पुष्टि नहीं हुई है।"],
+      dex:["Web3 · वॉलेट UI और स्वैप अन्वेषण","Moralis DEX स्टार्टर से JamboSwap का अन्वेषण: वॉलेट कनेक्शन, टोकन चयन और स्वैप-शैली इंटरफ़ेस। रिपॉज़िटरी से एंड-टू-एंड स्वैप चलने की पुष्टि नहीं होती।"],
       "agent-security":["स्वतंत्र सुरक्षा शोध · परिदृश्य-आधारित प्रोटोटाइप","टूल का उपयोग करने वाले भाषा-मॉडल एजेंटों से उत्पन्न जोखिमों का परिदृश्य-आधारित अध्ययन, जिसमें प्रॉम्प्ट इंजेक्शन, अत्यधिक अनुमतियाँ और रक्षात्मक नियंत्रण शामिल हैं।"],
-      kenyadata:["स्वतंत्र निर्माण · प्रोटोटाइप","केन्याई सांस्कृतिक डेटा प्लेटफ़ॉर्म की अवधारणा, जो इंटरैक्टिव बहु-खंड एप्लिकेशन के माध्यम से डेटासेट खोज, समुदाय योगदान, AI प्रयोग और जिम्मेदार डेटा प्रशासन का अध्ययन करती है।"],
+      kenyadata:["स्वतंत्र निर्माण · फ्रंटएंड प्रोटोटाइप","केन्याई सांस्कृतिक डेटा प्लेटफ़ॉर्म की अवधारणा, जो डेटासेट खोज, समुदाय योगदान, AI प्रयोग और जिम्मेदार डेटा प्रशासन का अध्ययन करती है। बैकएंड और डेटा प्रवाह असत्यापित हैं; स्रोत रिपॉज़िटरी निजी है।"],
       loopdrive:["स्वतंत्र अवधारणा · प्रारंभिक खोज","प्रारंभिक अवधारणा जो उपलब्ध ऊर्जा के बेहतर उपयोग, पुनर्प्राप्ति और प्रबंधन के माध्यम से इलेक्ट्रिक मोबिलिटी की ऊर्जा दक्षता बढ़ाने के तरीकों का अध्ययन करती है। इंजीनियरिंग मॉडल और व्यवहार्यता पर अभी शोध और सत्यापन आवश्यक है।"]
     },
     capabilities:[
@@ -284,12 +294,13 @@ const translations: Partial<Record<Locale, HomeDataCopy>> = {
   },
   it: {
     projects:{
-      sentinellab:["Sviluppo indipendente · In corso","Prototipo di operazioni di sicurezza difensiva offline-first con inventario delle risorse, accesso degli agenti controllato da policy, acquisizione di eventi, risultati di sicurezza e dati di avvisi Wazuh riproducibili."],
-      afya:["Apr 2025 – Mag 2025","Piattaforma completa per consentire agli operatori sanitari di registrare i clienti, gestire le iscrizioni ai programmi e seguire i record, con un'API che rende i profili accessibili ai sistemi esterni."],
-      auth:["Full-stack · Sicurezza · LLM","Registrazione, accesso e reimpostazione della password basati su pratiche di sicurezza standard, oltre a un assistente LLM che spiega agli sviluppatori gli endpoint API."],
-      dex:["Web3 · Progettazione dei sistemi","Applicazione full-stack per lo scambio di token ERC-20, realizzata in autonomia dalla progettazione del sistema e integrazione API fino a un prototipo funzionante distribuito."],
+      "stacy-nails":["Sito cliente · Prenotazioni, account e ricevute","Sito di prenotazione per una nail technician a Nairobi, con account cliente, ricevute di prenotazione, disponibilità in tempo reale e correzioni del login mobile. Il repository non conferma pagamenti, notifiche al cliente né un URL pubblico live."],
+      sentinellab:["Sviluppo indipendente · Prototipo di laboratorio offline","Prototipo offline di operazioni di sicurezza difensiva con inventario delle risorse, autenticazione degli agenti, azioni controllate da policy, acquisizione di eventi, risultati, audit e fixture riproducibili di avvisi Wazuh."],
+      afya:["Apr 2025 – Mag 2025 · Backend simulato in memoria","Prototipo di flusso clinico per registrare i clienti, gestire le iscrizioni e seguire i record. La demo live usa un backend simulato in memoria, quindi i record si azzerano al refresh."],
+      auth:["Full-stack · JWT, verifica e recupero","Applicazione di autenticazione MERN con registrazione, accesso, verifica email, reimpostazione password e route protette. Il README indica una demo Render; quell'URL non è confermato come attivo."],
+      dex:["Web3 · UI wallet ed esplorazione swap","Esplorazione di JamboSwap a partire dallo starter DEX Moralis: connessione wallet, selezione token e interfaccia di swap. Il repository non dimostra uno swap end-to-end funzionante."],
       "agent-security":["Ricerca indipendente sulla sicurezza · Prototipo basato su scenari","Esplorazione basata su scenari dei rischi che emergono quando gli agenti dei modelli linguistici usano strumenti, tra cui prompt injection, permessi eccessivi e controlli difensivi."],
-      kenyadata:["Sviluppo indipendente · Prototipo","Concept di piattaforma di dati culturali kenioti che esplora la scoperta di dataset, il contributo della comunità, la sperimentazione AI e la governance responsabile dei dati tramite un'applicazione interattiva."],
+      kenyadata:["Sviluppo indipendente · Prototipo frontend","Concept di piattaforma di dati culturali kenioti che esplora scoperta di dataset, contributo della comunità, sperimentazione AI e governance responsabile. Backend e flusso dati non sono verificati; il repository è privato."],
       loopdrive:["Concept indipendente · Esplorazione iniziale","Concept iniziale su come i sistemi di mobilità elettrica possano migliorare l'efficienza energetica attraverso un uso, recupero e gestione più intelligenti dell'energia disponibile. Il modello ingegneristico e la fattibilità richiedono ancora ricerca e convalida."]
     },
     capabilities:[
