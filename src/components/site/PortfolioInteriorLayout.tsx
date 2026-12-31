@@ -1,5 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { isLocale } from "@/lib/i18n/locales";
+import { getPortfolioNavigation } from "@/lib/i18n/portfolio-expansion-content";
 
 type Props = {
   locale: string;
@@ -16,11 +18,12 @@ export default function PortfolioInteriorLayout({
   description,
   children,
 }: Props) {
+  const labels = getPortfolioNavigation(isLocale(locale) ? locale : "en");
   const links = [
-    { label: "Home", href: `/${locale}` },
-    { label: "Experience", href: `/${locale}/experience` },
-    { label: "Services", href: `/${locale}/services` },
-    { label: "Build Story", href: `/${locale}/build-story` },
+    { label: labels.home, href: `/${locale}` },
+    { label: labels.experience, href: `/${locale}/experience` },
+    { label: labels.services, href: `/${locale}/services` },
+    { label: labels.buildStory, href: `/${locale}/build-story` },
   ];
 
   return (
