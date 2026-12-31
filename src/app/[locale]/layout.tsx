@@ -1,19 +1,34 @@
 import type { Metadata, Viewport } from "next";
-import "./globals.css";
-import ClientBody from "./ClientBody";
+import type { ReactNode } from "react";
 import Script from "next/script";
+import { notFound } from "next/navigation";
+import "../globals.css";
+import ClientBody from "../ClientBody";
 import { ThemeProvider } from "@/components/theme";
+import { FloatingControls } from "@/components/site/FloatingControls";
+import { LanguageProvider } from "@/components/i18n/LanguageProvider";
+import {
+  isLocale,
+  supportedLanguages,
+  type Locale,
+} from "@/lib/i18n/locales";
+import siteUrl from "@/lib/site-url";
 
 export const metadata: Metadata = {
-  title: "Wanyoike Mark Edwards — AI, Automation & ICT Systems",
-  description:
-    "Software engineer and ICT systems professional in Nairobi, Kenya. Full-stack apps, LLM-integrated tools, workflow automation, infrastructure and enterprise systems.",
-  openGraph: {
-    title: "Wanyoike Mark Edwards",
-    description:
-      "AI and automation-focused software engineer with real enterprise-systems and infrastructure experience.",
-    type: "website",
-  },
+  metadataBase: new URL(siteUrl()),
+  title: "Wanyoike Mark Edwards",
+  applicationName: "Wanyoike Mark Edwards Portfolio",
+  keywords: [
+    "Wanyoike Mark Edwards",
+    "software engineering",
+    "AI automation",
+    "ICT systems",
+    "Nairobi",
+    "FastAPI",
+    "React",
+    "IT support",
+  ],
+  robots: { index: true, follow: true },
 };
 
 export const viewport: Viewport = {
@@ -25,13 +40,32 @@ export const viewport: Viewport = {
 
 const themeInit = `(function(){try{var t=localStorage.getItem('theme')||'dark';var d=t==='dark'||(t==='system'&&window.matchMedia('(prefers-color-scheme: dark)').matches);var r=document.documentElement;if(d){r.classList.add('dark')}else{r.classList.remove('dark')}r.setAttribute('data-theme',t);}catch(e){document.documentElement.classList.add('dark')}})();`;
 
-export default function RootLayout({
+export function generateStaticParams() {
+  return supportedLanguages.map(({ code }) => ({ locale: code }));
+}
+
+export default async function RootLayout({
   children,
+  params,
 }: Readonly<{
-  children: React.ReactNode;
+  children: ReactNode;
+  params: Promise<{ locale: string }>;
 }>) {
+  const { locale: localeParam } = await params;
+
+  if (!isLocale(localeParam)) {
+    notFound();
+  }
+
+  const locale: Locale = localeParam;
+
   return (
-    <html lang="en" className="dark" suppressHydrationWarning>
+    <html
+      lang={locale}
+      dir={locale === "ar" ? "rtl" : "ltr"}
+      className="dark"
+      suppressHydrationWarning
+    >
       <head>
         {/* biome-ignore lint/security/noDangerouslySetInnerHtml: theme init to avoid flash */}
         <script dangerouslySetInnerHTML={{ __html: themeInit }} />
@@ -60,7 +94,10 @@ export default function RootLayout({
       </head>
       <body suppressHydrationWarning className="antialiased">
         <ThemeProvider>
-          <ClientBody>{children}</ClientBody>
+          <LanguageProvider initialLocale={locale}>
+            <ClientBody>{children}</ClientBody>
+            <FloatingControls />
+          </LanguageProvider>
         </ThemeProvider>
       </body>
     </html>
