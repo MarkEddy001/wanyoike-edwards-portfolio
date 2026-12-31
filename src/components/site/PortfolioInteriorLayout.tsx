@@ -24,6 +24,7 @@ export default function PortfolioInteriorLayout({
     { label: labels.experience, href: `/${locale}/experience` },
     { label: labels.services, href: `/${locale}/services` },
     { label: labels.buildStory, href: `/${locale}/build-story` },
+    { label: labels.research, href: `/${locale}/research` },
   ];
 
   return (

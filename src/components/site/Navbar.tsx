@@ -36,7 +36,7 @@ const NAV: NavItem[] = [
   { label: "Build Story", href: "/build-story" },
   { label: "Experience", href: "/experience" },
   { label: "Impact", href: "#impact" },
-  { label: "Research", href: "#research" },
+  { label: "Research", href: "/research" },
   { label: "Credentials", href: "#foundation" },
   {
     label: "Resume",
@@ -70,7 +70,9 @@ export function Navbar() {
     const path = window.location.pathname;
     const homePath = `/${locale}`;
     const experiencePath = localizeHref(locale, "/experience");
-    if (path === experiencePath) setActiveHref(experiencePath);
+    const interiorPaths = ["/experience", "/services", "/build-story", "/research"];
+    const activeInterior = interiorPaths.find((route) => path === localizeHref(locale, route));
+    if (activeInterior) setActiveHref(localizeHref(locale, activeInterior));
     if (path !== homePath && path !== `${homePath}/`) return;
     const ids = NAV.map((item) => item.href).filter((href) => href.startsWith("#")).map((href) => href.slice(1));
     const sections = ids.map((id) => document.getElementById(id)).filter(Boolean) as HTMLElement[];
@@ -119,7 +121,7 @@ export function Navbar() {
               <a
                 href={localizeHref(locale, item.href)}
                 aria-current={activeHref === localizeHref(locale, item.href) ? (item.href.startsWith("#") ? "location" : "page") : undefined}
-                className={"site-nav-link block rounded-full px-4 py-1.5 text-[14.5px] text-fg/90 " + (activeHref === item.href ? "font-semibold" : "")}
+                className={"site-nav-link block rounded-full px-4 py-1.5 text-[14.5px] text-fg/90 " + (activeHref === localizeHref(locale, item.href) ? "font-semibold" : "")}
               >
                 {label(item.label)}
               </a>

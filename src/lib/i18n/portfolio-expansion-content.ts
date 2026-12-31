@@ -1095,18 +1095,18 @@ export function getPortfolioExpansion(locale: Locale): PortfolioExpansion {
 }
 
 export const portfolioExpansionLocales = Object.keys(translations) as Locale[];
-export const portfolioNavigation: Record<Locale, { home: string; experience: string; services: string; buildStory: string }> = {
-  en: { home: "Home", experience: "Experience", services: "Services", buildStory: "Build Story" },
-  "zh-CN": { home: "首页", experience: "经历", services: "服务", buildStory: "构建故事" },
-  ja: { home: "ホーム", experience: "経験", services: "サービス", buildStory: "開発ストーリー" },
-  ar: { home: "الرئيسية", experience: "الخبرة", services: "الخدمات", buildStory: "قصة البناء" },
-  es: { home: "Inicio", experience: "Experiencia", services: "Servicios", buildStory: "Historia de construcción" },
-  fr: { home: "Accueil", experience: "Expérience", services: "Services", buildStory: "Récit de création" },
-  pt: { home: "Início", experience: "Experiência", services: "Serviços", buildStory: "História da construção" },
-  ko: { home: "홈", experience: "경력", services: "서비스", buildStory: "제작 스토리" },
-  de: { home: "Start", experience: "Erfahrung", services: "Services", buildStory: "Build Story" },
-  hi: { home: "होम", experience: "अनुभव", services: "सेवाएँ", buildStory: "निर्माण कहानी" },
-  it: { home: "Home", experience: "Esperienza", services: "Servizi", buildStory: "Storia del progetto" },
+export const portfolioNavigation: Record<Locale, { home: string; experience: string; services: string; buildStory: string; research: string }> = {
+  en: { home: "Home", experience: "Experience", services: "Services", buildStory: "Build Story", research: "Research" },
+  "zh-CN": { home: "首页", experience: "经历", services: "服务", buildStory: "构建故事", research: "研究" },
+  ja: { home: "ホーム", experience: "経験", services: "サービス", buildStory: "開発ストーリー", research: "研究" },
+  ar: { home: "الرئيسية", experience: "الخبرة", services: "الخدمات", buildStory: "قصة البناء", research: "البحث" },
+  es: { home: "Inicio", experience: "Experiencia", services: "Servicios", buildStory: "Historia de construcción", research: "Investigación" },
+  fr: { home: "Accueil", experience: "Expérience", services: "Services", buildStory: "Récit de création", research: "Recherche" },
+  pt: { home: "Início", experience: "Experiência", services: "Serviços", buildStory: "História da construção", research: "Pesquisa" },
+  ko: { home: "홈", experience: "경력", services: "서비스", buildStory: "제작 스토리", research: "연구" },
+  de: { home: "Start", experience: "Erfahrung", services: "Services", buildStory: "Build Story", research: "Forschung" },
+  hi: { home: "होम", experience: "अनुभव", services: "सेवाएँ", buildStory: "निर्माण कहानी", research: "अनुसंधान" },
+  it: { home: "Home", experience: "Esperienza", services: "Servizi", buildStory: "Storia del progetto", research: "Ricerca" },
 };
 
 export function getPortfolioNavigation(locale: Locale) {
