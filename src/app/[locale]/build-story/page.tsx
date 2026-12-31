@@ -125,18 +125,18 @@ export default async function BuildStoryPage({
 
       <section className="mt-16">
         <h2 className="text-2xl font-semibold">{story.commandTrailTitle}</h2>
-        <div className="mt-7 overflow-hidden rounded-md border border-line bg-[#211f1a] dark:bg-[#0b0b0a] text-[#eeeae1] dark:text-[#f3f1eb]">
-          <div className="flex items-center gap-2 border-b border-white/10 px-5 py-3">
+        <div className="mt-7 overflow-hidden rounded-md border border-line bg-elev text-fg text-fg">
+          <div className="flex items-center gap-2 border-b border-line px-5 py-3">
             <i className="h-2.5 w-2.5 rounded-full bg-[#c97861]" />
             <i className="h-2.5 w-2.5 rounded-full bg-[#c9a86c]" />
             <i className="h-2.5 w-2.5 rounded-full bg-[#78a58a]" />
-            <span className="ml-2 font-mono text-[10px] tracking-[.16em] text-white/50">WSL / ENGINEERING LOG</span>
+            <span className="ml-2 font-mono text-[10px] tracking-[.16em] text-subtle">WSL / ENGINEERING LOG</span>
           </div>
           <div className="divide-y divide-white/10">
             {story.commands.map((item) => (
               <div className="grid gap-2 px-5 py-4 md:grid-cols-[minmax(0,1fr)_minmax(180px,.8fr)]" key={item.command}>
-                <code className="break-all font-mono text-xs leading-6 text-[#b9ded4]">$ {item.command}</code>
-                <p className="text-sm leading-6 text-white/65">{item.purpose}</p>
+                <code className="break-all font-mono text-xs leading-6 text-teal">$ {item.command}</code>
+                <p className="text-sm leading-6 text-muted">{item.purpose}</p>
               </div>
             ))}
           </div>
