@@ -8,6 +8,8 @@ import {
   useLanguage,
 } from "@/components/i18n/LanguageProvider";
 
+const languageOptions = [...supportedLanguages].sort((a, b) => a.label.localeCompare(b.label, "en", { sensitivity: "base" }));
+
 export function LanguageSwitcher() {
   const { locale, t } = useLanguage();
   const pathname = usePathname();
@@ -83,7 +85,7 @@ export function LanguageSwitcher() {
             {t("controls.language")}
           </div>
 
-          {supportedLanguages.map((language) => (
+          {languageOptions.map((language) => (
             <button
               type="button"
               key={language.code}
