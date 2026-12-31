@@ -77,16 +77,15 @@ export default async function BuildStoryPage({
       <section className="mt-16 grid items-start gap-8 lg:grid-cols-[.9fr_1.1fr]">
         <div>
           <h2 className="text-2xl font-semibold">{story.architectureTitle}</h2>
-          <p className="mt-4 max-w-xl leading-7 text-[#686258]">
-            The portfolio is a connected application: presentation, routing, structured content, service integrations and automated quality checks work as one system.
-          </p>
-          <div className="mt-7 flex flex-wrap gap-2">
+          <p className="mt-4 max-w-xl leading-7 text-[#686258]">{story.architectureIntro}</p>
+          <p className="mt-7 text-xs font-semibold uppercase tracking-[.18em] text-[#827767]">{story.technologyLabel}</p>
+          <div className="mt-3 flex flex-wrap gap-2">
             {technologies.map((technology) => (
               <span key={technology} className="story-tech-chip">{technology}</span>
             ))}
           </div>
         </div>
-        <PortfolioEngineeringVisual layers={story.layers} label={story.architectureTitle} />
+        <PortfolioEngineeringVisual layers={story.layers} label={story.architectureTitle} architectureTag={story.technologyLabel} systemLabel="WANYOIKE / SYSTEM" />
       </section>
 
       <section className="mt-16">
