@@ -99,7 +99,7 @@ for (const locale of languages) {
   const localeResearch = localeObject(researchPageTranslations, locale) ?? "";
   const researchKeys = keysOf(localeResearch);
   const missingResearch = researchLabelKeys.filter((key) => !researchKeys.has(key));
-  const emptyResearch = researchLabelKeys.filter((key) => new RegExp('(?:^|[,\\n])\\s*' + key + '\\s*:\\s*["\\']\\s*["\\']').test(localeResearch));
+  const emptyResearch = researchLabelKeys.filter((key) => new RegExp("(?:^|[,\\n])\\s*" + key + "\\s*:\\s*[\"']\\s*[\"']").test(localeResearch));
   const missingExpansionPages = ["story", "services"].filter((key) => !expansionKeys.has(key));
   if (missingCore.length || missingHome.length || missingHomepage.length || missingExperience.length || missingInteriorPages.length || missingExpansionPages.length || missingResearch.length || emptyResearch.length) {
     failures.push({ locale, missingCore, missingHome, missingHomepage, missingExperience, missingInteriorPages, missingExpansionPages, missingResearch, emptyResearch });
