@@ -12,6 +12,10 @@ type ResearchCopy = {
   developments: string; maturity: string; tradeoffs: string; experiment: string;
   sources: string; confidence: string; reviewed: string; sourceCount: string;
   openTrack: string;
+  changelogLink: string;
+  repositoryLink: string;
+  bunReleaseLink: string;
+  webviewDocsLink: string;
 };
 
 const copy: Record<Locale, ResearchCopy> = {
@@ -34,7 +38,7 @@ const copy: Record<Locale, ResearchCopy> = {
     maturity: "Maturity and evidence limits", tradeoffs: "Engineering trade-offs",
     experiment: "Proposed portfolio experiment", sources: "Primary sources",
     confidence: "Evidence confidence", reviewed: "Research snapshot",
-    sourceCount: "primary sources", openTrack: "Open research track"
+    sourceCount: "primary sources", openTrack: "Open research track", changelogLink: "Official changelog", repositoryLink: "Open-source repository", bunReleaseLink: "Bun 1.5 release", webviewDocsLink: "Bun.WebView docs"
   },
   "zh-CN": {
     eyebrow: "研究 / AI 系统 / 技术雷达", title: "将 AI 研究转化为工程决策。",
@@ -50,7 +54,7 @@ const copy: Record<Locale, ResearchCopy> = {
     distinctionBody: "当 AI 代理需要理解目标并适应实时网站时使用 Browser Use。Bun.WebView 适合由脚本控制的浏览器自动化、页面检查、截图及实验。需要成熟跨浏览器测试生态时可考虑 Playwright。它们可以互补，并非同一产品。",
     why: "重要性", mechanism: "工作原理", developments: "近期进展", maturity: "成熟度与证据限制",
     tradeoffs: "工程权衡", experiment: "建议的作品集实验", sources: "一手资料",
-    confidence: "证据可信度", reviewed: "研究快照", sourceCount: "个一手来源", openTrack: "查看研究方向"
+    confidence: "证据可信度", reviewed: "研究快照", sourceCount: "个一手来源", openTrack: "查看研究方向", changelogLink: "官方更新日志", repositoryLink: "开源代码仓库", bunReleaseLink: "Bun 1.5 发布说明", webviewDocsLink: "Bun.WebView 文档"
   },
   ja: {
     eyebrow: "研究 / AIシステム / 技術レーダー", title: "AI研究をエンジニアリングの意思決定へ。",
@@ -66,7 +70,7 @@ const copy: Record<Locale, ResearchCopy> = {
     distinctionBody: "AIエージェントが目的を解釈して実際のサイトに適応する場合はBrowser Useを使います。Bun.WebViewはスクリプト制御の自動化、ページ調査、スクリーンショットや実験向けです。成熟したクロスブラウザテストにはPlaywrightを検討します。これらは補完的で、同じ製品ではありません。",
     why: "重要性", mechanism: "仕組み", developments: "最近の動向", maturity: "成熟度と証拠の限界",
     tradeoffs: "エンジニアリング上のトレードオフ", experiment: "ポートフォリオ実験案", sources: "一次資料",
-    confidence: "証拠の信頼度", reviewed: "調査スナップショット", sourceCount: "件の一次資料", openTrack: "研究トラックを開く"
+    confidence: "証拠の信頼度", reviewed: "調査スナップショット", sourceCount: "件の一次資料", openTrack: "研究トラックを開く", changelogLink: "公式変更履歴", repositoryLink: "オープンソースリポジトリ", bunReleaseLink: "Bun 1.5 リリース", webviewDocsLink: "Bun.WebView ドキュメント"
   },
   ar: {
     eyebrow: "بحث / أنظمة الذكاء الاصطناعي / رادار التقنية", title: "تحويل أبحاث الذكاء الاصطناعي إلى قرارات هندسية.",
@@ -82,7 +86,7 @@ const copy: Record<Locale, ResearchCopy> = {
     distinctionBody: "استخدم Browser Use عندما يحتاج وكيل الذكاء الاصطناعي إلى فهم هدف والتكيف مع موقع مباشر. استخدم Bun.WebView للأتمتة التي تتحكم بها البرامج وفحص الصفحات واللقطات والتجارب. واستخدم Playwright عند الحاجة إلى منظومة اختبار متصفحات ناضجة. الأدوات متكاملة وليست متطابقة.",
     why: "الأهمية", mechanism: "آلية العمل", developments: "التطورات الأخيرة", maturity: "النضج وحدود الأدلة",
     tradeoffs: "المفاضلات الهندسية", experiment: "تجربة مقترحة للملف المهني", sources: "المصادر الأولية",
-    confidence: "موثوقية الأدلة", reviewed: "لقطة البحث", sourceCount: "مصادر أولية", openTrack: "فتح المسار البحثي"
+    confidence: "موثوقية الأدلة", reviewed: "لقطة البحث", sourceCount: "مصادر أولية", openTrack: "فتح المسار البحثي", changelogLink: "سجل التغييرات الرسمي", repositoryLink: "مستودع مفتوح المصدر", bunReleaseLink: "إصدار Bun 1.5", webviewDocsLink: "وثائق Bun.WebView"
   },
   es: {
     eyebrow: "Investigación / sistemas de IA / radar tecnológico", title: "Convertir la investigación en IA en decisiones de ingeniería.",
@@ -98,7 +102,7 @@ const copy: Record<Locale, ResearchCopy> = {
     distinctionBody: "Usa Browser Use cuando un agente de IA deba interpretar un objetivo y adaptarse a un sitio web real. Usa Bun.WebView para automatización controlada por scripts, inspección de páginas, capturas y experimentos. Usa Playwright para el ecosistema maduro de pruebas entre navegadores. Son opciones complementarias, no intercambiables.",
     why: "Por qué importa", mechanism: "Cómo funciona", developments: "Novedades recientes", maturity: "Madurez y límites de la evidencia",
     tradeoffs: "Compromisos de ingeniería", experiment: "Experimento propuesto para el portafolio", sources: "Fuentes primarias",
-    confidence: "Confianza en la evidencia", reviewed: "Corte de investigación", sourceCount: "fuentes primarias", openTrack: "Abrir línea de investigación"
+    confidence: "Confianza en la evidencia", reviewed: "Corte de investigación", sourceCount: "fuentes primarias", openTrack: "Abrir línea de investigación", changelogLink: "Registro oficial de cambios", repositoryLink: "Repositorio de código abierto", bunReleaseLink: "Lanzamiento de Bun 1.5", webviewDocsLink: "Documentación de Bun.WebView"
   },
   fr: {
     eyebrow: "Recherche / systèmes IA / radar technologique", title: "Transformer la recherche en IA en décisions d’ingénierie.",
@@ -114,7 +118,7 @@ const copy: Record<Locale, ResearchCopy> = {
     distinctionBody: "Utilisez Browser Use lorsqu’un agent IA doit interpréter un objectif et s’adapter à un site réel. Utilisez Bun.WebView pour l’automatisation par script, l’inspection, les captures et les expériences. Utilisez Playwright pour son écosystème mature de tests multi-navigateurs. Ces options sont complémentaires, pas interchangeables.",
     why: "Pourquoi c’est important", mechanism: "Fonctionnement", developments: "Évolutions récentes", maturity: "Maturité et limites des preuves",
     tradeoffs: "Compromis d’ingénierie", experiment: "Expérience proposée pour le portfolio", sources: "Sources primaires",
-    confidence: "Niveau de confiance", reviewed: "État de la recherche", sourceCount: "sources primaires", openTrack: "Ouvrir le sujet"
+    confidence: "Niveau de confiance", reviewed: "État de la recherche", sourceCount: "sources primaires", openTrack: "Ouvrir le sujet", changelogLink: "Journal officiel des modifications", repositoryLink: "Dépôt open source", bunReleaseLink: "Publication de Bun 1.5", webviewDocsLink: "Documentation Bun.WebView"
   },
   pt: {
     eyebrow: "Pesquisa / sistemas de IA / radar tecnológico", title: "Transformar pesquisa em IA em decisões de engenharia.",
@@ -130,7 +134,7 @@ const copy: Record<Locale, ResearchCopy> = {
     distinctionBody: "Use Browser Use quando um agente de IA precisar interpretar um objetivo e adaptar-se a um site real. Use Bun.WebView para automação controlada por scripts, inspeção de páginas, capturas e experimentos. Use Playwright quando precisar de um ecossistema maduro de testes entre navegadores. São opções complementares, não intercambiáveis.",
     why: "Por que importa", mechanism: "Como funciona", developments: "Desenvolvimentos recentes", maturity: "Maturidade e limites das evidências",
     tradeoffs: "Compromissos de engenharia", experiment: "Experimento proposto para o portfólio", sources: "Fontes primárias",
-    confidence: "Confiança nas evidências", reviewed: "Recorte da pesquisa", sourceCount: "fontes primárias", openTrack: "Abrir trilha de pesquisa"
+    confidence: "Confiança nas evidências", reviewed: "Recorte da pesquisa", sourceCount: "fontes primárias", openTrack: "Abrir trilha de pesquisa", changelogLink: "Registro oficial de alterações", repositoryLink: "Repositório de código aberto", bunReleaseLink: "Lançamento do Bun 1.5", webviewDocsLink: "Documentação do Bun.WebView"
   },
   ko: {
     eyebrow: "연구 / AI 시스템 / 기술 레이더", title: "AI 연구를 엔지니어링 의사결정으로 연결합니다.",
@@ -146,7 +150,7 @@ const copy: Record<Locale, ResearchCopy> = {
     distinctionBody: "AI 에이전트가 목표를 해석하고 실제 웹사이트 변화에 적응해야 할 때 Browser Use를 사용합니다. Bun.WebView는 스크립트 기반 자동화, 페이지 검사, 스크린샷 및 실험에 적합합니다. 성숙한 크로스 브라우저 테스트에는 Playwright를 고려하세요. 서로 보완적이며 같은 제품은 아닙니다.",
     why: "중요한 이유", mechanism: "작동 방식", developments: "최근 동향", maturity: "성숙도와 근거의 한계",
     tradeoffs: "엔지니어링 절충점", experiment: "포트폴리오 실험 제안", sources: "1차 자료",
-    confidence: "근거 신뢰도", reviewed: "연구 기준일", sourceCount: "개의 1차 자료", openTrack: "연구 트랙 열기"
+    confidence: "근거 신뢰도", reviewed: "연구 기준일", sourceCount: "개의 1차 자료", openTrack: "연구 트랙 열기", changelogLink: "공식 변경 로그", repositoryLink: "오픈 소스 저장소", bunReleaseLink: "Bun 1.5 릴리스", webviewDocsLink: "Bun.WebView 문서"
   },
   de: {
     eyebrow: "Forschung / KI-Systeme / Technologieradar", title: "KI-Forschung in technische Entscheidungen übersetzen.",
@@ -162,7 +166,7 @@ const copy: Record<Locale, ResearchCopy> = {
     distinctionBody: "Nutze Browser Use, wenn ein KI-Agent ein Ziel interpretieren und sich an eine Live-Website anpassen muss. Bun.WebView eignet sich für skriptgesteuerte Automatisierung, Seiteninspektion, Screenshots und Experimente. Für ein ausgereiftes Cross-Browser-Testökosystem ist Playwright eine Option. Die Werkzeuge ergänzen sich, sind aber nicht austauschbar.",
     why: "Warum es wichtig ist", mechanism: "Funktionsweise", developments: "Aktuelle Entwicklungen", maturity: "Reifegrad und Evidenzgrenzen",
     tradeoffs: "Technische Abwägungen", experiment: "Vorgeschlagenes Portfolio-Experiment", sources: "Primärquellen",
-    confidence: "Evidenzsicherheit", reviewed: "Forschungsstand", sourceCount: "Primärquellen", openTrack: "Forschungsschwerpunkt öffnen"
+    confidence: "Evidenzsicherheit", reviewed: "Forschungsstand", sourceCount: "Primärquellen", openTrack: "Forschungsschwerpunkt öffnen", changelogLink: "Offizielles Änderungsprotokoll", repositoryLink: "Open-Source-Repository", bunReleaseLink: "Bun 1.5 Veröffentlichung", webviewDocsLink: "Bun.WebView-Dokumentation"
   },
   hi: {
     eyebrow: "अनुसंधान / AI सिस्टम / तकनीकी रडार", title: "AI अनुसंधान को इंजीनियरिंग निर्णयों में बदलना।",
@@ -178,7 +182,7 @@ const copy: Record<Locale, ResearchCopy> = {
     distinctionBody: "जब AI एजेंट को लक्ष्य समझकर लाइव वेबसाइट के अनुसार बदलना हो, तब Browser Use चुनें। Bun.WebView स्क्रिप्ट-नियंत्रित ऑटोमेशन, पेज निरीक्षण, स्क्रीनशॉट और प्रयोग के लिए है। परिपक्व क्रॉस-ब्राउज़र परीक्षण के लिए Playwright देखें। ये एक-दूसरे के पूरक हैं, समान उत्पाद नहीं।",
     why: "यह क्यों महत्वपूर्ण है", mechanism: "यह कैसे काम करता है", developments: "हाल के बदलाव", maturity: "परिपक्वता और साक्ष्य की सीमाएँ",
     tradeoffs: "इंजीनियरिंग के समझौते", experiment: "प्रस्तावित पोर्टफोलियो प्रयोग", sources: "प्राथमिक स्रोत",
-    confidence: "साक्ष्य पर भरोसा", reviewed: "शोध स्थिति", sourceCount: "प्राथमिक स्रोत", openTrack: "शोध ट्रैक खोलें"
+    confidence: "साक्ष्य पर भरोसा", reviewed: "शोध स्थिति", sourceCount: "प्राथमिक स्रोत", openTrack: "शोध ट्रैक खोलें", changelogLink: "आधिकारिक बदलाव सूची", repositoryLink: "ओपन-सोर्स रिपॉज़िटरी", bunReleaseLink: "Bun 1.5 रिलीज़", webviewDocsLink: "Bun.WebView दस्तावेज़"
   },
   it: {
     eyebrow: "Ricerca / sistemi AI / radar tecnologico", title: "Trasformare la ricerca sull’AI in decisioni ingegneristiche.",
@@ -194,7 +198,7 @@ const copy: Record<Locale, ResearchCopy> = {
     distinctionBody: "Usa Browser Use quando un agente AI deve interpretare un obiettivo e adattarsi a un sito reale. Usa Bun.WebView per automazione via script, ispezione delle pagine, screenshot ed esperimenti. Usa Playwright per un ecosistema maturo di test cross-browser. Sono strumenti complementari, non intercambiabili.",
     why: "Perché è importante", mechanism: "Come funziona", developments: "Sviluppi recenti", maturity: "Maturità e limiti delle prove",
     tradeoffs: "Compromessi ingegneristici", experiment: "Esperimento proposto per il portfolio", sources: "Fonti primarie",
-    confidence: "Affidabilità delle prove", reviewed: "Stato della ricerca", sourceCount: "fonti primarie", openTrack: "Apri il filone di ricerca"
+    confidence: "Affidabilità delle prove", reviewed: "Stato della ricerca", sourceCount: "fonti primarie", openTrack: "Apri il filone di ricerca", changelogLink: "Registro ufficiale delle modifiche", repositoryLink: "Repository open source", bunReleaseLink: "Rilascio di Bun 1.5", webviewDocsLink: "Documentazione Bun.WebView"
   }
 };
 
@@ -296,8 +300,8 @@ export default async function ResearchPage({ params }: { params: Promise<{ local
             <h3 className="mt-3 text-xl font-semibold">{ui.browserTitle}</h3>
             <p className="mt-4 text-sm leading-7 text-muted">{ui.browserBody}</p>
             <div className="mt-5 flex flex-wrap gap-4 text-sm">
-              <a className="text-[var(--teal)] underline underline-offset-4" href="https://browser-use.com/changelog" target="_blank" rel="noreferrer">Official changelog</a>
-              <a className="text-[var(--teal)] underline underline-offset-4" href="https://github.com/browser-use/browser-use" target="_blank" rel="noreferrer">Open-source repository</a>
+              <a className="text-[var(--teal)] underline underline-offset-4" href="https://browser-use.com/changelog" target="_blank" rel="noreferrer">{ui.changelogLink}</a>
+              <a className="text-[var(--teal)] underline underline-offset-4" href="https://github.com/browser-use/browser-use" target="_blank" rel="noreferrer">{ui.repositoryLink}</a>
             </div>
           </article>
           <article className="rounded-md border border-line bg-elev p-6">
@@ -305,8 +309,8 @@ export default async function ResearchPage({ params }: { params: Promise<{ local
             <h3 className="mt-3 text-xl font-semibold">{ui.bunTitle}</h3>
             <p className="mt-4 text-sm leading-7 text-muted">{ui.bunBody}</p>
             <div className="mt-5 flex flex-wrap gap-4 text-sm">
-              <a className="text-[var(--teal)] underline underline-offset-4" href="https://bun.sh/blog/release-notes/bun-v1.5.0" target="_blank" rel="noreferrer">Bun 1.5 release</a>
-              <a className="text-[var(--teal)] underline underline-offset-4" href="https://bun.sh/docs/runtime/webview" target="_blank" rel="noreferrer">Bun.WebView docs</a>
+              <a className="text-[var(--teal)] underline underline-offset-4" href="https://bun.sh/blog/release-notes/bun-v1.5.0" target="_blank" rel="noreferrer">{ui.bunReleaseLink}</a>
+              <a className="text-[var(--teal)] underline underline-offset-4" href="https://bun.sh/docs/runtime/webview" target="_blank" rel="noreferrer">{ui.webviewDocsLink}</a>
             </div>
           </article>
         </div>
