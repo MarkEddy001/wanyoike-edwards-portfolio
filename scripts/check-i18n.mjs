@@ -45,7 +45,7 @@ function objectAfter(source, marker) {
 
 function localeObject(source, locale) {
   const key = locale === "zh-CN" ? '"zh-CN"' : locale;
-  const match = new RegExp('(?:^|\\n)\\s*' + key + '\\s*:\\s*\\{').exec(source);
+  const match = new RegExp('(?:^|\\n)\\s*' + key + '\\s*:\\s*\{').exec(source);
   if (!match) return null;
   const open = source.indexOf("{", match.index + match[0].length - 1);
   return source.slice(open, objectEnd(source, open) + 1);
@@ -75,14 +75,14 @@ const interiorTranslations = objectAfter(interiorContent, "const translations:")
 const portfolioExpansionTranslations = objectAfter(portfolioExpansionContent, "const translations:");
 const researchPageTranslations = objectAfter(researchPage, "const pageLabels:");
 const researchLabelKeys = ["fieldNote", "agentBrowserMeta", "runtimeMeta", "trackIndex", "editorialNote"];
-const researchTopicIds = [...researchData.matchAll(/"id": "(track-\\d+)"/g)].map((match) => match[1]);
+const researchTopicIds = [...researchData.matchAll(/"id": "(track-\d+)"/g)].map((match) => match[1]);
 const researchArticleFields = ["title", "why_it_matters", "definition_and_mechanism", "recent_developments", "maturity", "tradeoffs", "portfolio_experiment", "confidence", "sources", "source_type", "supports"];
 
 const failures = [];
 const researchRenderingIssues = [];
 if (researchTopicIds.length !== 10) researchRenderingIssues.push({ expectedTopics: 10, found: researchTopicIds.length });
-if ((researchPage.match(/localizedTopics\\.map\\(\\(topic, index\\) =>/g) ?? []).length !== 2) researchRenderingIssues.push({ issue: "Research page must render localizedTopics in both the overview and article sections." });
-if (/Research articles are currently maintained in English|researchTopics\\.map\\(\\(topic, index\\) =>/.test(researchPage)) researchRenderingIssues.push({ issue: "Research page still contains an English-only article fallback." });
+if ((researchPage.match(/localizedTopics\.map\(\(topic, index\) =>/g) ?? []).length !== 2) researchRenderingIssues.push({ issue: "Research page must render localizedTopics in both the overview and article sections." });
+if (/Research articles are currently maintained in English|researchTopics\.map\(\(topic, index\) =>/.test(researchPage)) researchRenderingIssues.push({ issue: "Research page still contains an English-only article fallback." });
 for (const locale of languages) {
   if (locale === "en") continue;
   const coreKeys = new Set([
@@ -108,13 +108,13 @@ for (const locale of languages) {
   const researchKeys = keysOf(localeResearch);
   const missingResearch = researchLabelKeys.filter((key) => !researchKeys.has(key));
   const localeResearchArticles = researchLocaleFiles[locale] ?? "";
-  const topicBlocks = [...localeResearchArticles.matchAll(/"(track-\\d+)":\\{/g)];
+  const topicBlocks = [...localeResearchArticles.matchAll(/"(track-\d+)":\{/g)];
   const missingResearchArticles = researchTopicIds.flatMap((id) => {
     const index = localeResearchArticles.indexOf(`"${id}":`);
     if (index < 0) return [id];
     const next = topicBlocks.find((match) => match.index > index + id.length + 3);
     const block = localeResearchArticles.slice(index, next?.index ?? localeResearchArticles.length);
-    return researchArticleFields.filter((field) => !new RegExp(`"${field}"\\\\s*:`).test(block)).map((field) => `${id}.${field}`);
+    return researchArticleFields.filter((field) => !new RegExp(`"${field}"\\s*:`).test(block)).map((field) => `${id}.${field}`);
   });
   const emptyResearch = researchLabelKeys.filter((key) => new RegExp("(?:^|[,\\n])\\s*" + key + "\\s*:\\s*[\"']\\s*[\"']").test(localeResearch));
   const missingExpansionPages = ["story", "services"].filter((key) => !expansionKeys.has(key));
