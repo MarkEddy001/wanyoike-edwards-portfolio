@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import PortfolioInteriorLayout from "@/components/site/PortfolioInteriorLayout";
 import { isLocale, type Locale } from "@/lib/i18n/locales";
 import { researchAsOf, researchTopics } from "@/lib/research/research-data";
+import { researchTranslations } from "@/lib/research/research-translations";
 
 type ResearchCopy = {
   eyebrow: string; title: string; description: string; scopeNote: string;
@@ -18,7 +19,7 @@ const copy: Record<Locale, ResearchCopy> = {
     eyebrow: "Research / AI systems / engineering radar",
     title: "AI research, translated into engineering decisions.",
     description: "A maintained research library covering the systems, protocols, models and infrastructure shaping modern AI engineering. Each track connects primary-source evidence to practical trade-offs and a reproducible portfolio experiment.",
-    scopeNote: "Research articles are currently maintained in English so technical terms, source quotations and release details remain precise. Navigation and the surrounding portfolio remain available in all 11 supported languages.",
+    scopeNote: "Research articles are available in the selected language. Original source titles, publishers, dates and links remain unchanged so references stay traceable.",
     overview: "Technology radar",
     tracks: "Ten research tracks",
     toolsTitle: "Browser agents and modern JavaScript tooling",
@@ -38,7 +39,7 @@ const copy: Record<Locale, ResearchCopy> = {
   "zh-CN": {
     eyebrow: "研究 / AI 系统 / 技术雷达", title: "将 AI 研究转化为工程决策。",
     description: "持续维护的研究库，涵盖现代 AI 工程中的系统、协议、模型与基础设施。每个主题都将一手资料与工程权衡及可复现实验联系起来。",
-    scopeNote: "为确保技术术语、来源引文和版本信息准确，研究正文目前以英文维护。导航和作品集其余部分支持全部 11 种语言。",
+    scopeNote: "研究正文现已提供所选语言版本。为确保引用可追溯，原始来源标题、出版方、日期和链接保持不变。",
     overview: "技术雷达", tracks: "十个研究方向", toolsTitle: "浏览器代理与现代 JavaScript 工具",
     toolsIntro: "两种技术都能驱动浏览器，容易混淆，但解决的问题不同，应分别评估。",
     browserTitle: "Browser Use — 由代理驱动的浏览器操作",
@@ -54,7 +55,7 @@ const copy: Record<Locale, ResearchCopy> = {
   ja: {
     eyebrow: "研究 / AIシステム / 技術レーダー", title: "AI研究をエンジニアリングの意思決定へ。",
     description: "現代のAIエンジニアリングを形作るシステム、プロトコル、モデル、インフラを扱う継続的な研究ライブラリです。各テーマを一次資料、技術的なトレードオフ、再現可能な実験につなげます。",
-    scopeNote: "技術用語、出典、リリース情報の正確さを保つため、研究本文は現在英語で管理しています。ナビゲーションとポートフォリオの周辺部分は11言語に対応します。",
+    scopeNote: "研究本文は選択した言語で表示されます。出典を追跡できるよう、元の資料タイトル、発行元、日付、リンクは変更していません。",
     overview: "テクノロジーレーダー", tracks: "10の研究トラック", toolsTitle: "ブラウザーエージェントと最新JavaScriptツール",
     toolsIntro: "どちらもブラウザーを操作できますが、目的は異なるため、別々に評価する必要があります。",
     browserTitle: "Browser Use — エージェント主導のブラウザー操作",
@@ -70,7 +71,7 @@ const copy: Record<Locale, ResearchCopy> = {
   ar: {
     eyebrow: "بحث / أنظمة الذكاء الاصطناعي / رادار التقنية", title: "تحويل أبحاث الذكاء الاصطناعي إلى قرارات هندسية.",
     description: "مكتبة بحثية متجددة تغطي الأنظمة والبروتوكولات والنماذج والبنية التحتية التي تشكل هندسة الذكاء الاصطناعي الحديثة. يربط كل مسار المصادر الأولية بالمفاضلات العملية وتجربة قابلة لإعادة التنفيذ.",
-    scopeNote: "تُحفظ المقالات البحثية حالياً باللغة الإنجليزية للحفاظ على دقة المصطلحات والمصادر وإصدارات البرامج. تظل الواجهة المحيطة متاحة باللغات الإحدى عشرة.",
+    scopeNote: "تتوفر نصوص المقالات البحثية باللغة المحددة. وللحفاظ على إمكانية تتبع المراجع، تبقى عناوين المصادر الأصلية والناشرون والتواريخ والروابط كما هي.",
     overview: "رادار التقنية", tracks: "عشرة مسارات بحثية", toolsTitle: "وكلاء المتصفح وأدوات JavaScript الحديثة",
     toolsIntro: "يمكن للتقنيتين التحكم في المتصفح، لكنهما تحلان مشكلتين مختلفتين ويجب تقييمهما بشكل منفصل.",
     browserTitle: "Browser Use — تشغيل المتصفح بواسطة الوكلاء",
@@ -86,7 +87,7 @@ const copy: Record<Locale, ResearchCopy> = {
   es: {
     eyebrow: "Investigación / sistemas de IA / radar tecnológico", title: "Convertir la investigación en IA en decisiones de ingeniería.",
     description: "Una biblioteca de investigación mantenida sobre sistemas, protocolos, modelos e infraestructura que están dando forma a la ingeniería moderna de IA. Cada tema conecta fuentes primarias con compromisos técnicos y un experimento reproducible.",
-    scopeNote: "Los artículos de investigación se mantienen actualmente en inglés para conservar la precisión de los términos técnicos, las fuentes y las versiones. La navegación y el resto del portafolio siguen disponibles en los 11 idiomas.",
+    scopeNote: "Los artículos de investigación están disponibles en el idioma seleccionado. Los títulos originales de las fuentes, sus editoriales, las fechas y los enlaces se conservan para facilitar la trazabilidad de las referencias.",
     overview: "Radar tecnológico", tracks: "Diez líneas de investigación", toolsTitle: "Agentes de navegador y herramientas modernas de JavaScript",
     toolsIntro: "Ambas tecnologías pueden controlar un navegador, pero resuelven problemas distintos y deben evaluarse por separado.",
     browserTitle: "Browser Use — navegación impulsada por agentes",
@@ -102,7 +103,7 @@ const copy: Record<Locale, ResearchCopy> = {
   fr: {
     eyebrow: "Recherche / systèmes IA / radar technologique", title: "Transformer la recherche en IA en décisions d’ingénierie.",
     description: "Une bibliothèque de recherche suivie sur les systèmes, protocoles, modèles et infrastructures qui façonnent l’ingénierie moderne de l’IA. Chaque sujet relie des sources primaires aux compromis techniques et à une expérience reproductible.",
-    scopeNote: "Les articles de recherche sont actuellement rédigés en anglais afin de préserver la précision des termes techniques, des sources et des versions. La navigation et le reste du portfolio restent disponibles dans les 11 langues.",
+    scopeNote: "Les articles de recherche sont disponibles dans la langue sélectionnée. Les titres originaux des sources, les éditeurs, les dates et les liens sont conservés afin de garantir la traçabilité des références.",
     overview: "Radar technologique", tracks: "Dix axes de recherche", toolsTitle: "Agents de navigateur et outils JavaScript modernes",
     toolsIntro: "Les deux technologies peuvent piloter un navigateur, mais elles répondent à des besoins différents et doivent être évaluées séparément.",
     browserTitle: "Browser Use — navigation pilotée par agent",
@@ -118,7 +119,7 @@ const copy: Record<Locale, ResearchCopy> = {
   pt: {
     eyebrow: "Pesquisa / sistemas de IA / radar tecnológico", title: "Transformar pesquisa em IA em decisões de engenharia.",
     description: "Uma biblioteca de pesquisa mantida sobre sistemas, protocolos, modelos e infraestrutura que moldam a engenharia moderna de IA. Cada tema conecta fontes primárias a compromissos técnicos e a uma experiência reproduzível.",
-    scopeNote: "Os artigos de pesquisa são mantidos atualmente em inglês para preservar a precisão dos termos técnicos, fontes e versões. A navegação e o restante do portfólio continuam disponíveis nos 11 idiomas.",
+    scopeNote: "Os artigos de pesquisa estão disponíveis no idioma selecionado. Os títulos originais das fontes, os editores, as datas e os links são mantidos para que as referências continuem rastreáveis.",
     overview: "Radar tecnológico", tracks: "Dez trilhas de pesquisa", toolsTitle: "Agentes de navegador e ferramentas modernas de JavaScript",
     toolsIntro: "As duas tecnologias podem controlar um navegador, mas resolvem problemas diferentes e devem ser avaliadas separadamente.",
     browserTitle: "Browser Use — navegação conduzida por agentes",
@@ -134,7 +135,7 @@ const copy: Record<Locale, ResearchCopy> = {
   ko: {
     eyebrow: "연구 / AI 시스템 / 기술 레이더", title: "AI 연구를 엔지니어링 의사결정으로 연결합니다.",
     description: "현대 AI 엔지니어링을 형성하는 시스템, 프로토콜, 모델 및 인프라를 다루는 지속적인 연구 라이브러리입니다. 각 주제는 1차 자료, 기술적 절충점, 재현 가능한 실험을 연결합니다.",
-    scopeNote: "기술 용어와 출처, 릴리스 정보를 정확하게 유지하기 위해 연구 본문은 현재 영어로 관리합니다. 탐색 메뉴와 포트폴리오의 나머지 부분은 11개 언어를 지원합니다.",
+    scopeNote: "연구 본문은 선택한 언어로 제공됩니다. 참고 자료의 추적 가능성을 위해 원본 출처 제목, 발행처, 날짜 및 링크는 변경하지 않습니다.",
     overview: "기술 레이더", tracks: "10개 연구 트랙", toolsTitle: "브라우저 에이전트와 최신 JavaScript 도구",
     toolsIntro: "두 기술 모두 브라우저를 제어할 수 있지만 해결하는 문제는 다르므로 별도로 평가해야 합니다.",
     browserTitle: "Browser Use — 에이전트 기반 브라우저 작업",
@@ -150,7 +151,7 @@ const copy: Record<Locale, ResearchCopy> = {
   de: {
     eyebrow: "Forschung / KI-Systeme / Technologieradar", title: "KI-Forschung in technische Entscheidungen übersetzen.",
     description: "Eine gepflegte Forschungsbibliothek zu Systemen, Protokollen, Modellen und Infrastruktur, die modernes KI-Engineering prägen. Jeder Schwerpunkt verbindet Primärquellen mit technischen Abwägungen und einem reproduzierbaren Experiment.",
-    scopeNote: "Die Forschungsartikel werden derzeit auf Englisch gepflegt, damit Fachbegriffe, Quellen und Versionsangaben präzise bleiben. Navigation und übriges Portfolio sind weiterhin in allen 11 unterstützten Sprachen verfügbar.",
+    scopeNote: "Die Forschungsartikel sind in der ausgewählten Sprache verfügbar. Originaltitel der Quellen, Herausgeber, Datumsangaben und Links bleiben erhalten, damit die Referenzen nachvollziehbar sind.",
     overview: "Technologieradar", tracks: "Zehn Forschungsschwerpunkte", toolsTitle: "Browser-Agenten und moderne JavaScript-Werkzeuge",
     toolsIntro: "Beide Technologien können einen Browser steuern, lösen aber unterschiedliche Probleme und sollten getrennt bewertet werden.",
     browserTitle: "Browser Use — agentengesteuerte Browserarbeit",
@@ -166,7 +167,7 @@ const copy: Record<Locale, ResearchCopy> = {
   hi: {
     eyebrow: "अनुसंधान / AI सिस्टम / तकनीकी रडार", title: "AI अनुसंधान को इंजीनियरिंग निर्णयों में बदलना।",
     description: "आधुनिक AI इंजीनियरिंग को आकार देने वाले सिस्टम, प्रोटोकॉल, मॉडल और इंफ्रास्ट्रक्चर पर एक अद्यतन शोध लाइब्रेरी। हर विषय प्राथमिक स्रोतों को व्यावहारिक तकनीकी विकल्पों और दोहराए जा सकने वाले प्रयोग से जोड़ता है।",
-    scopeNote: "तकनीकी शब्दों, स्रोतों और संस्करण विवरणों की सटीकता बनाए रखने के लिए शोध लेख फिलहाल अंग्रेज़ी में रखे गए हैं। नेविगेशन और पोर्टफोलियो के बाकी हिस्से सभी 11 भाषाओं में उपलब्ध हैं।",
+    scopeNote: "शोध लेख चुनी गई भाषा में उपलब्ध हैं। संदर्भों की जाँच योग्य स्थिति बनाए रखने के लिए मूल स्रोत शीर्षक, प्रकाशक, तिथियाँ और लिंक अपरिवर्तित रखे गए हैं।",
     overview: "टेक्नोलॉजी रडार", tracks: "दस शोध ट्रैक", toolsTitle: "ब्राउज़र एजेंट और आधुनिक JavaScript टूलिंग",
     toolsIntro: "दोनों तकनीकें ब्राउज़र नियंत्रित कर सकती हैं, लेकिन इनके उद्देश्य अलग हैं और इन्हें अलग-अलग परखना चाहिए।",
     browserTitle: "Browser Use — एजेंट द्वारा ब्राउज़र संचालन",
@@ -182,7 +183,7 @@ const copy: Record<Locale, ResearchCopy> = {
   it: {
     eyebrow: "Ricerca / sistemi AI / radar tecnologico", title: "Trasformare la ricerca sull’AI in decisioni ingegneristiche.",
     description: "Una biblioteca di ricerca aggiornata sui sistemi, protocolli, modelli e infrastrutture che stanno plasmando l’ingegneria AI moderna. Ogni tema collega fonti primarie, compromessi tecnici ed esperimenti riproducibili.",
-    scopeNote: "Gli articoli di ricerca sono attualmente mantenuti in inglese per preservare la precisione dei termini tecnici, delle fonti e delle versioni. La navigazione e il resto del portfolio restano disponibili in tutte le 11 lingue.",
+    scopeNote: "Gli articoli di ricerca sono disponibili nella lingua selezionata. I titoli originali delle fonti, gli editori, le date e i link restano invariati per mantenere tracciabili i riferimenti.",
     overview: "Radar tecnologico", tracks: "Dieci filoni di ricerca", toolsTitle: "Agenti browser e strumenti JavaScript moderni",
     toolsIntro: "Entrambe le tecnologie possono controllare un browser, ma risolvono problemi diversi e vanno valutate separatamente.",
     browserTitle: "Browser Use — attività browser guidate da agenti",
@@ -236,7 +237,21 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 export default async function ResearchPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale: rawLocale } = await params;
   const locale = isLocale(rawLocale) ? rawLocale : "en";
-  const ui = { ...(labels[locale] ?? defaultCopy), ...pageLabels[locale] };
+  const ui = { ...labels[locale], ...pageLabels[locale] };
+  const localizedTopics = locale === "en"
+    ? researchTopics
+    : researchTopics.map((topic) => {
+        const translated = researchTranslations[locale].topics[topic.id];
+        if (!translated) throw new Error(`Missing ${locale} research translation for ${topic.id}`);
+        return {
+          ...topic,
+          ...translated,
+          sources: topic.sources.map((source, index) => ({
+            ...source,
+            ...translated.sources[index],
+          })),
+        };
+      });
 
   return (
     <PortfolioInteriorLayout locale={locale} eyebrow={ui.eyebrow} title={ui.title} description={ui.description}>
@@ -257,7 +272,7 @@ export default async function ResearchPage({ params }: { params: Promise<{ local
           <span className="text-xs text-subtle">01—10 / {ui.trackIndex}</span>
         </div>
         <div className="mt-7 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
-          {researchTopics.map((topic, index) => (
+          {localizedTopics.map((topic, index) => (
             <a key={topic.id} href={`#${topic.id}`} className="group rounded-md border border-line bg-elev p-5 transition-colors hover:border-line-strong hover:bg-elev-2">
               <div className="flex items-center justify-between gap-3">
                 <span className="font-mono text-xs text-subtle">{String(index + 1).padStart(2, "0")} / 10</span>
@@ -304,7 +319,7 @@ export default async function ResearchPage({ params }: { params: Promise<{ local
       <section className="mt-16">
         <h2 className="text-2xl font-semibold">{ui.tracks}</h2>
         <div className="mt-7 space-y-4">
-          {researchTopics.map((topic, index) => (
+          {localizedTopics.map((topic, index) => (
             <details id={topic.id} key={topic.id} className="group scroll-mt-24 rounded-md border border-line bg-elev">
               <summary className="flex cursor-pointer list-none items-start gap-4 p-5 marker:hidden sm:p-7">
                 <span className="mt-1 font-mono text-sm text-subtle">{String(index + 1).padStart(2, "0")}</span>
