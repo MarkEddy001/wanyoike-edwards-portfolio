@@ -27,7 +27,7 @@ export type ResearchLocaleTranslation = {
   topics: Record<string, ResearchTopicTranslation>;
 };
 
-export const researchTranslations = {
+export const researchTranslations: Record<Exclude<Locale, "en">, ResearchLocaleTranslation> = {
   "zh-CN": zhCN,
   ja,
   ar,
@@ -38,4 +38,4 @@ export const researchTranslations = {
   de,
   hi,
   it,
-} satisfies Record<Exclude<Locale, "en">, ResearchLocaleTranslation>;
+};
