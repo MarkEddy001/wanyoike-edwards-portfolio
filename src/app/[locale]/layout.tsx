@@ -18,6 +18,10 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl()),
   title: "Wanyoike Mark Edwards",
   applicationName: "Wanyoike Mark Edwards Portfolio",
+  icons: {
+    icon: [{ url: "/favicon.svg", type: "image/svg+xml" }],
+    shortcut: "/favicon.svg",
+  },
   keywords: [
     "Wanyoike Mark Edwards",
     "software engineering",
