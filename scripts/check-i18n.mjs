@@ -13,6 +13,7 @@ const homeControls = read("../src/components/i18n/home-controls-content.ts");
 const experienceContent = read("../src/components/i18n/experience-content.ts");
 const interiorContent = read("../src/lib/i18n/interior-page-content.ts");
 const portfolioExpansionContent = read("../src/lib/i18n/portfolio-expansion-content.ts");
+const researchPage = read("../src/app/[locale]/research/page.tsx");
 
 function objectEnd(source, open) {
   let depth = 0;
@@ -70,6 +71,8 @@ const englishHome = keysOf(localeObject(homeTranslations, "en") ?? "");
 const englishExperience = keysOf(objectAfter(experienceContent, "const en:"));
 const interiorTranslations = objectAfter(interiorContent, "const translations:");
 const portfolioExpansionTranslations = objectAfter(portfolioExpansionContent, "const translations:");
+const researchPageTranslations = objectAfter(researchPage, "const pageLabels:");
+const researchLabelKeys = ["fieldNote", "agentBrowserMeta", "runtimeMeta", "trackIndex", "editorialNote"];
 
 const failures = [];
 for (const locale of languages) {
@@ -93,9 +96,13 @@ for (const locale of languages) {
   const interiorKeys = keysOf(localeObject(interiorTranslations, locale) ?? "");
   const missingInteriorPages = ["services", "story"].filter((key) => !interiorKeys.has(key));
   const expansionKeys = keysOf(localeObject(portfolioExpansionTranslations, locale) ?? "");
+  const localeResearch = localeObject(researchPageTranslations, locale) ?? "";
+  const researchKeys = keysOf(localeResearch);
+  const missingResearch = researchLabelKeys.filter((key) => !researchKeys.has(key));
+  const emptyResearch = researchLabelKeys.filter((key) => new RegExp("(?:^|[,\\n])\\s*" + key + "\\s*:\\s*[\"']\\s*[\"']").test(localeResearch));
   const missingExpansionPages = ["story", "services"].filter((key) => !expansionKeys.has(key));
-  if (missingCore.length || missingHome.length || missingHomepage.length || missingExperience.length || missingInteriorPages.length || missingExpansionPages.length) {
-    failures.push({ locale, missingCore, missingHome, missingHomepage, missingExperience, missingInteriorPages, missingExpansionPages });
+  if (missingCore.length || missingHome.length || missingHomepage.length || missingExperience.length || missingInteriorPages.length || missingExpansionPages.length || missingResearch.length || emptyResearch.length) {
+    failures.push({ locale, missingCore, missingHome, missingHomepage, missingExperience, missingInteriorPages, missingExpansionPages, missingResearch, emptyResearch });
   }
 }
 
