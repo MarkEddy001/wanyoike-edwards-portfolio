@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import PortfolioInteriorLayout from "@/components/site/PortfolioInteriorLayout";
 import { isLocale, type Locale } from "@/lib/i18n/locales";
-import { researchAsOf, researchEditorialNote, researchTopics } from "@/lib/research/research-data";
+import { researchAsOf, researchTopics } from "@/lib/research/research-data";
 
 type ResearchCopy = {
   eyebrow: string; title: string; description: string; scopeNote: string;
@@ -197,6 +197,28 @@ const copy: Record<Locale, ResearchCopy> = {
   }
 };
 
+type ResearchPageLabels = {
+  fieldNote: string;
+  agentBrowserMeta: string;
+  runtimeMeta: string;
+  trackIndex: string;
+  editorialNote: string;
+};
+
+const pageLabels: Record<Locale, ResearchPageLabels> = {
+  en: { fieldNote: "FIELD NOTE / BROWSER AUTOMATION", agentBrowserMeta: "AGENT BROWSER / PYTHON / CDP", runtimeMeta: "JAVASCRIPT / TYPESCRIPT / RUNTIME", trackIndex: "RESEARCH INDEX", editorialNote: "This library selects ten developments from primary sources. Dates distinguish releases, announcements and documentation updates; maturity assessments are engineering judgments, not guarantees. Vendor benchmarks are not independent validation. Experiments should use synthetic or properly authorized data and account for local language, hardware, network and cost constraints. This is not a legal-compliance assessment." },
+  "zh-CN": { fieldNote: "专题说明 / 浏览器自动化", agentBrowserMeta: "代理浏览器 / Python / CDP", runtimeMeta: "JavaScript / TypeScript / 运行时", trackIndex: "研究索引", editorialNote: "本研究库从一手资料中选取十项技术进展。日期区分软件发布、公告和文档更新；成熟度判断属于工程评估，并非保证。厂商基准测试不等于独立验证。实验应使用合成数据或获得适当授权的数据，并考虑本地语言、硬件、网络和成本限制。本文不是法律合规评估。" },
+  ja: { fieldNote: "フィールドノート / ブラウザー自動化", agentBrowserMeta: "エージェントブラウザー / Python / CDP", runtimeMeta: "JavaScript / TypeScript / ランタイム", trackIndex: "研究インデックス", editorialNote: "この研究ライブラリは一次資料に基づき10件の動向を選定しています。日付はリリース、発表、文書更新を区別します。成熟度は工学的評価であり保証ではありません。ベンダーのベンチマークは独立検証ではありません。実験では合成データまたは適切な許諾を得たデータを使い、現地の言語、ハードウェア、ネットワーク、コストの制約を考慮してください。法令遵守評価ではありません。" },
+  ar: { fieldNote: "ملاحظة ميدانية / أتمتة المتصفح", agentBrowserMeta: "متصفح الوكلاء / Python / CDP", runtimeMeta: "JavaScript / TypeScript / بيئة التشغيل", trackIndex: "فهرس الأبحاث", editorialNote: "تختار هذه المكتبة عشرة تطورات استناداً إلى مصادر أولية. تميز التواريخ بين الإصدارات والإعلانات وتحديثات الوثائق؛ وتقييمات النضج أحكام هندسية وليست ضمانات. معايير الموردين ليست تحققاً مستقلاً. ينبغي أن تستخدم التجارب بيانات اصطناعية أو مصرحاً بها، وأن تراعي اللغة والأجهزة والشبكات والتكلفة محلياً. هذا ليس تقييماً للامتثال القانوني." },
+  es: { fieldNote: "NOTA DE CAMPO / AUTOMATIZACIÓN DEL NAVEGADOR", agentBrowserMeta: "NAVEGADOR DE AGENTES / PYTHON / CDP", runtimeMeta: "JAVASCRIPT / TYPESCRIPT / RUNTIME", trackIndex: "ÍNDICE DE INVESTIGACIÓN", editorialNote: "Esta biblioteca selecciona diez avances a partir de fuentes primarias. Las fechas distinguen lanzamientos, anuncios y actualizaciones de documentación; las evaluaciones de madurez son criterios de ingeniería, no garantías. Las métricas de proveedores no constituyen una validación independiente. Los experimentos deben usar datos sintéticos o debidamente autorizados y considerar las limitaciones locales de idioma, hardware, red y coste. Esto no es una evaluación de cumplimiento legal." },
+  fr: { fieldNote: "NOTE DE TERRAIN / AUTOMATISATION DU NAVIGATEUR", agentBrowserMeta: "NAVIGATEUR D’AGENTS / PYTHON / CDP", runtimeMeta: "JAVASCRIPT / TYPESCRIPT / RUNTIME", trackIndex: "INDEX DE RECHERCHE", editorialNote: "Cette bibliothèque sélectionne dix évolutions à partir de sources primaires. Les dates distinguent les publications, annonces et mises à jour documentaires ; les évaluations de maturité sont des jugements d’ingénierie, pas des garanties. Les benchmarks des fournisseurs ne constituent pas une validation indépendante. Les expériences doivent utiliser des données synthétiques ou dûment autorisées et tenir compte des contraintes locales de langue, matériel, réseau et coût. Ceci n’est pas une évaluation de conformité juridique." },
+  pt: { fieldNote: "NOTA DE CAMPO / AUTOMAÇÃO DO NAVEGADOR", agentBrowserMeta: "NAVEGADOR DE AGENTES / PYTHON / CDP", runtimeMeta: "JAVASCRIPT / TYPESCRIPT / RUNTIME", trackIndex: "ÍNDICE DE PESQUISA", editorialNote: "Esta biblioteca seleciona dez avanços com base em fontes primárias. As datas distinguem lançamentos, anúncios e atualizações de documentação; as avaliações de maturidade são juízos de engenharia, não garantias. Métricas de fornecedores não são validação independente. As experiências devem usar dados sintéticos ou devidamente autorizados e considerar as limitações locais de idioma, hardware, rede e custo. Isto não é uma avaliação de conformidade legal." },
+  ko: { fieldNote: "현장 노트 / 브라우저 자동화", agentBrowserMeta: "에이전트 브라우저 / Python / CDP", runtimeMeta: "JavaScript / TypeScript / 런타임", trackIndex: "연구 색인", editorialNote: "이 연구 라이브러리는 1차 자료를 바탕으로 열 가지 기술 동향을 선정합니다. 날짜는 출시, 발표 및 문서 업데이트를 구분합니다. 성숙도 평가는 보장이 아닌 엔지니어링 판단입니다. 공급업체 벤치마크는 독립적인 검증이 아닙니다. 실험에는 합성 데이터 또는 적절한 승인을 받은 데이터를 사용하고 현지 언어, 하드웨어, 네트워크 및 비용 제약을 고려해야 합니다. 이는 법률 준수 평가가 아닙니다." },
+  de: { fieldNote: "FELDNOTIZ / BROWSER-AUTOMATISIERUNG", agentBrowserMeta: "AGENTEN-BROWSER / PYTHON / CDP", runtimeMeta: "JAVASCRIPT / TYPESCRIPT / RUNTIME", trackIndex: "RECHERCHEINDEX", editorialNote: "Diese Bibliothek wählt zehn Entwicklungen anhand von Primärquellen aus. Die Datumsangaben unterscheiden Veröffentlichungen, Ankündigungen und Dokumentationsupdates; Reifegradbewertungen sind technische Einschätzungen, keine Garantien. Anbieter-Benchmarks sind keine unabhängige Validierung. Experimente sollten synthetische oder ordnungsgemäß freigegebene Daten verwenden und lokale Sprach-, Hardware-, Netzwerk- und Kostenbeschränkungen berücksichtigen. Dies ist keine rechtliche Compliance-Prüfung." },
+  hi: { fieldNote: "फील्ड नोट / ब्राउज़र ऑटोमेशन", agentBrowserMeta: "एजेंट ब्राउज़र / Python / CDP", runtimeMeta: "JavaScript / TypeScript / रनटाइम", trackIndex: "अनुसंधान सूची", editorialNote: "यह शोध पुस्तकालय प्राथमिक स्रोतों के आधार पर दस तकनीकी विकास चुनता है। तिथियाँ रिलीज़, घोषणाओं और दस्तावेज़ अपडेट में अंतर बताती हैं; परिपक्वता संबंधी आकलन इंजीनियरिंग निर्णय हैं, गारंटी नहीं। विक्रेता के बेंचमार्क स्वतंत्र सत्यापन नहीं हैं। प्रयोगों में सिंथेटिक या उचित अनुमति वाले डेटा का उपयोग करें और स्थानीय भाषा, हार्डवेयर, नेटवर्क तथा लागत की सीमाओं को ध्यान में रखें। यह कानूनी अनुपालन मूल्यांकन नहीं है।" },
+  it: { fieldNote: "NOTA DI CAMPO / AUTOMAZIONE DEL BROWSER", agentBrowserMeta: "BROWSER AGENTI / PYTHON / CDP", runtimeMeta: "JAVASCRIPT / TYPESCRIPT / RUNTIME", trackIndex: "INDICE DELLA RICERCA", editorialNote: "Questa biblioteca seleziona dieci sviluppi sulla base di fonti primarie. Le date distinguono rilasci, annunci e aggiornamenti della documentazione; le valutazioni di maturità sono giudizi ingegneristici, non garanzie. I benchmark dei fornitori non costituiscono una verifica indipendente. Gli esperimenti devono usare dati sintetici o debitamente autorizzati e considerare i vincoli locali di lingua, hardware, rete e costi. Questa non è una valutazione di conformità legale." }
+};
+
 const labels = copy;
 const defaultCopy = copy.en;
 
@@ -214,14 +236,14 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 export default async function ResearchPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale: rawLocale } = await params;
   const locale = isLocale(rawLocale) ? rawLocale : "en";
-  const ui = labels[locale] ?? defaultCopy;
+  const ui = { ...labels[locale] ?? defaultCopy, ...pageLabels[locale] };
 
   return (
     <PortfolioInteriorLayout locale={locale} eyebrow={ui.eyebrow} title={ui.title} description={ui.description}>
       <section className="mb-12 border-y border-line py-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <p className="text-xs font-semibold uppercase tracking-[.18em] text-subtle">{ui.reviewed}: {researchAsOf}</p>
-          <p className="text-xs text-muted">10 tracks · primary-source research</p>
+          <p className="text-xs text-muted">10 {ui.tracks.toLowerCase()} · {ui.indexMeta}</p>
         </div>
         <p className="mt-4 max-w-4xl text-sm leading-7 text-muted">{ui.scopeNote}</p>
       </section>
@@ -232,7 +254,7 @@ export default async function ResearchPage({ params }: { params: Promise<{ local
             <p className="text-xs font-semibold uppercase tracking-[.2em] text-subtle">{ui.overview}</p>
             <h2 className="mt-2 text-2xl font-semibold">{ui.tracks}</h2>
           </div>
-          <span className="text-xs text-subtle">01—10 / RESEARCH INDEX</span>
+          <span className="text-xs text-subtle">01—10 / {ui.trackIndex}</span>
         </div>
         <div className="mt-7 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
           {researchTopics.map((topic, index) => (
@@ -250,12 +272,12 @@ export default async function ResearchPage({ params }: { params: Promise<{ local
       </section>
 
       <section className="mt-16 border-y border-line py-10">
-        <p className="text-xs font-semibold uppercase tracking-[.2em] text-subtle">FIELD NOTE / BROWSER AUTOMATION</p>
+        <p className="text-xs font-semibold uppercase tracking-[.2em] text-subtle">{ui.fieldNote}</p>
         <h2 className="mt-3 text-2xl font-semibold">{ui.toolsTitle}</h2>
         <p className="mt-3 max-w-3xl leading-7 text-muted">{ui.toolsIntro}</p>
         <div className="mt-7 grid gap-5 lg:grid-cols-2">
           <article className="rounded-md border border-line bg-elev p-6">
-            <p className="text-xs font-semibold uppercase tracking-[.16em] text-subtle">AGENT BROWSER / PYTHON / CDP</p>
+            <p className="text-xs font-semibold uppercase tracking-[.16em] text-subtle">{ui.agentBrowserMeta}</p>
             <h3 className="mt-3 text-xl font-semibold">{ui.browserTitle}</h3>
             <p className="mt-4 text-sm leading-7 text-muted">{ui.browserBody}</p>
             <div className="mt-5 flex flex-wrap gap-4 text-sm">
@@ -264,7 +286,7 @@ export default async function ResearchPage({ params }: { params: Promise<{ local
             </div>
           </article>
           <article className="rounded-md border border-line bg-elev p-6">
-            <p className="text-xs font-semibold uppercase tracking-[.16em] text-subtle">JAVASCRIPT / TYPESCRIPT / RUNTIME</p>
+            <p className="text-xs font-semibold uppercase tracking-[.16em] text-subtle">{ui.runtimeMeta}</p>
             <h3 className="mt-3 text-xl font-semibold">{ui.bunTitle}</h3>
             <p className="mt-4 text-sm leading-7 text-muted">{ui.bunBody}</p>
             <div className="mt-5 flex flex-wrap gap-4 text-sm">
@@ -345,7 +367,7 @@ export default async function ResearchPage({ params }: { params: Promise<{ local
 
       <section className="mt-16 border-t border-line pt-8">
         <h2 className="text-xl font-semibold">{ui.confidence}</h2>
-        <p className="mt-3 max-w-4xl text-sm leading-7 text-muted">{researchEditorialNote}</p>
+        <p className="mt-3 max-w-4xl text-sm leading-7 text-muted">{ui.editorialNote}</p>
       </section>
     </PortfolioInteriorLayout>
   );
