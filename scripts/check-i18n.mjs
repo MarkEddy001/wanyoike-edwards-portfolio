@@ -44,7 +44,7 @@ function objectAfter(source, marker) {
 
 function localeObject(source, locale) {
   const key = locale === "zh-CN" ? '"zh-CN"' : locale;
-  const match = new RegExp('(?:^|\\n)\\s*' + key + '\\s*:\\s*\{').exec(source);
+  const match = new RegExp('(?:^|\\n)\\s*' + key + '\\s*:\\{').exec(source);
   if (!match) return null;
   const open = source.indexOf("{", match.index + match[0].length - 1);
   return source.slice(open, objectEnd(source, open) + 1);
@@ -55,7 +55,7 @@ function keysOf(object) {
 }
 
 const languages = [...localeConfig.matchAll(/\{ code: "([^"]+)"/g)].map((match) => match[1]);
-const englishCore = keysOf(objectAfter(provider, "const en: Record<CoreMessageKey, string> ="));
+const researchLocaleFiles = Object.fromEntries(languages.filter((locale) => locale !== "en").map((locale) => [locale, read("../src/lib/research/translations/" + locale + ".ts")]));
 const dictionaries = objectAfter(provider, "const dictionaries:");
 const extended = objectAfter(provider, "const extendedTranslations:");
 const homeTranslations = objectAfter(home, "export const homeContentTranslations");
