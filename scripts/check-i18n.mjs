@@ -56,6 +56,7 @@ function keysOf(object) {
 
 const languages = [...localeConfig.matchAll(/\{ code: "([^"]+)"/g)].map((match) => match[1]);
 const researchLocaleFiles = Object.fromEntries(languages.filter((locale) => locale !== "en").map((locale) => [locale, read("../src/lib/research/translations/" + locale + ".ts")]));
+const englishCore = keysOf(objectAfter(provider, "const en: Record<CoreMessageKey, string> ="));
 const dictionaries = objectAfter(provider, "const dictionaries:");
 const extended = objectAfter(provider, "const extendedTranslations:");
 const homeTranslations = objectAfter(home, "export const homeContentTranslations");
