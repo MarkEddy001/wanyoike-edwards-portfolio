@@ -236,14 +236,14 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 export default async function ResearchPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale: rawLocale } = await params;
   const locale = isLocale(rawLocale) ? rawLocale : "en";
-  const ui = { ...labels[locale] ?? defaultCopy, ...pageLabels[locale] };
+  const ui = { ...(labels[locale] ?? defaultCopy), ...pageLabels[locale] };
 
   return (
     <PortfolioInteriorLayout locale={locale} eyebrow={ui.eyebrow} title={ui.title} description={ui.description}>
       <section className="mb-12 border-y border-line py-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <p className="text-xs font-semibold uppercase tracking-[.18em] text-subtle">{ui.reviewed}: {researchAsOf}</p>
-          <p className="text-xs text-muted">10 {ui.tracks.toLowerCase()} · {ui.indexMeta}</p>
+          <p className="text-xs text-muted">{ui.tracks} · {ui.trackIndex}</p>
         </div>
         <p className="mt-4 max-w-4xl text-sm leading-7 text-muted">{ui.scopeNote}</p>
       </section>
