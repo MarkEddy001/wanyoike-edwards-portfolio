@@ -15,7 +15,6 @@ const interiorContent = read("../src/lib/i18n/interior-page-content.ts");
 const portfolioExpansionContent = read("../src/lib/i18n/portfolio-expansion-content.ts");
 const researchPage = read("../src/app/[locale]/research/page.tsx");
 const researchData = read("../src/lib/research/research-data.ts");
-const researchLocaleFiles = Object.fromEntries(languages.filter((locale) => locale !== "en").map((locale) => [locale, read("../src/lib/research/translations/" + locale + ".ts")]));
 
 function objectEnd(source, open) {
   let depth = 0;
