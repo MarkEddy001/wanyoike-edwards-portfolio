@@ -14,6 +14,8 @@ const experienceContent = read("../src/components/i18n/experience-content.ts");
 const interiorContent = read("../src/lib/i18n/interior-page-content.ts");
 const portfolioExpansionContent = read("../src/lib/i18n/portfolio-expansion-content.ts");
 const researchPage = read("../src/app/[locale]/research/page.tsx");
+const researchData = read("../src/lib/research/research-data.ts");
+const researchLocaleFiles = Object.fromEntries(languages.filter((locale) => locale !== "en").map((locale) => [locale, read("../src/lib/research/translations/" + locale + ".ts")]));
 
 function objectEnd(source, open) {
   let depth = 0;
@@ -73,8 +75,14 @@ const interiorTranslations = objectAfter(interiorContent, "const translations:")
 const portfolioExpansionTranslations = objectAfter(portfolioExpansionContent, "const translations:");
 const researchPageTranslations = objectAfter(researchPage, "const pageLabels:");
 const researchLabelKeys = ["fieldNote", "agentBrowserMeta", "runtimeMeta", "trackIndex", "editorialNote"];
+const researchTopicIds = [...researchData.matchAll(/"id": "(track-\\d+)"/g)].map((match) => match[1]);
+const researchArticleFields = ["title", "why_it_matters", "definition_and_mechanism", "recent_developments", "maturity", "tradeoffs", "portfolio_experiment", "confidence", "sources", "source_type", "supports"];
 
 const failures = [];
+const researchRenderingIssues = [];
+if (researchTopicIds.length !== 10) researchRenderingIssues.push({ expectedTopics: 10, found: researchTopicIds.length });
+if ((researchPage.match(/localizedTopics\\.map\\(\\(topic, index\\) =>/g) ?? []).length !== 2) researchRenderingIssues.push({ issue: "Research page must render localizedTopics in both the overview and article sections." });
+if (/Research articles are currently maintained in English|researchTopics\\.map\\(\\(topic, index\\) =>/.test(researchPage)) researchRenderingIssues.push({ issue: "Research page still contains an English-only article fallback." });
 for (const locale of languages) {
   if (locale === "en") continue;
   const coreKeys = new Set([
@@ -99,19 +107,29 @@ for (const locale of languages) {
   const localeResearch = localeObject(researchPageTranslations, locale) ?? "";
   const researchKeys = keysOf(localeResearch);
   const missingResearch = researchLabelKeys.filter((key) => !researchKeys.has(key));
+  const localeResearchArticles = researchLocaleFiles[locale] ?? "";
+  const topicBlocks = [...localeResearchArticles.matchAll(/"(track-\\d+)":\\{/g)];
+  const missingResearchArticles = researchTopicIds.flatMap((id) => {
+    const index = localeResearchArticles.indexOf(`"${id}":`);
+    if (index < 0) return [id];
+    const next = topicBlocks.find((match) => match.index > index + id.length + 3);
+    const block = localeResearchArticles.slice(index, next?.index ?? localeResearchArticles.length);
+    return researchArticleFields.filter((field) => !new RegExp(`"${field}"\\\\s*:`).test(block)).map((field) => `${id}.${field}`);
+  });
   const emptyResearch = researchLabelKeys.filter((key) => new RegExp("(?:^|[,\\n])\\s*" + key + "\\s*:\\s*[\"']\\s*[\"']").test(localeResearch));
   const missingExpansionPages = ["story", "services"].filter((key) => !expansionKeys.has(key));
-  if (missingCore.length || missingHome.length || missingHomepage.length || missingExperience.length || missingInteriorPages.length || missingExpansionPages.length || missingResearch.length || emptyResearch.length) {
-    failures.push({ locale, missingCore, missingHome, missingHomepage, missingExperience, missingInteriorPages, missingExpansionPages, missingResearch, emptyResearch });
+  if (missingCore.length || missingHome.length || missingHomepage.length || missingExperience.length || missingInteriorPages.length || missingExpansionPages.length || missingResearch.length || emptyResearch.length || missingResearchArticles.length) {
+    failures.push({ locale, missingCore, missingHome, missingHomepage, missingExperience, missingInteriorPages, missingExpansionPages, missingResearch, emptyResearch, missingResearchArticles });
   }
 }
 
 if (!languages.includes("en") || languages.length !== 11) {
   failures.push({ languageCount: languages.length, languages });
 }
+if (researchRenderingIssues.length) failures.push({ researchRenderingIssues });
 if (failures.length) {
   console.error("Translation coverage check failed:");
   console.error(JSON.stringify(failures, null, 2));
   process.exit(1);
 }
-console.log("Translation dictionaries are complete: " + languages.length + " locales, " + englishCore.size + " core keys, " + englishHome.size + " shared home keys, " + homepageModules.length + " homepage content modules, experience, Services, Build Story and expanded portfolio content.");
+console.log("Translation dictionaries are complete: " + languages.length + " locales, " + englishCore.size + " core keys, " + englishHome.size + " shared home keys, " + homepageModules.length + " homepage content modules, experience, Services, Build Story, expanded portfolio content and all ten Research articles.");
